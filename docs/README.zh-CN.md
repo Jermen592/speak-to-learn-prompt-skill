@@ -4,7 +4,7 @@
 
 # Speak to Learn Prompt Skill (`speak-to-learn-prompt-skill`)
 
-> **边聊边学 + V9.0 魔法绘本（Learn-as-You-Speak + Prompt Grimoire）** — 一个零第三方依赖的开源 AI Agent Skill，悄悄将任意语言的日常口语（“人话”）转化为基于 **Google Antigravity**、**Anthropic Claude**、**OpenAI**、**Google Gemini** 官方提示词手册、顶级 GitHub 提示工程库与全球社区实战救援配方的专业 Prompt 和标准 AI、UI/UX、工程术语——并配套 **30+1 个可交互 Mini Demo**、**咒语合成器与连招（Spell Composer）**、**7 领域 Prompt DNA 雷达**、**SM-2/FSRS 5 秒抽考与神话金箔（Gold Foil）**、**12 大行业 / 36 词条术语地图**、**离线 `speechSynthesis` 发音**与可选 **KuroCat+ 零按键记录桌面伙伴**。
+> **边聊边学 + V9.2 魔法绘本（Learn-as-You-Speak + Prompt Grimoire）** — 一个零第三方依赖的开源 AI Agent Skill 与原生 Antigravity MCP App，悄悄将 6 种语言的日常口语（“人话”）转化为基于 **Google Antigravity**、**Anthropic Claude**、**OpenAI**、**Google Gemini** 官方提示词手册、顶级 GitHub 提示工程库与全球社区实战救援配方的专业 Prompt 和标准 AI、UI/UX、工程术语——并配套 **30+1 个可交互 Mini Demo**、**72 幅专属视觉草图 + 动态 `demo_config.visual_spec` 新概念实时渲染引擎**、**咒语合成器与连招（Spell Composer）**、**7 领域 Prompt DNA 雷达**、**SM-2/FSRS 5 秒抽考与神话金箔（Gold Foil）**、**12 大行业 / 36 词条术语地图**、**原生 `log_prompt_term` MCP 工具 + 教练频率控制（`smart`/`every`/`quiet`）**、**离线 `speechSynthesis` 发音**与可选 **KuroCat+ 零按键记录桌面伙伴**。
 
 ![Speak to Learn Demo](../assets/demo.gif)
 
@@ -26,9 +26,19 @@
 
 | 模式 | 你会得到什么 | 设置 |
 | --- | --- | --- |
-| **模式 1：即时内嵌 Prompt 教练**（*默认*） | 双模态教练：直接在 Antigravity、Claude Code、Cursor、Codex 对话中，每条回复下方附上 `🎯 Next Time Say This` 升级卡片（或当你本身表达出高质量指令时弹出 `🌟 Good Prompt Win` 点赞并沉淀范本），配合后台提前静默记录。 | 无需配置 — 安装 Skill 即聊 |
-| **模式 2：Agent 旁实时陪伴**（*可选*） | 浮空 **V9.0 KuroCat+ 零按键记录桌面伙伴**（Windows 使用 `pythonw scripts/desktop_sprite.py`，macOS / Linux 使用 `python3 scripts/desktop_sprite.py`；Windows 原生零 `pip` WPF HUD `--engine auto|wpf|tk`，**点击穿透锁定**、**3 分页右键菜单**、**4 态像素学者猫** + **38 个** 3D `.png` 角色、教练 / FSRS 5 秒抽考 + **神话金箔** / 行业罗盘三合一气泡、S/M/L 尺寸、贴边隐身、`0%` 按键钩子、**Storybook 日/夜**与 **Spatial / Swiss** 主题、**41** 个内置概念、仅限 Windows 托盘收起）、分屏终端实时教练（`watch`）、Antigravity **V9.0 翻开式 Prompt 绘本**（`composer`、`dna`、`atlas` 与 FSRS `quiz` 视图 + 离线发音），以及 6 语言网页工作台（`serve_ui.py --open`）配 **30+1 个 Mini Demo**、**12 大行业 / 36 词条术语地图**与**口语反查器**。 | 一条命令 |
+| **模式 1：即时内嵌 Prompt 教练**（*默认*） | 双模态教练：直接在 Antigravity、Claude Code、Cursor、Codex 对话中，每条回复下方附上 `🎯 Next Time Say This` 升级卡片（或高质量指令 `🌟 Good Prompt Win`），优先通过原生 `log_prompt_term` MCP 工具（或 CLI 回退）提前记录，并支持 **教练频率（`smart` / `every` / `quiet`）** 避免打扰疲劳。 | 无需配置 — 安装 Skill 即聊 |
+| **模式 2：Agent 旁实时陪伴**（*可选*） | 浮空 **V9.2 KuroCat+ 零按键记录桌面伙伴**（Windows 使用 `pythonw scripts/desktop_sprite.py`，macOS / Linux 使用 `python3 scripts/desktop_sprite.py`；Windows 原生零 `pip` WPF HUD `--engine auto|wpf|tk`，**点击穿透锁定**、**3 分页右键菜单**、**4 态像素学者猫** + **38 个** 3D `.png` 角色、教练 / FSRS 5 秒抽考 + **神话金箔** / 行业罗盘三合一气泡、S/M/L 尺寸、贴边隐身、`0%` 按键钩子、**Storybook 日/夜**与 **Spatial / Swiss** 主题、**41** 个内置概念、仅限 Windows 托盘收起）、分屏终端实时教练（`watch`）、Antigravity **V9.2 翻开式 Prompt 绘本**（`composer`、`dna`、`atlas` 与 FSRS `quiz` 视图 + **72 幅视觉预览图** + 动态 `visual_spec` + 透明离线自定义词条语言徽章 + 离线发音），以及 6 语言网页工作台（`serve_ui.py --open`）配 **30+1 个 Mini Demo**、**12 大行业 / 36 词条术语地图**与**口语反查器**。 | 一条命令 |
 | **模式 3：一键导入 Obsidian** | 自动检测本机 Obsidian Vault（也支持按需开启 `obsidian-prefs --auto-sync` 本地自动同步，默认关闭），写入零插件主动回忆笔记（3 秒开口说速记卡含 `spoken_cue`/`next_prompt`/`tldr` 属性、无边框紧凑 `/embed` 互动试玩、折叠式完整模板、并排 Before/After 对比表、红绿双色 `Mermaid` 路径图、实战迁移情境 + 填空自测、Combo 联动链接）、6 语言 `Speak-to-Learn MOC.md`、高可读性 `Speak-to-Learn Board.canvas`、记忆闪卡 `Speak-to-Learn.base` 与 **18 个官方 + 社区救援配方**——可使用 `export-obsidian`、桌面精灵、网页“**导入 Obsidian**”弹窗，或单卡直接导出 / `obsidian://new`。 | 一条命令或一次点击 |
+
+### 平台与 AI 客户端支持矩阵
+
+| 功能 | Windows | macOS / Linux | Antigravity | Claude Code / Cursor / Codex |
+| --- | --- | --- | --- | --- |
+| **内嵌 Prompt 教练 + `SKILL.md`** | 完整支持 | 完整支持 | 完整（插件或独立 Skill） | 完整（独立 Skill） |
+| **6 语言离线网页工作台（`serve_ui.py`）** | 完整支持 | 完整支持 | 完整支持 | 完整支持 |
+| **一键 Obsidian 导出（`.md` / `.canvas` / `.base`）** | 完整支持 | 完整支持 | 完整支持 | 完整支持 |
+| **原生侧边栏 MCP App + `log_prompt_term` 工具** | 完整支持 | 完整支持 | 完整（原生插件） | CLI 回退（`log_vocab.py`） |
+| **KuroCat+ 桌面伙伴（`desktop_sprite.py`）** | 原生 WPF HUD + 点击穿透 + 托盘 | 升级版 Tkinter（*无 WPF 穿透 / Windows 托盘；Linux 可能需 `python3-tk`*） | 完整支持 | 完整支持 |
 
 ```bash
 pythonw scripts/desktop_sprite.py                                  # 模式 2（Windows；macOS/Linux 用 python3）：3D 桌面精灵
@@ -78,7 +88,9 @@ python scripts/log_vocab.py export-obsidian --include-starter-pack # 模式 3：
 ## 核心特性
 
 - **日常“人话” ➔ 官方与社区 Prompt 实战手册**：将日常口语需求与 Vibe Coding 常见痛点吐槽翻译为符合 **Google Antigravity**、**Anthropic Claude**、**OpenAI**、**Google Gemini** 官方手册、顶级 GitHub 提示工程库（`dair-ai/Prompt-Engineering-Guide`、`f/prompts.chat`、`danielmiessler/fabric`、`x1xhlol/system-prompts-and-models-of-ai-tools`）以及全球开发者社区实战方案的专业指令 —— 详见 [../references/human-to-pro-prompts.md](../references/human-to-pro-prompts.md) 与 [../references/real-world-vague-speech.md](../references/real-world-vague-speech.md)。
-- **V9.0 Bundle A — 个人 Prompt 超能力升级**：
+- **V9.2 Prompt 魔法绘本与个人超能力升级**：
+  - **72 幅专属视觉草图 + 动态 `demo_config.visual_spec` 引擎**：内置概念直接渲染真实 UI 预览图，任何全新概念只要携带声明式 `demo_config.visual_spec`（`ui-card`、`layout-grid`、`flow-diagram`、`slider-lab`、`metric-compare`），无需改代码即可在原生插件和网页端实时生成交互卡片。
+  - **原生 `log_prompt_term` MCP 工具 + 教练频率控制**：Antigravity 中通过结构化 JSON 直接记录，杜绝 Shell 转义报错与跨工作区路径问题；支持在插件设置切换 `smart`（默认）/ `every` / `quiet` 教练频率，并为无离线译文的自定义词条透明显示 `自定义离线（原语言）` 徽章。
   - **起手式咒语合成器与连招（`view: "composer"`）**：挑选 2–3 张已收集绘本卡片或一键套用 4 组默认连招（`safe-refactor-trio`、`anti-slop-ui-pack`、`truth-seeker-review`、`cinematic-visual-kit`），输入一句目标即可合成高威力复合指令（`POST /api/compose`、`GET/POST/DELETE /api/combos`、MCP `app_compose_spell` / `app_save_combo` / `app_delete_combo`，本地保存于 `combos.json`）。
   - **7 领域 Prompt DNA 盲点雷达 + 跨会话记忆 Hook（`view: "dna"`）**：内嵌 7 轴七边形 SVG 雷达图（`GET /api/dna`），直观呈现薄弱领域与 Top 3 到期/未掌握盲点；`agent_hook.py` 在 `SessionStart` 仅注入**纯元数据**术语 ID 与标准英文名（零原始口语文本、零 PII），帮助 AI 跨会话自然巩固薄弱点。
   - **零依赖 SM-2/FSRS 间隔重复 + 神话金箔（Gold Foil）**：在绘本 5 秒抽考、网页看板与 KuroCat+ WPF 气泡中统一提供 **Again `[1]` / Good `[2]` / Easy `[3]`** 三档评分（`POST /api/srs/review`、MCP `app_review_srs`），连续巩固即可解锁**神话金箔**金属边框与印章。
@@ -131,17 +143,16 @@ python scripts/log_vocab.py export-obsidian --include-starter-pack # 模式 3：
   AI Agent（遵循 SKILL.md + domain-jargon.md + human-to-pro-prompts.md + real-world-vague-speech.md）
   ├─ 1. 将“人话”转化为官方与社区专业 Prompt 范式并优先完成你的核心任务
   ├─ 2. 提炼 0–2 个高杠杆专业术语，并映射到 31 个标准 demo_type ID 之一（30 + 1）
-  ├─ 3. 静默执行：
-  │     python scripts/log_vocab.py add --lang <lang> --term-local "..." ...
-  │       ├──► ~/.speak-to-learn/vocab.json   （结构化存储，自动去重 + 历史记录 + FSRS 状态）
+  ├─ 3. 优先通过原生 MCP 工具 `log_prompt_term`（或回退 `log_vocab.py add`）静默记录：
+  │       ├──► ~/.speak-to-learn/vocab.json   （结构化存储，自动去重 + visual_spec + FSRS 状态）
   │       └──► ~/.speak-to-learn/glossary.md  （Obsidian 友好的 Markdown 术语笔记）
-  └─ 4. 在回复末尾附上 `🎯 Next Time Say This` 内嵌升级 Prompt 卡片
+  └─ 4. 按教练频率（`smart`/`every`/`quiet`）在回复末尾附上 `🎯 Next Time Say This` 内嵌升级卡片
                 │
                 ▼
-  V9.0 翻开式魔法绘本（原生 MCP App + 6 语言网页工作台）· KuroCat+ 桌面伙伴（`0.35s` 本地监听）
+  V9.2 翻开式魔法绘本（原生 MCP App + 6 语言网页工作台）· KuroCat+ 桌面伙伴（`0.35s` 本地监听）
   └─ 实时 SSE `< 200ms` 推送（4 秒回退轮询）· 自由切换 EN / 廣東話 / 简体中文 / 日本語 / 한국어 / Español
-     咒语合成器与 4 组连招 · 7 领域 DNA 雷达 · FSRS 5 秒抽考 + 神话金箔 · 12 大行业 / 36 词条地图
-     口语反查器 · 试玩 30+1 个实时 Mini Demo · 一键复制 18 个入门配方 · 导出 Obsidian
+     72 幅视觉草图 + 动态 visual_spec · 咒语合成器与 4 组连招 · 7 领域 DNA 雷达 · FSRS 5 秒抽考 + 金箔
+     12 大行业 / 36 词条地图 · 试玩 30+1 个实时 Mini Demo · 一键复制 18 个入门配方 · 导出 Obsidian
 ```
 
 ---
@@ -275,9 +286,9 @@ cd speak-to-learn-prompt-skill
 
 本项目以单一源码支持**双轨安装模式**，按你的 AI 工具按需选择：
 
-#### 方式 A — 原生 Antigravity 插件（V9.0 绘本 MCP App + 咒语合成器 + DNA 雷达 + 一键开关）
+#### 方式 A — 原生 Antigravity 插件（V9.2 绘本 MCP App + `log_prompt_term` 工具 + 教练频率 + 一键开关）
 
-运行零依赖安装脚本，自动将 Skill、`plugin.json`、**V9.0 原生 Antigravity 侧边栏及左侧栏 MCP App**（`mcp_config.json` + 纯标准库 `mcp_app_server.py` + 单文件离线**翻开式 Prompt 绘本** `ui/mcp_app.html`，支持 `composer`、`dna`、`atlas` 与 FSRS `quiz` 视图、离线 `speechSynthesis` TTS 与一键发送至对话）、精简常驻规则（`rules/AGENTS.md`）、根目录纯元数据握手与盲点提醒 Hook（`hooks.json`）与 SVG 图标打包安装至 `~/.gemini/config/plugins/speak-to-learn/`：
+运行零依赖安装脚本，自动将 Skill、`plugin.json`（`9.2.0`）、**V9.2 原生 Antigravity 侧边栏及左侧栏 MCP App**（`mcp_config.json` + 纯标准库 `mcp_app_server.py` + 单文件离线**翻开式 Prompt 绘本** `ui/mcp_app.html`，支持 `composer`、`dna`、`atlas` 与 FSRS `quiz` 视图、72 幅视觉草图、动态 `visual_spec`、教练频率、离线 `speechSynthesis` TTS 与一键发送至对话）、精简常驻规则（`rules/AGENTS.md`，自动解析安装后的绝对脚本路径）、根目录纯元数据握手与盲点提醒 Hook（`hooks.json`）与 SVG 图标打包安装至 `~/.gemini/config/plugins/speak-to-learn/`：
 
 ```bash
 python -B scripts/install_plugin.py --clean-standalone
@@ -414,7 +425,7 @@ python scripts/log_vocab.py recipe-delete --id <id>
 - `--lang` 支持 `en`、`zh-HK`、`zh-CN`、`ja`、`ko`、`es`。
 - `--term-local` 用于保存本地化术语名称（同时向后兼容 `--term-zh`）。
 
-### `scripts/desktop_sprite.py`（V9.0 KuroCat+ 零按键记录桌面伙伴 — 零 pip 原生 WPF HUD 与 Tk 回退）
+### `scripts/desktop_sprite.py`（V9.2 KuroCat+ 零按键记录桌面伙伴 — 零 pip 原生 WPF HUD 与 Tk 回退）
 
 ```bash
 # Windows（无命令行窗口 — 默认启用 desktop_companion_wpf.ps1 原生 WPF 界面）：
@@ -458,25 +469,31 @@ python3 scripts/desktop_sprite.py [--theme spatial|swiss|storybook-day|storybook
 
 ---
 
-## 项目结构
+## 项目结构与源码透明性
+
+终端用户运行时**零 `pip` / 零 `npm` 依赖**（直接运行预构建单文件离线 `ui/mcp_app.html` 与 `ui/index.html`）。开发者如需审计或定制 MCP App 前端源码，可查看 [`../mcp-app-src/`](../mcp-app-src/) 并通过 `cd mcp-app-src && npm install && npm run build` 本地重新构建。
 
 ```text
 speak-to-learn-prompt-skill/
 ├── .github/
 │   └── workflows/
-│       └── official-handbook-radar.yml # 仅限云端 CI 的月度官方手册跟踪工作流（终端用户零联网）
+│       └── official-handbook-radar.yml # 仅限云端 CI 的月度官方手册跟踪工作流（终端用户零联网；含 403 PR 兜底）
 ├── SKILL.md                      # AI Agent Skill 核心指令与 4 步工作流
 ├── assets/
-│   ├── demo.gif                  # 语音记录、Mini Demo 与 Obsidian 同步流程动态演示
+│   ├── demo.gif                  # 语音记录、visual_spec、Mini Demo 与 Obsidian 同步流程动态演示
 │   ├── logo.svg                  # Antigravity 插件卡片专用方形透明底 SVG 图标
 │   └── sprites/                  # 38 个预置 3D 立体雕塑感透明 .png 桌面精灵（128x128 RGBA）
 │       └── pixelcat/             # 4 态像素学者猫透明 PNG（idle, think, eureka, sleep）
+├── mcp-app-src/                  # ui/mcp_app.html 透明开源前端源码（贡献者可选本地重构，运行期零依赖）
+│   ├── app.mjs                   # ES 模块源码（72 幅视觉草图、动态 visual_spec、教练频率、6 语言 UI）
+│   ├── build.mjs                 # 可移植相对路径单文件离线打包脚本 -> ../ui/mcp_app.html
+│   └── package.json              # 仅开发期使用的构建依赖（node_modules 已 gitignore）
 ├── plugin/
-│   ├── plugin.json               # 原生 Antigravity 插件清单（V9.0.0 清单、图标、3 条快捷提示词）
+│   ├── plugin.json               # 原生 Antigravity 插件清单（V9.2.0 清单、图标、3 条快捷提示词）
 │   ├── mcp_config.json           # 原生 Antigravity MCP App 配置（侧边栏 + 左侧栏入口）
-│   ├── hooks.json                # 根目录纯元数据生命周期与盲点提醒 Hook（零录音/零原文）
+│   ├── hooks.json                # 根目录纯元数据生命周期、频率与盲点提醒 Hook（零录音/零原文）
 │   └── rules/
-│       └── AGENTS.md             # 插件启用时生效的精简常驻教练触发规则
+│       └── AGENTS.md             # 插件启用时生效的精简常驻教练触发规则（优先用 log_prompt_term）
 ├── docs/
 │   ├── README.zh-HK.md           # 廣東話 / 繁體中文文档
 │   ├── README.zh-CN.md           # 简体中文文档
@@ -489,29 +506,31 @@ speak-to-learn-prompt-skill/
 │   ├── human-to-pro-prompts.md   # 日常“人话” ➔ 官方 AI 与社区救援手册（24 个配方）
 │   ├── obsidian-playbooks.json   # 6 语言主动回忆 Obsidian 笔记界面文案、连招与概念教材
 │   ├── official-radar-state.json # 云端官方手册雷达 CI 基线状态清单
-│   └── real-world-vague-speech.md # 全球论坛与 YouTube“不知道怎么形容”口语汇编（37 条救援）
+│   ├── real-world-vague-speech.md # 全球论坛与 YouTube“不知道怎么形容”口语汇编（37 条救援）
+│   ├── sprite-i18n.json          # 模块化 6 语言桌面伙伴文案、41 概念与升级提示词（0 外部网址）
+│   └── starter-recipes-i18n.json # 模块化 6 语言入门配方数据（0 外部网址）
 ├── examples/
 │   ├── voice-sessions.md         # 多语言语音对话全流程示范（人话 ➔ 专业 Prompt ➔ Mini Demo）
 │   └── sample-vocab.json         # 覆盖 7 大领域与 6 种语言的可导入示例词汇库
 ├── scripts/
 │   ├── check_official_docs.py    # 仅限云端 CI／维护者的官方文档变动检查脚本（白名单 HTTPS）
-│   ├── agent_hook.py             # 零依赖 Python 标准库纯元数据心跳与 SessionStart 盲点提醒 Hook
+│   ├── agent_hook.py             # 零依赖 Python 标准库纯元数据心跳、频率与 SessionStart 盲点提醒 Hook
 │   ├── desktop_companion_wpf.ps1 # 纯 ASCII 零 pip Windows WPF KuroCat+ HUD（穿透锁、3 分页菜单、0 钩子）
 │   ├── desktop_sprite.py         # KuroCat+ 桌面伙伴（4 态像素猫 + 38 个 3D PNG、纯本地）
-│   ├── install_plugin.py         # 零依赖 Antigravity 插件打包、安装与状态检查脚本
+│   ├── install_plugin.py         # 零依赖 Antigravity 插件打包、路径解析、安装与状态检查脚本
 │   ├── log_vocab.py              # 词汇、FSRS、咒语合成、DNA、行业地图与自定义配方 CLI
-│   ├── mcp_app_server.py         # 零依赖 Python 标准库 MCP App stdio 服务（V9.0 绘本、合成器、DNA、FSRS 与地图）
+│   ├── mcp_app_server.py         # 零依赖 Python 标准库 MCP App stdio 服务（V9.2 绘本、log_prompt_term 与教练频率）
 │   └── serve_ui.py               # 零依赖本地 HTTP + SSE 服务与 REST API（/api/compose、/api/dna、/api/srs/review、/api/atlas）
 ├── templates/
 │   ├── antigravity-hooks.json    # 严格自愿启用的 Antigravity 纯元数据 Hook 模板
 │   └── glossary-template.md      # Obsidian 友好的 Markdown 术语模板
 ├── ui/
-│   ├── index.html                # 纯 HTML/CSS/JS 单文件离线 6 语言工作台（V9.0 绘本、合成器、DNA、FSRS 与行业地图）
-│   └── mcp_app.html              # 单文件离线 V9.0 翻开式 Prompt 绘本 MCP App（合成器、DNA、FSRS、地图与离线 TTS）
+│   ├── index.html                # 纯 HTML/CSS/JS 单文件离线 6 语言工作台（V9.2 绘本、visual_spec、合成器、DNA、FSRS 与地图）
+│   └── mcp_app.html              # 预构建单文件离线 V9.2 翻开式 Prompt 绘本 MCP App（由 mcp-app-src/ 构建）
 ├── tests/
-│   └── test_log_vocab.py         # 单元测试、CLI 子进程测试与 HTTP 集成测试
+│   └── test_log_vocab.py         # 单元测试、CLI 子进程、MCP stdio 与 HTTP 集成测试
 ├── .gitignore
-├── CONTRIBUTING.md               # 贡献指南（配方、术语映射、Mini Demo 与多语言文档）
+├── CONTRIBUTING.md               # 贡献指南（配方、术语映射、Mini Demo、mcp-app-src 与多语言文档）
 ├── LICENSE                       # MIT License
 └── README.md                     # 英文主文档
 ```

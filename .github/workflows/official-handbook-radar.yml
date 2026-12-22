@@ -89,12 +89,14 @@ jobs:
 
           open_count="$(gh pr list --head "${BRANCH_NAME}" --state open --json number --jq 'length')"
           if [ "${open_count}" = "0" ]; then
-            gh pr create \
+            if ! gh pr create \
               --title "chore(radar): official AI prompting handbook updates detected" \
               --body-file radar_report.md \
-              --head "${BRANCH_NAME}"
+              --head "${BRANCH_NAME}"; then
+              echo "::warning::Could not create automated PR (check Settings -> Actions -> Workflow permissions -> Allow GitHub Actions to create and approve pull requests). Updated snapshot was pushed to branch ${BRANCH_NAME}."
+            fi
           else
-            gh pr edit "${BRANCH_NAME}" --body-file radar_report.md
+            gh pr edit "${BRANCH_NAME}" --body-file radar_report.md || true
           fi
 
       - name: Report unchanged status

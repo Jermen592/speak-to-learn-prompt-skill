@@ -454,6 +454,7 @@ def _populate_plugin_bundle(
     include_rules: bool,
     include_mcp: bool,
     python_cmd: str | None,
+    final_dest: Path | None = None,
 ) -> dict[str, Any]:
     manifest_src = repo_root / "plugin" / "plugin.json"
     hooks_src = repo_root / "plugin" / "hooks.json"
@@ -480,7 +481,9 @@ def _populate_plugin_bundle(
     # 2. Optional always-on compact rule (plain markdown, no frontmatter)
     if include_rules and rule_src.is_file():
         (dest / "rules").mkdir(parents=True, exist_ok=True)
-        shutil.copy2(rule_src, dest / "rules" / "AGENTS.md")
+        resolved_skill_dir = ((final_dest or dest) / "skills" / SKILL_ID).as_posix()
+        rule_text = rule_src.read_text(encoding="utf-8").replace("<installed-skill-dir>", resolved_skill_dir)
+        (dest / "rules" / "AGENTS.md").write_text(rule_text, encoding="utf-8", newline="\n")
 
     # 3. Optional metadata-only lifecycle hooks at plugin root
     hooks_written = False
@@ -613,6 +616,7 @@ def install_plugin(
             include_rules=include_rules,
             include_mcp=include_mcp,
             python_cmd=python_cmd,
+            final_dest=dest,
         )
         if _path_exists_or_link(dest):
             if is_reparse_or_symlink(dest):

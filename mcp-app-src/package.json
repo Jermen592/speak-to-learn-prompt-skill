@@ -1,0 +1,15 @@
+{
+  "name": "speak-to-learn-mcp-app-src",
+  "version": "9.2.0",
+  "private": true,
+  "description": "Source code and optional build script for the single-file offline Antigravity MCP App UI (ui/mcp_app.html). End users do NOT need Node or npm; ui/mcp_app.html ships pre-built.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/ext-apps": "^2.2.0",
+    "esbuild": "^0.28.2"
+  }
+}

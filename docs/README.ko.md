@@ -4,7 +4,7 @@
 
 # Speak to Learn Prompt Skill (`speak-to-learn-prompt-skill`)
 
-> **말하면서 보고 배우는 AI 용어 동반자 + V9.0 프롬프트 마도서 (Learn-as-You-Speak + Prompt Grimoire)** — 어떤 언어로든 일상적인 말을 **Google Antigravity**, **Anthropic Claude**, **OpenAI**, **Google Gemini** 공식 프롬프트 핸드북, 대표 GitHub 프롬프트 라이브러리, 글로벌 개발자 커뮤니티 실전 해법에 기반한 프로 프롬프트 및 표준 AI·UI/UX·엔지니어링 전문 용어로 조용히 정리해 주는 무의존성 오픈소스 AI Agent Skill입니다 — **30+1개 인터랙티브 미니 데모**, **스펠 컴포저 & 콤보(Spell Composer)**, **7도메인 Prompt DNA 레이더**, **SM-2/FSRS 5초 리콜 & 신화 골드 포일**, **12개 산업 / 36개 용어 아틀라스**, **오프라인 `speechSynthesis` 발음**, 선택형 **KuroCat+ 키로거 제로 데스크톱 컴패니언**을 함께 제공합니다.
+> **말하면서 보고 배우는 AI 용어 동반자 + V9.2 프롬프트 마도서 (Learn-as-You-Speak + Prompt Grimoire)** — 6개 언어의 일상적인 말을 **Google Antigravity**, **Anthropic Claude**, **OpenAI**, **Google Gemini** 공식 프롬프트 핸드북, 대표 GitHub 라이브러리, 개발자 커뮤니티 실전 해법에 기반한 프로 프롬프트 및 표준 전문 용어로 정리해 주는 무의존성 오픈소스 AI Agent Skill & 네이티브 Antigravity MCP App입니다 — **30+1개 인터랙티브 미니 데모**, **72종 비주얼 아트보드 + 동적 `demo_config.visual_spec` 렌더러**, **스펠 컴포저 & 콤보**, **7도메인 Prompt DNA 레이더**, **SM-2/FSRS 5초 리콜 & 골드 포일**, **12개 산업 / 36개 용어 아틀라스**, **네이티브 `log_prompt_term` MCP 도구 + 코칭 빈도 제어(`smart`/`every`/`quiet`)**, **오프라인 `speechSynthesis` 발음**, 선택형 **KuroCat+ 데스크톱 컴패니언**을 제공합니다.
 
 ![Speak to Learn Demo](../assets/demo.gif)
 
@@ -26,9 +26,19 @@
 
 | 모드 | 얻을 수 있는 것 | 설정 |
 | --- | --- | --- |
-| **모드 1: 인라인 프롬프트 코치** (*기본*) | 듀얼 모드 코칭: Antigravity·Claude Code·Cursor·Codex 대화 안에서 답변마다 `🎯 Next Time Say This` 업그레이드 카드(또는 이미 명확한 프롬프트를 썼을 때 `🌟 Good Prompt Win` 칭찬 + 패턴 저장)가 붙고, 백그라운드에서 빠르게 자동 기록됩니다. | 없음 — Skill만 설치하고 말하세요 |
-| **모드 2: 에이전트 옆 라이브 컴패니언** (*선택*) | 상주 **V9.0 KuroCat+ 키로거 제로 데스크톱 컴패니언**(Windows: `pythonw scripts/desktop_sprite.py`, macOS/Linux: `python3 scripts/desktop_sprite.py`; 네이티브 무의존성 Windows WPF HUD `--engine auto|wpf|tk`, **클릭 투과 잠금**, **3탭 우클릭 메뉴**, **4상태 픽셀 학자 고양이** + **38종** 3D `.png`, 코치 / FSRS 5초 퀴즈 + **골드 포일** / 빠른 분야 나침반 통합 버블, S/M/L 크기, 엣지 피크, `0%` 키 후킹, **Storybook Day/Night** & **Spatial / Swiss** 테마, **41개** 내장 개념, Windows 전용 트레이 숨기기), 분할 터미널 라이브 코치(`watch`), Antigravity **V9.0 펼침형 프롬프트 마도서**(`composer`, `dna`, `atlas`, FSRS `quiz` 뷰 + 오프라인 TTS), **30+1 미니 데모**·**12개 산업 / 36개 용어 아틀라스**·**구어체 역검색**을 갖춘 6개 언어 웹 워크벤치(`serve_ui.py --open`). | 명령 한 줄 |
+| **모드 1: 인라인 프롬프트 코치** (*기본*) | 듀얼 모드 코칭: Antigravity·Claude Code·Cursor·Codex 대화 안에서 `🎯 Next Time Say This` 업그레이드 카드(또는 `🌟 Good Prompt Win`)를 붙이고, 네이티브 `log_prompt_term` MCP 도구(또는 CLI)로 조용히 기록하며 **코칭 빈도(`smart` / `every` / `quiet`)**로 알림 피로를 방지합니다. | 없음 — Skill만 설치하고 말하세요 |
+| **모드 2: 에이전트 옆 라이브 컴패니언** (*선택*) | 상주 **V9.2 KuroCat+ 키로거 제로 데스크톱 컴패니언**(Windows: `pythonw scripts/desktop_sprite.py`, macOS/Linux: `python3 scripts/desktop_sprite.py`; 네이티브 무의존성 Windows WPF HUD `--engine auto|wpf|tk`, **클릭 투과 잠금**, **3탭 우클릭 메뉴**, **4상태 픽셀 학자 고양이** + **38종** 3D `.png`, 코치 / FSRS 5초 퀴즈 + **골드 포일** / 빠른 분야 나침반 통합 버블, S/M/L 크기, 엣지 피크, `0%` 키 후킹, **Storybook Day/Night** & **Spatial / Swiss** 테마, **41개** 내장 개념, Windows 전용 트레이 숨기기), 분할 터미널 라이브 코치(`watch`), Antigravity **V9.2 펼침형 프롬프트 마도서**(`composer`, `dna`, `atlas`, FSRS `quiz` 뷰 + **72종 비주얼 아트보드** + 동적 `visual_spec` + 투명한 오프라인 커스텀 언어 배지 + 오프라인 TTS), **30+1 미니 데모**·**12개 산업 / 36개 용어 아틀라스**·**구어체 역검색**을 갖춘 6개 언어 웹 워크벤치(`serve_ui.py --open`). | 명령 한 줄 |
 | **모드 3: 1클릭 Obsidian 프롬프트 가져오기** | 로컬 Obsidian Vault를 자동 감지(선택형 `obsidian-prefs --auto-sync` 로컬 자동 동기화도 지원, 기본 비활성)해 무플러그인 액티브 리콜 노트(`spoken_cue`/`next_prompt`/`tldr` 속성 포함 3초 말하기 카드, 여백 없는 프레임리스 `/embed` 데모, 접이식 전체 템플릿, 나란한 Before/After 비교표, 빨강/초록 `Mermaid` 경로, 응용 시나리오＋빈칸 채우기 드릴, Combo 연결 링크), 6개 언어 `Speak-to-Learn MOC.md`, 읽기 편한 `Speak-to-Learn Board.canvas`, 플래시카드형 `Speak-to-Learn.base`, **공식+커뮤니티 스타터 레시피 18개**를 작성합니다 — `export-obsidian`, 데스크톱 마스코트, 웹 UI의 **Obsidian으로 가져오기** 모달, 또는 카드별 직접 내보내기 / `obsidian://new`로 실행할 수 있습니다. | 명령 한 줄 또는 한 번 클릭 |
+
+### 플랫폼 및 AI 호스트 지원 매트릭스
+
+| 기능 | Windows | macOS / Linux | Antigravity | Claude Code / Cursor / Codex |
+| --- | --- | --- | --- | --- |
+| **인라인 프롬프트 코치 + `SKILL.md`** | 완전 지원 | 완전 지원 | 완전(플러그인 또는 Skill) | 완전(독립 Skill) |
+| **6개 언어 오프라인 웹 워크벤치(`serve_ui.py`)** | 완전 지원 | 완전 지원 | 완전 지원 | 완전 지원 |
+| **1클릭 Obsidian 내보내기(`.md` / `.canvas` / `.base`)** | 완전 지원 | 완전 지원 | 완전 지원 | 완전 지원 |
+| **네이티브 사이드 패널 MCP App + `log_prompt_term`** | 완전 지원 | 완전 지원 | 완전(네이티브 플러그인) | CLI 폴백(`log_vocab.py`) |
+| **KuroCat+ 데스크톱 컴패니언(`desktop_sprite.py`)** | 네이티브 WPF HUD + 클릭 투과 + 트레이 | 업그레이드 Tkinter(*WPF 투과/Windows 트레이 없음; Linux는 `python3-tk` 필요할 수 있음*) | 완전 지원 | 완전 지원 |
 
 ```bash
 pythonw scripts/desktop_sprite.py                                  # 모드 2 (Windows; macOS/Linux는 python3): 3D 마스코트
@@ -78,7 +88,9 @@ python scripts/log_vocab.py export-obsidian --include-starter-pack # 모드 3: �
 ## 주요 기능
 
 - **일상 말투 ➔ 공식 & 커뮤니티 프롬프트 플레이북**: 자연스러운 음성 요청과 바이브 코딩 불만 표현을 **Google Antigravity**, **Anthropic Claude**, **OpenAI**, **Google Gemini** 공식 핸드북, 인기 GitHub 라이브러리(`dair-ai/Prompt-Engineering-Guide`, `f/prompts.chat`, `danielmiessler/fabric`, `x1xhlol/system-prompts-and-models-of-ai-tools`), 글로벌 개발자 커뮤니티 해법에 맞춘 명령으로 변환합니다 — [../references/human-to-pro-prompts.md](../references/human-to-pro-prompts.md) 및 [../references/real-world-vague-speech.md](../references/real-world-vague-speech.md) 참고.
-- **V9.0 Bundle A — 개인 Prompt 슈퍼파워 업그레이드**:
+- **V9.2 프롬프트 마도서 & 개인 Prompt 슈퍼파워 업그레이드**:
+  - **72종 비주얼 아트보드 + 동적 `demo_config.visual_spec` 엔진**: 내장 개념마다 실제 UI 목업을 렌더링하며, 새로운 개념도 선언형 `demo_config.visual_spec`(`ui-card`, `layout-grid`, `flow-diagram`, `slider-lab`, `metric-compare`)을 전달하면 코드 수정 없이 플러그인과 웹에서 인터랙티브 카드로 즉시 표시됩니다.
+  - **네이티브 `log_prompt_term` MCP 도구 + 코칭 빈도 제어**: Antigravity에서 구조화된 JSON으로 직접 기록해 셸 이스케이프 오류와 타 워크스페이스 경로 문제를 없앴으며, 플러그인 설정에서 `smart`(기본) / `every` / `quiet` 코칭 빈도를 조절하고 오프라인 번역이 없는 커스텀 항목에는 `커스텀 오프라인(원문 언어)` 배지를 투명하게 표시합니다.
   - **스펠 컴포저 & 콤보(`view: "composer"`)**: 수집한 마도서 카드 2~3개 또는 4종 스타터 콤보(`safe-refactor-trio`, `anti-slop-ui-pack`, `truth-seeker-review`, `cinematic-visual-kit`)에 짧은 목표를 더해 복합 파워 프롬프트를 즉시 합성합니다(`POST /api/compose`, `GET/POST/DELETE /api/combos`, MCP `app_compose_spell` / `app_save_combo` / `app_delete_combo`, 로컬 `combos.json` 저장).
   - **7도메인 Prompt DNA 레이더 & 세션 간 기억 Hook(`view: "dna"`)**: 인라인 7축 칠각형 SVG 레이더(`GET /api/dna`)로 약한 도메인과 상위 3개 기한 도래/미숙달 블라인드 스폿을 보여줍니다. `agent_hook.py` `SessionStart`는 **순수 메타데이터**(용어 ID와 표준 영문명만, 원본 발화·PII 제로)만 전달해 다음 대화에서도 자연스럽게 복습을 유도합니다.
   - **무의존성 SM-2/FSRS 간격 반복 & 신화 골드 포일(Gold Foil)**: 마도서 5초 트라이얼, 웹 UI, KuroCat+ WPF 버블에서 **Again `[1]` / Good `[2]` / Easy `[3]`** 3단계 평가를 지원하며(`POST /api/srs/review`, MCP `app_review_srs`), 꾸준히 복습한 카드에 **골드 포일** 테두리와 씰이 해금됩니다.
@@ -131,17 +143,16 @@ python scripts/log_vocab.py export-obsidian --include-starter-pack # 모드 3: �
   AI Agent (SKILL.md + domain-jargon.md + human-to-pro-prompts.md + real-world-vague-speech.md 기반 동작)
   ├─ 1. 일상 말투를 공식·커뮤니티 패턴으로 변환하며 사용자의 핵심 작업을 먼저 완수
   ├─ 2. 핵심 레버리지 용어 0~2개를 추출해 31개 표준 demo_type ID 중 하나(30 + 1)에 매핑
-  ├─ 3. 조용히 백그라운드 실행:
-  │     python scripts/log_vocab.py add --lang <lang> --term-local "..." ...
-  │       ├──► ~/.speak-to-learn/vocab.json   (구조화된 JSON, 중복 제거 + 이력 + FSRS 상태 저장)
+  ├─ 3. 네이티브 MCP 도구 `log_prompt_term`(또는 CLI `log_vocab.py add`)로 조용히 기록:
+  │       ├──► ~/.speak-to-learn/vocab.json   (구조화된 JSON, 중복 제거 + visual_spec + FSRS 상태 저장)
   │       └──► ~/.speak-to-learn/glossary.md  (Obsidian 친화형 Markdown 용어집)
-  └─ 4. 응답 하단에 `🎯 Next Time Say This` 인라인 프롬프트 업그레이드 카드 덧붙이기
+  └─ 4. 코칭 빈도(`smart`/`every`/`quiet`)에 맞춰 `🎯 Next Time Say This` 업그레이드 카드 덧붙이기
                 │
                 ▼
-  V9.0 펼침형 마도서 (네이티브 MCP App + 6개 언어 웹 UI) · KuroCat+ 컴패니언 (`0.35s` 로컬 감시)
+  V9.2 펼침형 마도서 (네이티브 MCP App + 6개 언어 웹 UI) · KuroCat+ 컴패니언 (`0.35s` 로컬 감시)
   └─ 실시간 SSE `< 200ms` 푸시 (4초 폴백 폴링) · EN / 廣東話 / 简体中文 / 日本語 / 한국어 / Español 전환
-     스펠 컴포저 & 4종 콤보 · 7도메인 DNA 레이더 · FSRS 5초 리콜 + 골드 포일 · 12개 산업 아틀라스
-     구어체 역검색 · 30+1개 미니 데모 체험 · 18개 스타터 레시피 복사 · 1클릭 Obsidian 동기화
+     72종 아트보드 + 동적 visual_spec · 스펠 컴포저 & 4종 콤보 · 7도메인 DNA 레이더 · FSRS 5초 리콜 + 골드 포일
+     12개 산업 아틀라스 · 30+1개 미니 데모 체험 · 18개 스타터 레시피 복사 · 1클릭 Obsidian 동기화
 ```
 
 ---
@@ -275,9 +286,9 @@ cd speak-to-learn-prompt-skill
 
 이 저장소는 단일 소스로 **플러그인 / 독립 Skill 듀얼 모드**를 모두 지원합니다.
 
-#### 방법 A — 네이티브 Antigravity 플러그인 (V9.0 마도서 MCP App + 스펠 컴포저 + DNA 레이더 + 원클릭 ON/OFF)
+#### 방법 A — 네이티브 Antigravity 플러그인 (V9.2 마도서 MCP App + `log_prompt_term` 도구 + 코칭 빈도 + 원클릭 ON/OFF)
 
-무의존성 설치 스크립트를 실행하면 Skill, `plugin.json`, **V9.0 네이티브 Antigravity 사이드 패널 및 좌측 사이드바 MCP App**(`mcp_config.json` + 순수 표준 라이브러리 `mcp_app_server.py` + 단일 파일 오프라인 **펼침형 프롬프트 마도서** `ui/mcp_app.html`: `composer`, `dna`, `atlas`, FSRS `quiz` 뷰, 오프라인 `speechSynthesis` TTS, 원클릭 채팅 전송), 간결한 상시 규칙(`rules/AGENTS.md`), 루트 메타데이터 전용 핸드셰이크 & 블라인드 스폿 Hook(`hooks.json`), SVG 로고를 `~/.gemini/config/plugins/speak-to-learn/`에 깔끔하게 패키징합니다:
+무의존성 설치 스크립트를 실행하면 Skill, `plugin.json`(`9.2.0`), **V9.2 네이티브 Antigravity 사이드 패널 및 좌측 사이드바 MCP App**(`mcp_config.json` + 순수 표준 라이브러리 `mcp_app_server.py` + 단일 파일 오프라인 **펼침형 프롬프트 마도서** `ui/mcp_app.html`: `composer`, `dna`, `atlas`, FSRS `quiz` 뷰, 72종 비주얼 아트보드, 동적 `visual_spec`, 코칭 빈도, 오프라인 `speechSynthesis` TTS, 원클릭 채팅 전송), 간결한 상시 규칙(`rules/AGENTS.md`: 설치 스크립트 절대 경로 자동 해석), 루트 메타데이터 전용 핸드셰이크 & 블라인드 스폿 Hook(`hooks.json`), SVG 로고를 `~/.gemini/config/plugins/speak-to-learn/`에 깔끔하게 패키징합니다:
 
 ```bash
 python3 -B scripts/install_plugin.py --clean-standalone
@@ -414,7 +425,7 @@ python scripts/log_vocab.py recipe-delete --id <id>
 - `--lang`은 `en`, `zh-HK`, `zh-CN`, `ja`, `ko`, `es`를 지원합니다.
 - `--term-local`은 현지화된 용어명을 저장합니다(하위 호환성을 위해 `--term-zh`도 계속 지원됩니다).
 
-### `scripts/desktop_sprite.py` (V9.0 KuroCat+ 키로거 제로 컴패니언 — 무설치 WPF HUD & Tk 폴백)
+### `scripts/desktop_sprite.py` (V9.2 KuroCat+ 키로거 제로 컴패니언 — 무설치 WPF HUD & Tk 폴백)
 
 ```bash
 # Windows (콘솔 창 없음 — desktop_companion_wpf.ps1 네이티브 WPF HUD 기본 사용):
@@ -458,25 +469,31 @@ python3 scripts/desktop_sprite.py [--theme spatial|swiss|storybook-day|storybook
 
 ---
 
-## 프로젝트 구조
+## 프로젝트 구조 및 소스 투명성
+
+일반 사용자는 **`pip`나 `npm` 설치가 전혀 필요 없으며** 사전 빌드된 오프라인 단일 파일 `ui/mcp_app.html`과 `ui/index.html`을 그대로 사용합니다. MCP App 프런트엔드 소스를 감사하거나 수정하려는 기여자는 [`../mcp-app-src/`](../mcp-app-src/)에서 확인하고 `cd mcp-app-src && npm install && npm run build`로 로컬 재빌드할 수 있습니다.
 
 ```text
 speak-to-learn-prompt-skill/
 ├── .github/
 │   └── workflows/
-│       └── official-handbook-radar.yml # 클라우드 CI 전용 월간 공식 핸드북 레이더 (사용자 기기 통신 제로)
+│       └── official-handbook-radar.yml # 클라우드 CI 전용 월간 공식 핸드북 레이더 (사용자 기기 통신 제로; 403 PR 폴백)
 ├── SKILL.md                      # AI Agent Skill 핵심 지침 및 4단계 워크플로우
 ├── assets/
-│   ├── demo.gif                  # 음성 기록·미니 데모·Obsidian 동기화 흐름 애니메이션 데모
+│   ├── demo.gif                  # 음성 기록·visual_spec·미니 데모·Obsidian 동기화 애니메이션 데모
 │   ├── logo.svg                  # Antigravity 플러그인 카드용 정사각형 투명 SVG 로고
 │   └── sprites/                  # 기본 탑재 입체 조형 3D 투명 .png 마스코트 38종 (128x128 RGBA)
 │       └── pixelcat/             # 4상태 픽셀 학자 고양이 투명 PNG (idle, think, eureka, sleep)
+├── mcp-app-src/                  # ui/mcp_app.html 투명 오픈소스 프런트엔드 소스 (선택적 로컬 빌드; 런타임 의존성 0)
+│   ├── app.mjs                   # ES 모듈 소스 (72종 비주얼 아트보드·동적 visual_spec·코칭 빈도·6개 언어 UI)
+│   ├── build.mjs                 # 이식 가능한 상대 경로 단일 파일 오프라인 번들러 -> ../ui/mcp_app.html
+│   └── package.json              # 개발 전용 빌드 설정 (node_modules는 gitignore 처리됨)
 ├── plugin/
-│   ├── plugin.json               # 네이티브 Antigravity 플러그인 매니페스트 (V9.0.0 매니페스트·로고·프롬프트 3개)
+│   ├── plugin.json               # 네이티브 Antigravity 플러그인 매니페스트 (V9.2.0 매니페스트·로고·프롬프트 3개)
 │   ├── mcp_config.json           # 네이티브 Antigravity MCP App 설정 (사이드 패널 + 사이드바 진입점)
-│   ├── hooks.json                # 루트 메타데이터 전용 라이프사이클 & 블라인드 스폿 Hook (마이크·원문 미수집)
+│   ├── hooks.json                # 루트 메타데이터 전용 라이프사이클·빈도 & 블라인드 스폿 Hook (마이크·원문 미수집)
 │   └── rules/
-│       └── AGENTS.md             # 플러그인 활성화 시 동작하는 초경량 상시 코칭 규칙
+│       └── AGENTS.md             # 플러그인 활성화 시 동작하는 초경량 상시 코칭 규칙 (log_prompt_term 우선)
 ├── docs/
 │   ├── README.zh-HK.md           # 廣東話 / 繁體中文 문서
 │   ├── README.zh-CN.md           # 简体中文 문서
@@ -489,29 +506,31 @@ speak-to-learn-prompt-skill/
 │   ├── human-to-pro-prompts.md   # 일상 말투 ➔ 공식 AI & 커뮤니티 레시피집 (24종)
 │   ├── obsidian-playbooks.json   # 6개 언어 액티브 리콜 Obsidian 노트 UI 문자열·콤보·개념 플레이북
 │   ├── official-radar-state.json # 클라우드 전용 공식 핸드북 레이더 CI 기준 상태 매니페스트
-│   └── real-world-vague-speech.md # 글로벌 포럼·YouTube "설명하기 힘든 표현" 역검색 사전 (37개 패턴)
+│   ├── real-world-vague-speech.md # 글로벌 포럼·YouTube "설명하기 힘든 표현" 역검색 사전 (37개 패턴)
+│   ├── sprite-i18n.json          # 모듈화 6개 언어 데스크톱 컴패니언 문구·41개 개념 (0 외부 URL)
+│   └── starter-recipes-i18n.json # 모듈화 6개 언어 스타터 레시피 데이터 (0 외부 URL)
 ├── examples/
 │   ├── voice-sessions.md         # 6개 언어 음성 대화 전체 시연 (일상 말투 ➔ 프로 프롬프트 ➔ 미니 데모)
 │   └── sample-vocab.json         # 7대 도메인·6개 언어를 아우르는 가져오기용 샘플 용어집
 ├── scripts/
 │   ├── check_official_docs.py    # 클라우드 CI·관리자 전용 공식 문서 변경 감지기 (허용 목록 HTTPS)
-│   ├── agent_hook.py             # 무의존성 Python 표준 라이브러리 메타데이터 하트비트 & SessionStart 블라인드 스폿 Hook
+│   ├── agent_hook.py             # 무의존성 Python 표준 라이브러리 메타데이터 하트비트·빈도 & SessionStart Hook
 │   ├── desktop_companion_wpf.ps1 # 순수 ASCII 무설치 Windows WPF KuroCat+ HUD (투과 잠금·3탭·0 후킹)
 │   ├── desktop_sprite.py         # KuroCat+ 데스크톱 컴패니언 (4상태 픽셀 고양이 + 38종 3D PNG·로컬 전용)
-│   ├── install_plugin.py         # 무의존성 Antigravity 플러그인 패키저·설치 및 상태 점검 스크립트
+│   ├── install_plugin.py         # 무의존성 Antigravity 플러그인 패키저·경로 해석·설치 및 상태 점검 스크립트
 │   ├── log_vocab.py              # 용어·FSRS·스펠 합성·DNA·아틀라스·커스텀 레시피 CLI
-│   ├── mcp_app_server.py         # 무의존성 Python 표준 라이브러리 MCP App stdio 서버 (V9.0 마도서·합성·DNA·FSRS·아틀라스)
+│   ├── mcp_app_server.py         # 무의존성 Python 표준 라이브러리 MCP App stdio 서버 (V9.2 마도서·log_prompt_term·코칭 빈도)
 │   └── serve_ui.py               # 무의존성 로컬 HTTP + SSE 서버 및 REST API (/api/compose, /api/dna, /api/srs/review, /api/atlas)
 ├── templates/
 │   ├── antigravity-hooks.json    # 완전 옵트인 Antigravity 메타데이터 전용 Hook 템플릿
 │   └── glossary-template.md      # Obsidian 친화형 Markdown 용어집 템플릿
 ├── ui/
-│   ├── index.html                # 단일 파일 오프라인 6개 언어 워크벤치 (V9.0 마도서·합성·DNA·FSRS·산업 아틀라스)
-│   └── mcp_app.html              # 단일 파일 오프라인 V9.0 펼침형 마도서 MCP App (합성·DNA·FSRS·아틀라스·오프라인 TTS)
+│   ├── index.html                # 단일 파일 오프라인 6개 언어 워크벤치 (V9.2 마도서·visual_spec·합성·DNA·FSRS·아틀라스)
+│   └── mcp_app.html              # 사전 빌드 단일 파일 오프라인 V9.2 펼침형 마도서 MCP App (mcp-app-src/에서 생성)
 ├── tests/
-│   └── test_log_vocab.py         # 단위 테스트, CLI 서브프로세스 및 HTTP 통합 테스트
+│   └── test_log_vocab.py         # 단위 테스트, CLI 서브프로세스, MCP stdio 및 HTTP 통합 테스트
 ├── .gitignore
-├── CONTRIBUTING.md               # 레시피, 용어 매핑, 미니 데모 및 다국어 문서 기여 가이드
+├── CONTRIBUTING.md               # 레시피, 용어 매핑, 미니 데모, mcp-app-src 및 다국어 문서 기여 가이드
 ├── LICENSE                       # MIT License
 └── README.md                     # 영어 기본 문서
 ```

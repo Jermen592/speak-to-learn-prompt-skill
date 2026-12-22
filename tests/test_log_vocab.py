@@ -7129,7 +7129,7 @@ class TestV70NativeMcpAppSidePane(unittest.TestCase):
             self.assertTrue(replies[7]["structuredContent"]["mastered"])
             self.assertEqual(replies[7]["structuredContent"]["stats"]["mastered"], 1)
             self.assertEqual(replies[8]["structuredContent"]["saved_recipe"]["id"], "vertical-slice")
-            self.assertEqual(replies[9]["structuredContent"]["ui_prefs"], {"lang": "ja", "theme": "swiss"})
+            self.assertEqual(replies[9]["structuredContent"]["ui_prefs"], {"lang": "ja", "theme": "swiss", "cadence": "smart"})
             self.assertTrue(replies[10]["structuredContent"]["ok"])
             self.assertTrue((vault_dir / "Speak-to-Learn" / "Speak-to-Learn MOC.md").is_file())
             self.assertEqual(replies[11]["structuredContent"]["deleted_recipe_id"], "vertical-slice")
@@ -7288,7 +7288,7 @@ class TestV80AtlasStorybookAndKuroCatCompanion(unittest.TestCase):
                 if "id" in obj and "result" in obj
             }
             self.assertEqual(len(replies), 9, proc.stdout)
-            self.assertEqual(replies[1]["serverInfo"]["version"], "9.0.0")
+            self.assertEqual(replies[1]["serverInfo"]["version"], "9.2.0")
 
             tools_by_name = {t["name"]: t for t in replies[2]["tools"]}
             for app_tool in ("app_search_atlas", "app_log_atlas_term", "app_toggle_pinned"):
@@ -7327,8 +7327,8 @@ class TestV80AtlasStorybookAndKuroCatCompanion(unittest.TestCase):
             updated_entry = next(e for e in store["entries"] if e["id"] == "few-shot-prompting")
             self.assertTrue(updated_entry.get("pinned"), "upsert_entry must preserve pinned flag on update")
 
-            self.assertEqual(replies[7]["structuredContent"]["ui_prefs"], {"lang": "zh-HK", "theme": "storybook-day"})
-            self.assertEqual(replies[8]["structuredContent"]["ui_prefs"], {"lang": "en", "theme": "storybook-night"})
+            self.assertEqual(replies[7]["structuredContent"]["ui_prefs"], {"lang": "zh-HK", "theme": "storybook-day", "cadence": "smart"})
+            self.assertEqual(replies[8]["structuredContent"]["ui_prefs"], {"lang": "en", "theme": "storybook-night", "cadence": "smart"})
 
             mastered = replies[9]["structuredContent"]
             self.assertTrue(mastered["mastered"])
@@ -7711,7 +7711,7 @@ class TestV90BundleAPersonalSuperpowers(unittest.TestCase):
                 if "id" in obj and "result" in obj
             }
             self.assertEqual(len(replies), 11, proc.stdout)
-            self.assertEqual(replies[1]["serverInfo"]["version"], "9.0.0")
+            self.assertEqual(replies[1]["serverInfo"]["version"], "9.2.0")
 
             tools_by_name = {t["name"]: t for t in replies[2]["tools"]}
             for app_tool in ("app_review_srs", "app_compose_spell", "app_save_combo", "app_delete_combo"):
@@ -8966,6 +8966,113 @@ class TestV92DynamicCustomVisualsAndLiveE2E(unittest.TestCase):
             "neubrutalism",
         ):
             self.assertIn(web_marker, web_text, f"Missing V9.2 marker {web_marker!r} in ui/index.html")
+
+
+class TestV92RedTeamHardening(unittest.TestCase):
+    """Regression suite for all 7 Red-Team hardening items (V9.2.0)."""
+
+    def test_mcp_app_src_source_parity_and_portable_build(self) -> None:
+        src_dir = REPO_ROOT / "mcp-app-src"
+        for name in ("app.mjs", "build.mjs", "package.json"):
+            p = src_dir / name
+            self.assertTrue(p.is_file(), f"Missing {p}")
+            raw = p.read_bytes()
+            self.assertFalse(raw.startswith(b"\xef\xbb\xbf"), f"BOM found in {p}")
+            txt = raw.decode("utf-8")
+            self.assertNotIn("C:\\Users\\User", txt, f"Host path leaked in {p}")
+        pkg = json.loads((src_dir / "package.json").read_text(encoding="utf-8"))
+        self.assertEqual(pkg.get("version"), "9.2.0")
+        self.assertEqual(pkg.get("scripts", {}).get("build"), "node build.mjs")
+        self.assertFalse((src_dir / "node_modules").exists(), "node_modules must never be tracked in repo")
+
+    def test_extracted_static_i18n_json_modules_and_parity(self) -> None:
+        import re
+        import desktop_sprite
+        import mcp_app_server
+
+        sprite_json = REPO_ROOT / "references" / "sprite-i18n.json"
+        recipes_json = REPO_ROOT / "references" / "starter-recipes-i18n.json"
+        self.assertTrue(sprite_json.is_file())
+        self.assertTrue(recipes_json.is_file())
+        for p in (sprite_json, recipes_json):
+            txt = p.read_text(encoding="utf-8")
+            self.assertIsNone(re.search(r"https?://", txt, re.IGNORECASE), f"External URL in {p}")
+        self.assertEqual(len(desktop_sprite.SPRITE_I18N), 6)
+        self.assertGreaterEqual(len(desktop_sprite.SPRITE_KNOWN_I18N), 41)
+        self.assertEqual(len(mcp_app_server.STARTER_RECIPE_I18N), 18)
+
+    def test_log_prompt_term_mcp_tool_cadence_and_installed_agents_path(self) -> None:
+        import agent_hook
+        import install_plugin
+        import mcp_app_server
+
+        tools = {t["name"]: t for t in mcp_app_server._tool_definitions()}
+        self.assertIn("log_prompt_term", tools)
+        self.assertNotIn("_meta", tools["log_prompt_term"])
+
+        with tempfile.TemporaryDirectory(prefix="stl-v92-rt-") as td:
+            td_path = Path(td)
+            data_dir = td_path / "data"
+            paths = log_vocab.resolve_paths(data_dir=data_dir)
+
+            # 1. Native MCP log_prompt_term with visual_spec JSON object (no shell quoting)
+            res = mcp_app_server.handle_tool_call(
+                "log_prompt_term",
+                {
+                    "term": "Neubrutalism",
+                    "term_local": "新粗野主義",
+                    "lang": "zh-HK",
+                    "category": "UI / Visual",
+                    "spoken_phrase": "想要粗黑邊框加實色硬陰影",
+                    "plain_explanation": "高對比海報風介面風格。",
+                    "prompt_upgrade": "用 Neubrutalism 風格設計呢張卡。",
+                    "demo_type": "before-after",
+                    "demo_config": {
+                        "visual_spec": {
+                            "kind": "ui-card",
+                            "style": "neubrutalism",
+                            "accent": "#f59e0b",
+                            "title": "Launch Card",
+                        }
+                    },
+                    "agent": "Antigravity",
+                    "model": "Gemini",
+                    "mode": "chat",
+                },
+                paths=paths,
+            )
+            self.assertFalse(res.get("isError", False))
+            sc = res["structuredContent"]
+            self.assertTrue(sc["ok"])
+            self.assertEqual(sc["id"], "neubrutalism")
+            self.assertTrue(sc["has_visual_spec"])
+
+            # 2. Coaching cadence preference persists and surfaces in SessionStart hook (zero PII)
+            pref_res = mcp_app_server.handle_tool_call(
+                "app_save_ui_prefs", {"cadence": "quiet"}, paths=paths
+            )
+            self.assertEqual(pref_res["structuredContent"]["ui_prefs"]["cadence"], "quiet")
+            hook_out = agent_hook.handle_hook_payload(
+                {"hookEventName": "SessionStart", "modelName": "Gemini", "conversationId": "conv-cadence"},
+                paths=paths,
+            )
+            sys_msg = hook_out["injectSteps"][0]["systemMessage"]["systemMessage"]
+            self.assertIn("Coaching cadence: quiet", sys_msg)
+            self.assertNotIn("想要粗黑邊框", sys_msg)
+
+            # 3. Installed rules/AGENTS.md resolves <installed-skill-dir> cleanly
+            fake_home = td_path / "home"
+            fake_ws = td_path / "ws"
+            fake_home.mkdir()
+            fake_ws.mkdir()
+            inst = install_plugin.install_plugin(
+                scope="global", home_dir=fake_home, workspace_dir=fake_ws, repo_root=REPO_ROOT
+            )
+            self.assertTrue(inst["ok"])
+            installed_rule = (Path(inst["target"]) / "rules" / "AGENTS.md").read_text(encoding="utf-8")
+            self.assertNotIn("<installed-skill-dir>", installed_rule)
+            self.assertIn("log_prompt_term", installed_rule)
+            self.assertIn("skills/speak-to-learn-prompt-skill/scripts/log_vocab.py", installed_rule)
 
 
 if __name__ == "__main__":

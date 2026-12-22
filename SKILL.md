@@ -20,13 +20,13 @@ description: >-
   user opt-out.
 ---
 
-# Speak to Learn Prompt Skill (V9.0 Prompt Grimoire + Inline Coach + Obsidian Bridge)
+# Speak to Learn Prompt Skill (V9.2 Prompt Grimoire + Inline Coach + Obsidian Bridge)
 
 ## Core Philosophy & 3-Tier Frictionless UX
 
 Users know *what* they want in everyday speech ("人話"), but often lack the canonical term or official prompt pattern that unlocks reliable AI results on the first try. **Never force users to open a webpage or terminal to learn**—deliver instant value inline first, with optional visual and Obsidian layers on demand:
 
-1. **Tier 1 — Inline Prompt Coach (Default · Always On · Zero Setup)**: Solve the user's task first in their language, log early 1–2 unlocked terms or `🌟 Good Prompt Wins` (`--good-prompt`) via `scripts/log_vocab.py`, and append a compact **`🎯 Next Time Say This`** (or **`🌟 Good Prompt Win`**) box at the bottom of your chat reply. No browser or server required.
+1. **Tier 1 — Inline Prompt Coach (Default · Zero Setup · Adjustable Cadence)**: Solve the user's task first in their language, log early 1–2 unlocked terms or `🌟 Good Prompt Wins` (`good_prompt: true` via the native `log_prompt_term` MCP tool when available, or CLI `scripts/log_vocab.py`), and append a compact **`🎯 Next Time Say This`** (or **`🌟 Good Prompt Win`**) box. Respect the user's **Coaching Cadence** (`smart`: skip repetitive routine debug turns; `every`: every substantive turn; `quiet`: silent log only). No browser required.
 2. **Tier 2 — Beside-Agent Live Companion (Optional · On Demand)**:
    - **Native Antigravity MCP App Side-Pane (`open_speak_to_learn` / `install_plugin.py`)**: Single-file offline **V9.0 Open-Book Pixel Storybook Prompt Grimoire** (`ui/mcp_app.html` + stdlib `scripts/mcp_app_server.py`, `0` external runtime requests) inside Antigravity's Side Pane (`+`) & Left Sidebar across 8 views (`coach`, `composer`, `dna`, `atlas`, `quiz`, `vocab`, `recipes`, `obsidian`): **Pre-Flight Spell Composer & 4 Starter Combos** (`safe-refactor-trio`, `anti-slop-ui-pack`, `truth-seeker-review`, `cinematic-visual-kit`), **7-Domain Prompt DNA Radar** (Heptagon SVG + Top 3 blind spots, paired with metadata-only `agent_hook.py` `SessionStart` due/unmastered IDs & canonical names—`0` raw spoken text, `0` PII), **SM-2/FSRS 5s Recall Trial** (`Again [1]` / `Good [2]` / `Easy [3]` + **Mythic Gold Foil** seal), **12-Industry / 36-Term Field Atlas** (`tech`/`creative`/`pro`), and **offline `speechSynthesis` TTS**. For quick inline chat parameter widgets (`<= 450px`, zero server), `<agent-embed src="file:///<artifact_path>/widget.html"></agent-embed>` is also supported.
    - **Split-Terminal Live Coach (`watch`)**: Run `python scripts/log_vocab.py watch` (supports `--lang en|zh-HK|zh-CN|ja|ko|es`) beside Claude Code, `agy` CLI, Cursor, or Codex to stream live prompt-upgrade cards as `vocab.json` updates (`--once` for a single snapshot).
@@ -58,7 +58,7 @@ Scan the user's phrasing across the 7 canonical domains (`Prompting`, `AI Archit
 
 ### Step 3: Log early to local JSON & Markdown
 
-**Log Early & Match User Language**: Once you identify 0–2 terms or good-prompt wins, run `scripts/log_vocab.py` early (in parallel with reads/research or before writing a long final answer) so SSE UI, Desktop Sprite, and optional auto-synced Obsidian Vault update immediately. Pass `--agent`, `--model`, and `--mode voice|chat` on `add`/`batch` whenever known so the live agent pill updates automatically. Writes go to `~/.speak-to-learn/vocab.json` and `glossary.md` (or `$SPEAK_TO_LEARN_DATA_DIR`). When installed globally (e.g., `~/.agents/skills/speak-to-learn-prompt-skill/` or `~/.claude/skills/...`) and running from another workspace, replace `scripts/...` with `<skill-dir>/scripts/...` (where this `SKILL.md` lives). Strictly match the user's `--lang` (`en`, `zh-HK`, `zh-CN`, `ja`, `ko`, `es`, etc.) for explanations, `--prompt-upgrade`, and Obsidian `--lang` exports (NEVER emit Cantonese to non-Cantonese users); pass `--term-local` (`--term-zh` for Traditional Chinese) and one of the 7 canonical domains for `--category`.
+**Log Early & Match User Language**: Prefer the native **`log_prompt_term` MCP tool** whenever connected (zero shell quoting issues or cross-workspace path failures; passes `demo_config` as native JSON); fall back to `scripts/log_vocab.py` (using `<skill-dir>/scripts/log_vocab.py` when running from another workspace) when MCP is off. Run early (in parallel with reads/research) so Plugin Side-Pane, SSE UI, Desktop Companion, and optional auto-synced Obsidian Vault update immediately. Strictly match the user's `lang` (`en`, `zh-HK`, `zh-CN`, `ja`, `ko`, `es`, etc.) and one of the 7 canonical domains for `category`.
 
 **Single term (`add`):**
 ```bash

@@ -4,7 +4,7 @@
 
 # Speak to Learn Prompt Skill (`speak-to-learn-prompt-skill`)
 
-> **話しながら目で見て学ぶ ＋ V9.0 プロンプト魔導書（Learn-as-You-Speak + Prompt Grimoire）** — 日常の話し言葉（どんな言語でもOK）を、**Google Antigravity**・**Anthropic Claude**・**OpenAI**・**Google Gemini** の公式プロンプトハンドブック、トップ GitHub プロンプト工学ライブラリ、および世界の開発者コミュニティの実践知見に基づくプロ仕様プロンプトと、AI・UI/UX・エンジニアリングの正確な専門用語へと静かに変換する外部依存ゼロのオープンソース AI Agent Skill です——**30+1個のインタラクティブなミニデモ**、**スペルコンポーザー＆コンボ（Spell Composer）**、**7ドメイン Prompt DNA レーダー**、**SM-2/FSRS 5秒リコール＆神話ゴールドフォイル**、**12業界／36用語アトラス**、**オフライン `speechSynthesis` 発音**、任意の **KuroCat+ キーロガーゼロ・デスクトップコンパニオン**を備えています。
+> **話しながら目で見て学ぶ ＋ V9.2 プロンプト魔導書（Learn-as-You-Speak + Prompt Grimoire）** — 日常の話し言葉（6言語対応）を、**Google Antigravity**・**Anthropic Claude**・**OpenAI**・**Google Gemini** の公式プロンプトハンドブック、トップ GitHub プロンプト工学ライブラリ、開発者コミュニティの実践知見に基づくプロ仕様プロンプトと正確な専門用語へと静かに変換する外部依存ゼロのオープンソース AI Agent Skill ＆ ネイティブ Antigravity MCP App です——**30+1個のインタラクティブなミニデモ**、**72種のビジュアルモックアップ ＋ 動的 `demo_config.visual_spec` レンダラー**、**スペルコンポーザー＆コンボ**、**7ドメイン Prompt DNA レーダー**、**SM-2/FSRS 5秒リコール＆ゴールドフォイル**、**12業界／36用語アトラス**、**ネイティブ `log_prompt_term` MCP ツール ＋ コーチ頻度制御（`smart`/`every`/`quiet`）**、**オフライン `speechSynthesis` 発音**、任意の **KuroCat+ コンパニオン**を備えています。
 
 ![Speak to Learn Demo](../assets/demo.gif)
 
@@ -26,9 +26,19 @@
 
 | モード | 得られるもの | セットアップ |
 | --- | --- | --- |
-| **モード1：インライン・プロンプトコーチ**（*デフォルト*） | デュアルモードコーチ：Antigravity・Claude Code・Cursor・Codex のチャット内で、各返信の下に `🎯 Next Time Say This` 改善カード（または的確な指示を伝えたときの `🌟 Good Prompt Win` 称賛＆パターン保存）を表示し、裏で早めに自動記録。 | 不要 — Skill を入れて話すだけ |
-| **モード2：エージェント横のライブコンパニオン**（*任意*） | 常駐 **V9.0 KuroCat+ キーロガーゼロ・デスクトップコンパニオン**（Windows は `pythonw scripts/desktop_sprite.py`、macOS / Linux は `python3 scripts/desktop_sprite.py`。Windows ネイティブ・`pip` 不要の WPF HUD `--engine auto|wpf|tk`、**クリックスルーロック**、**3タブ右クリックメニュー**、**4状態ピクセル学者猫** ＋ **38種** 3D `.png`、コーチ／FSRS 5秒クイズ＋**ゴールドフォイル**／業界コンパス統合バブル、S/M/L サイズ、エッジピーク、`0%` キーフック、**Storybook Day/Night** ＆ **Spatial / Swiss** テーマ、**41** の組み込み概念、Windows 限定トレイ格納）、分割ターミナルコーチ（`watch`）、Antigravity **V9.0 見開きプロンプト魔導書**（`composer`・`dna`・`atlas`・FSRS `quiz` ビュー ＋ オフライン TTS）、そして **30+1 ミニデモ**＆**12業界／36用語アトラス**＆**口語逆引き**を備えた 6 言語 Web ワークベンチ（`serve_ui.py --open`）。 | コマンド1つ |
+| **モード1：インライン・プロンプトコーチ**（*デフォルト*） | デュアルモードコーチ：Antigravity・Claude Code・Cursor・Codex のチャット内で、`🎯 Next Time Say This` 改善カード（または的確な指示への `🌟 Good Prompt Win`）を添え、ネイティブ `log_prompt_term` MCP ツール（または CLI）で静かに記録。**コーチ頻度（`smart` / `every` / `quiet`）**で通知疲れも防げます。 | 不要 — Skill を入れて話すだけ |
+| **モード2：エージェント横のライブコンパニオン**（*任意*） | 常駐 **V9.2 KuroCat+ キーロガーゼロ・デスクトップコンパニオン**（Windows は `pythonw scripts/desktop_sprite.py`、macOS / Linux は `python3 scripts/desktop_sprite.py`。Windows ネイティブ・`pip` 不要の WPF HUD `--engine auto|wpf|tk`、**クリックスルーロック**、**3タブ右クリックメニュー**、**4状態ピクセル学者猫** ＋ **38種** 3D `.png`、コーチ／FSRS 5秒クイズ＋**ゴールドフォイル**／業界コンパス統合バブル、S/M/L サイズ、エッジピーク、`0%` キーフック、**Storybook Day/Night** ＆ **Spatial / Swiss** テーマ、**41** の組み込み概念、Windows 限定トレイ格納）、分割ターミナルコーチ（`watch`）、Antigravity **V9.2 見開きプロンプト魔導書**（`composer`・`dna`・`atlas`・FSRS `quiz` ビュー ＋ **72種のビジュアルモックアップ** ＋ 動的 `visual_spec` ＋ カスタム用語オフライン言語バッジ ＋ オフライン TTS）、そして **30+1 ミニデモ**＆**12業界／36用語アトラス**＆**口語逆引き**を備えた 6 言語 Web ワークベンチ（`serve_ui.py --open`）。 | コマンド1つ |
 | **モード3：1クリック Obsidian インポート** | ローカルの Obsidian Vault を自動検出（必要に応じて `obsidian-prefs --auto-sync` でローカル自動同期も選択可能、既定はオフ）し、プラグイン不要のアクティブ・リコールノート（`spoken_cue`/`next_prompt`/`tldr` 属性付きの 3 秒音読カード、余白のないフレームレス `/embed` デモ、折りたたみ式フルテンプレート、左右対比の Before/After 表、赤緑カラー分け `Mermaid` パス、応用シナリオ＋穴埋めドリル、Combo 連携リンク）、6 言語 `Speak-to-Learn MOC.md`、見やすい `Speak-to-Learn Board.canvas`、フラッシュカード形式 `Speak-to-Learn.base`、**18 個の公式＋コミュニティ実践レシピ**を書き出します——`export-obsidian`、デスクトップマスコット、Web UI の「**Obsidian へインポート**」モーダル、または単一カード書き出し / `obsidian://new` で実行できます。 | コマンド1つ、またはワンクリック |
+
+### プラットフォーム & AI ホスト対応マトリクス
+
+| 機能 | Windows | macOS / Linux | Antigravity | Claude Code / Cursor / Codex |
+| --- | --- | --- | --- | --- |
+| **インライン・プロンプトコーチ ＋ `SKILL.md`** | 完全対応 | 完全対応 | 完全（プラグイン / Skill） | 完全（独立 Skill） |
+| **6言語オフライン Web ワークベンチ（`serve_ui.py`）** | 完全対応 | 完全対応 | 完全対応 | 完全対応 |
+| **1クリック Obsidian 書き出し（`.md` / `.canvas` / `.base`）** | 完全対応 | 完全対応 | 完全対応 | 完全対応 |
+| **ネイティブサイドパネル MCP App ＋ `log_prompt_term`** | 完全対応 | 完全対応 | 完全（ネイティブプラグイン） | CLI フォールバック（`log_vocab.py`） |
+| **KuroCat+ デスクトップコンパニオン（`desktop_sprite.py`）** | ネイティブ WPF HUD ＋ クリックスルー ＋ トレイ | 改良版 Tkinter（*WPF 透過ロック・Windows トレイなし；Linux は `python3-tk` が必要な場合あり*） | 完全対応 | 完全対応 |
 
 ```bash
 pythonw scripts/desktop_sprite.py                                  # モード2（Windows；macOS/Linux は python3）：3D マスコット
@@ -78,7 +88,9 @@ python scripts/log_vocab.py export-obsidian --include-starter-pack # モード3�
 ## 主な特徴
 
 - **日常の話し言葉 ➔ 公式＆コミュニティ実践プレイブック**：カジュアルな音声依頼や Vibe Coding あるあるの不満を、**Google Antigravity**・**Anthropic Claude**・**OpenAI**・**Google Gemini** の公式ハンドブック、主要 GitHub ライブラリ（`dair-ai/Prompt-Engineering-Guide`、`f/prompts.chat`、`danielmiessler/fabric`、`x1xhlol/system-prompts-and-models-of-ai-tools`）、および開発者コミュニティの実践知見に沿ったコマンドへ変換します — 詳細は [../references/human-to-pro-prompts.md](../references/human-to-pro-prompts.md) と [../references/real-world-vague-speech.md](../references/real-world-vague-speech.md) を参照。
-- **V9.0 Bundle A — パーソナル Prompt スーパーパワー**：
+- **V9.2 プロンプト魔導書 ＆ パーソナル Prompt スーパーパワー**：
+  - **72種のビジュアルモックアップ ＋ 動的 `demo_config.visual_spec` エンジン**：組み込み用語はすべて専用 UI モックを表示し、新しい概念でも宣言的 `demo_config.visual_spec`（`ui-card`、`layout-grid`、`flow-diagram`、`slider-lab`、`metric-compare`）を渡せばコード変更なしで即時インタラクティブ描画されます。
+  - **ネイティブ `log_prompt_term` MCP ツール ＋ コーチ頻度制御**：Antigravity 上で構造化 JSON を直接渡せるためシェルエスケープや別ワークスペースでのパス問題を解消。プラグイン設定で `smart`（既定）/ `every` / `quiet` を切替でき、オフライン訳のないカスタム用語には `カスタム（元言語）` バッジを正直に表示します。
   - **スペルコンポーザー＆コンボ（`view: "composer"`）**：収集済み魔導書カード 2〜3 枚または 4 種のスターターコンボ（`safe-refactor-trio`、`anti-slop-ui-pack`、`truth-seeker-review`、`cinematic-visual-kit`）＋短いゴールを組み合わせて複合プロンプトを合成（`POST /api/compose`、`GET/POST/DELETE /api/combos`、MCP `app_compose_spell` / `app_save_combo` / `app_delete_combo`、ローカル `combos.json` 保存）。
   - **7ドメイン Prompt DNA レーダー＆セッション横断記憶 Hook（`view: "dna"`）**：インライン 7 軸七角形 SVG レーダー（`GET /api/dna`）で苦手ドメインと上位 3 件の期限切れ／未習得盲点を可視化。`agent_hook.py` の `SessionStart` は**メタデータのみ**（用語 ID と正式英語名のみ、生の発話・PII ゼロ）を注入し、次の会話でも自然に復習を促します。
   - **外部依存ゼロ SM-2/FSRS 間隔反復＆ミシック・ゴールドフォイル（Gold Foil）**：魔導書の 5 秒リコール試験、Web UI、KuroCat+ WPF バブルで **Again `[1]` / Good `[2]` / Easy `[3]`** の 3 段階評価に対応（`POST /api/srs/review`、MCP `app_review_srs`）。定着したカードには**ゴールドフォイル**の枠と刻印が解放されます。
@@ -131,17 +143,16 @@ AI に頼むとき、多くの人は日常の話し言葉でそのまま話し�
   AI Agent（SKILL.md + domain-jargon.md + human-to-pro-prompts.md + real-world-vague-speech.md で動作）
   ├─ 1. 日常の話し言葉を公式＆コミュニティ手法へ変換しつつ、まず本来のタスクを完璧に遂行
   ├─ 2. 効果の高い専門用語を 0〜2 個抽出し、31 種の demo_type ID（30 + 1）にマッピング
-  ├─ 3. バックグラウンドで静かに実行：
-  │     python scripts/log_vocab.py add --lang <lang> --term-local "..." ...
-  │       ├──► ~/.speak-to-learn/vocab.json   （重複排除＋履歴＋FSRS 状態つきの構造化 JSON）
+  ├─ 3. ネイティブ MCP ツール `log_prompt_term`（または CLI `log_vocab.py add`）で静かに記録：
+  │       ├──► ~/.speak-to-learn/vocab.json   （重複排除＋visual_spec＋FSRS 状態つきの構造化 JSON）
   │       └──► ~/.speak-to-learn/glossary.md  （Obsidian 対応 Markdown 用語集）
-  └─ 4. 回答の末尾に `🎯 Next Time Say This` インライン・プロンプトアップグレードカードを追記
+  └─ 4. コーチ頻度（`smart`/`every`/`quiet`）に応じて `🎯 Next Time Say This` カードを追記
                 │
                 ▼
-  V9.0 見開き魔導書（ネイティブ MCP App ＋ 6言語 Web UI）· KuroCat+ コンパニオン（`0.35s` ローカル監視）
+  V9.2 見開き魔導書（ネイティブ MCP App ＋ 6言語 Web UI）· KuroCat+ コンパニオン（`0.35s` ローカル監視）
   └─ 即時 SSE `< 200ms` 配信（4秒フォールバック）· EN / 廣東話 / 简体中文 / 日本語 / 한국어 / Español を切替
-     スペルコンポーザー＆4種コンボ · 7ドメイン DNA レーダー · FSRS 5秒リコール＋ゴールドフォイル · 12業界アトラス
-     口語逆引き検索 · 30+1個のミニデモを体験 · 18個のスターターレシピ · 1クリック Obsidian 同期
+     72種モックアップ＋動的 visual_spec · スペルコンポーザー＆4種コンボ · 7ドメイン DNA レーダー
+     FSRS 5秒リコール＋ゴールドフォイル · 12業界アトラス · 30+1個のミニデモ · 1クリック Obsidian 同期
 ```
 
 ---
@@ -275,9 +286,9 @@ cd speak-to-learn-prompt-skill
 
 このリポジトリは単一ソースで**プラグイン／スタンドアロン Skill の両対応**です。お使いのツールに合わせて選択できます。
 
-#### 方法 A — ネイティブ Antigravity プラグイン（V9.0 魔導書 MCP App ＋ スペルコンポーザー ＋ DNA レーダー ＋ ワンクリック ON/OFF）
+#### 方法 A — ネイティブ Antigravity プラグイン（V9.2 魔導書 MCP App ＋ `log_prompt_term` ツール ＋ 頻度制御 ＋ ワンクリック ON/OFF）
 
-外部依存ゼロのインストーラーを実行すると、Skill・`plugin.json`・**V9.0 ネイティブ Antigravity サイドパネル＆左サイドバー MCP App**（`mcp_config.json` ＋ Python 標準ライブラリ製 `mcp_app_server.py` ＋ 単一ファイルオフラインの**見開きプロンプト魔導書** `ui/mcp_app.html`：`composer`・`dna`・`atlas`・FSRS `quiz` ビュー、オフライン `speechSynthesis` TTS、ワンクリックチャット送信）・簡潔な常時ルール（`rules/AGENTS.md`）・ルート配置のメタデータ専用ハンドシェイク＆盲点リマインダー Hook（`hooks.json`）・SVG ロゴを `~/.gemini/config/plugins/speak-to-learn/` にまとめます。
+外部依存ゼロのインストーラーを実行すると、Skill・`plugin.json`（`9.2.0`）・**V9.2 ネイティブ Antigravity サイドパネル＆左サイドバー MCP App**（`mcp_config.json` ＋ Python 標準ライブラリ製 `mcp_app_server.py` ＋ 単一ファイルオフラインの**見開きプロンプト魔導書** `ui/mcp_app.html`：`composer`・`dna`・`atlas`・FSRS `quiz` ビュー、72種モックアップ、動的 `visual_spec`、コーチ頻度設定、オフライン `speechSynthesis` TTS、ワンクリックチャット送信）・簡潔な常時ルール（`rules/AGENTS.md`：絶対スクリプトパス自動解決）・ルート配置のメタデータ専用ハンドシェイク＆盲点リマインダー Hook（`hooks.json`）・SVG ロゴを `~/.gemini/config/plugins/speak-to-learn/` にまとめます。
 
 ```bash
 python3 -B scripts/install_plugin.py --clean-standalone
@@ -414,7 +425,7 @@ python scripts/log_vocab.py recipe-delete --id <id>
 - `--lang` には `en`、`zh-HK`、`zh-CN`、`ja`、`ko`、`es` を指定できます。
 - `--term-local` に各言語の訳語を保存します（後方互換のため `--term-zh` も利用可能）。
 
-### `scripts/desktop_sprite.py`（V9.0 KuroCat+ キーロガーゼロ・コンパニオン — pip 不要 WPF HUD ＆ Tk フォールバック）
+### `scripts/desktop_sprite.py`（V9.2 KuroCat+ キーロガーゼロ・コンパニオン — pip 不要 WPF HUD ＆ Tk フォールバック）
 
 ```bash
 # Windows（コンソール枠なし — desktop_companion_wpf.ps1 によるネイティブ WPF UI が既定）：
@@ -458,25 +469,31 @@ python3 scripts/desktop_sprite.py [--theme spatial|swiss|storybook-day|storybook
 
 ---
 
-## プロジェクト構成
+## プロジェクト構成とソースの透明性
+
+エンドユーザーは **`pip` も `npm` も不要**（同梱のオフライン単一ファイル `ui/mcp_app.html` と `ui/index.html` をそのまま実行）です。MCP App UI のソースを監査・編集したいコントリビューターは [`../mcp-app-src/`](../mcp-app-src/) を参照し、`cd mcp-app-src && npm install && npm run build` でローカル再ビルドできます。
 
 ```text
 speak-to-learn-prompt-skill/
 ├── .github/
 │   └── workflows/
-│       └── official-handbook-radar.yml # クラウド CI 専用の月次公式ハンドブック監視（端末通信ゼロ）
+│       └── official-handbook-radar.yml # クラウド CI 専用の月次公式ハンドブック監視（端末通信ゼロ・403 PR 緩和付き）
 ├── SKILL.md                      # AI Agent Skill のコア指示と4ステップワークフロー
 ├── assets/
-│   ├── demo.gif                  # 音声記録・ミニデモ・Obsidian 連携の流れを示すアニメーションデモ
+│   ├── demo.gif                  # 音声記録・visual_spec・ミニデモ・Obsidian 連携アニメーションデモ
 │   ├── logo.svg                  # Antigravity プラグインカード用の正方形透過 SVG ロゴ
 │   └── sprites/                  # 同梱の立体造形 3D 透過 .png マスコット 38種（128x128 RGBA）
 │       └── pixelcat/             # 4状態ピクセル学者猫透過 PNG（idle, think, eureka, sleep）
+├── mcp-app-src/                  # ui/mcp_app.html の透明なフロントエンドソース（任意ローカル再ビルド用・実行時依存ゼロ）
+│   ├── app.mjs                   # ES モジュール本体（72種モックアップ・動的 visual_spec・コーチ頻度・6言語 UI）
+│   ├── build.mjs                 # 相対パス対応単一ファイルバンドラー -> ../ui/mcp_app.html
+│   └── package.json              # 開発時専用ビルド設定（node_modules は gitignore 済み）
 ├── plugin/
-│   ├── plugin.json               # ネイティブ Antigravity プラグインマニフェスト（V9.0.0 マニフェスト・ロゴ・プロンプト3件）
+│   ├── plugin.json               # ネイティブ Antigravity プラグインマニフェスト（V9.2.0 マニフェスト・ロゴ・プロンプト3件）
 │   ├── mcp_config.json           # ネイティブ Antigravity MCP App 設定（サイドパネル＋サイドバー入口）
-│   ├── hooks.json                # ルート配置のメタデータ専用ライフサイクル＆盲点リマインダー Hook（マイク・生テキスト不使用）
+│   ├── hooks.json                # ルート配置のメタデータ専用ライフサイクル・頻度＆盲点リマインダー Hook（マイク・生テキスト不使用）
 │   └── rules/
-│       └── AGENTS.md             # プラグイン有効時のみ働く簡潔な常時コーチングルール
+│       └── AGENTS.md             # プラグイン有効時のみ働く簡潔な常時コーチングルール（log_prompt_term 優先）
 ├── docs/
 │   ├── README.zh-HK.md           # 廣東話 / 繁體中文ドキュメント
 │   ├── README.zh-CN.md           # 简体中文ドキュメント
@@ -489,29 +506,31 @@ speak-to-learn-prompt-skill/
 │   ├── human-to-pro-prompts.md   # 日常の話し言葉 ➔ 公式 AI & コミュニティレシピ集（24種）
 │   ├── obsidian-playbooks.json   # 6言語アクティブ・リコール Obsidian ノート UI 文字列・コンボ・概念教材
 │   ├── official-radar-state.json # クラウド専用公式ハンドブック監視 CI のベースライン状態ファイル
-│   └── real-world-vague-speech.md # 海外フォーラム／YouTube の「言語化しにくい表現」逆引き集（37件）
+│   ├── real-world-vague-speech.md # 海外フォーラム／YouTube の「言語化しにくい表現」逆引き集（37件）
+│   ├── sprite-i18n.json          # モジュール化 6 言語デスクトップコンパニオン文言・41 概念（0 外部 URL）
+│   └── starter-recipes-i18n.json # モジュール化 6 言語スターターレシピデータ（0 外部 URL）
 ├── examples/
 │   ├── voice-sessions.md         # 6言語の音声セッション全編デモ（話し言葉 ➔ プロ版プロンプト ➔ ミニデモ）
 │   └── sample-vocab.json         # 7ドメイン・6言語を網羅したインポート可能なサンプル用語集
 ├── scripts/
 │   ├── check_official_docs.py    # クラウド CI／メンテナー専用の公式ドキュメント差分チェッカー（HTTPS許可リスト）
-│   ├── agent_hook.py             # 外部依存ゼロの Python 標準ライブラリ製メタデータ専用ハートビート＆SessionStart 盲点 Hook
+│   ├── agent_hook.py             # 外部依存ゼロの Python 標準ライブラリ製メタデータ専用ハートビート・頻度＆盲点 Hook
 │   ├── desktop_companion_wpf.ps1 # 純 ASCII・pip 不要 Windows WPF KuroCat+ HUD（透過ロック・3タブ・0フック）
 │   ├── desktop_sprite.py         # KuroCat+ デスクトップコンパニオン（4状態ピクセル猫 + 38種3D PNG・ローカル専用）
-│   ├── install_plugin.py         # 外部依存ゼロの Antigravity プラグインパッケージャ・インストーラー
+│   ├── install_plugin.py         # 外部依存ゼロの Antigravity プラグインパッケージャ・パス解決・インストーラー
 │   ├── log_vocab.py              # 用語・FSRS・スペル合成・DNA・業界アトラス・カスタムレシピ CLI
-│   ├── mcp_app_server.py         # 外部依存ゼロ Python 標準ライブラリ MCP App stdio サーバー（V9.0 魔導書・合成・DNA・FSRS・アトラス）
+│   ├── mcp_app_server.py         # 外部依存ゼロ Python 標準ライブラリ MCP App stdio サーバー（V9.2 魔導書・log_prompt_term・頻度制御）
 │   └── serve_ui.py               # 外部依存ゼロのローカル HTTP + SSE サーバー & REST API（/api/compose・/api/dna・/api/srs/review・/api/atlas）
 ├── templates/
 │   ├── antigravity-hooks.json    # 完全オプトインの Antigravity メタデータ専用 Hook テンプレート
 │   └── glossary-template.md      # Obsidian 向け Markdown 用語集テンプレート
 ├── ui/
-│   ├── index.html                # 単一ファイル・オフライン 6言語ワークベンチ（V9.0 魔導書・合成・DNA・FSRS・業界アトラス）
-│   └── mcp_app.html              # 単一ファイル・オフライン V9.0 見開き魔導書 MCP App（合成・DNA・FSRS・アトラス・オフライン TTS）
+│   ├── index.html                # 単一ファイル・オフライン 6言語ワークベンチ（V9.2 魔導書・visual_spec・合成・DNA・FSRS・アトラス）
+│   └── mcp_app.html              # 事前ビルド済み単一ファイル・オフライン V9.2 見開き魔導書 MCP App（mcp-app-src/ から生成）
 ├── tests/
-│   └── test_log_vocab.py         # 単体テスト・CLI サブプロセステスト・HTTP 結合テスト
+│   └── test_log_vocab.py         # 単体テスト・CLI サブプロセス・MCP stdio・HTTP 結合テスト
 ├── .gitignore
-├── CONTRIBUTING.md               # レシピ・用語マッピング・ミニデモ・多言語ドキュメント貢献ガイド
+├── CONTRIBUTING.md               # レシピ・用語マッピング・ミニデモ・mcp-app-src・多言語ドキュメント貢献ガイド
 ├── LICENSE                       # MIT License
 └── README.md                     # 英語メインドキュメント
 ```

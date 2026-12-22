@@ -4,7 +4,7 @@
 
 # Speak to Learn Prompt Skill (`speak-to-learn-prompt-skill`)
 
-> **Learn-as-You-Speak + V9.0 Prompt Grimoire** — A zero-dependency, open-source AI Agent Skill that quietly translates everyday human speech in any language into **official AI prompts & community vibe-coding rescues** (from **Google Antigravity**, **Anthropic Claude**, **OpenAI**, **Google Gemini**, top GitHub prompt engineering libraries, and global developer forums) plus canonical AI, UI/UX, and engineering terminology — paired with **30+1 interactive Mini Demos**, **Pre-Flight Spell Composer & Combos**, **7-Domain Prompt DNA Radar**, **SM-2/FSRS 5s Recall + Mythic Gold Foil**, **12-Industry / 36-Term Field Atlas**, **offline `speechSynthesis` TTS**, and the optional **KuroCat+ Zero-Keylogger Companion**.
+> **Learn-as-You-Speak + V9.2 Prompt Grimoire** — A zero-dependency, open-source AI Agent Skill & Native Antigravity MCP App that quietly translates everyday human speech in 6 languages into **official AI prompts & community vibe-coding rescues** (from **Google Antigravity**, **Anthropic Claude**, **OpenAI**, **Google Gemini**, top GitHub prompt libraries, and developer forums) plus canonical AI, UI/UX, and engineering terminology — paired with **30+1 interactive Mini Demos**, **72 bespoke visual artboards + dynamic `demo_config.visual_spec` UI renderer for brand-new concepts**, **Pre-Flight Spell Composer & Combos**, **7-Domain Prompt DNA Radar**, **SM-2/FSRS 5s Recall + Mythic Gold Foil**, **12-Industry / 36-Term Field Atlas**, **native `log_prompt_term` MCP tool + Coaching Cadence (`smart`/`every`/`quiet`)**, **offline `speechSynthesis` TTS**, and the optional **KuroCat+ Zero-Keylogger Companion**.
 
 ![Speak to Learn Demo](assets/demo.gif)
 
@@ -26,9 +26,19 @@ Open your AI agent (Antigravity, Claude Code, Cursor, Codex) and just talk. When
 
 | Mode | What You Get | Setup |
 | --- | --- | --- |
-| **1. Inline Prompt Coach** *(default)* | Dual-Mode Coaching inside Antigravity, Claude Code, Cursor, and Codex chats: a `🎯 Next Time Say This` upgrade box (or `🌟 Good Prompt Win` praise via `--good-prompt`) beneath replies + early background logging. | None — install the skill and talk |
-| **2. Beside-Agent Live Companion** *(optional)* | Floating **V9.0 KuroCat+ Zero-Keylogger Companion** (`pythonw scripts/desktop_sprite.py` on Windows; `python3 scripts/desktop_sprite.py` on macOS/Linux; native zero-pip Windows WPF HUD via `--engine auto|wpf|tk`, **Click-Through Lock**, **3-Tab Menu**, **4-State Pixel Scholar Cat** + **38** 3D `.png` mascots, Coach / FSRS 5s Quiz + **Mythic Gold Foil** / Quick Term Compass bubble, S/M/L size, Edge Peek, `0%` keystroke hooks, **Storybook Day/Night**, **Spatial Liquid Glass** & **Swiss Monochrome Lab** themes, **41** localized concepts, Windows-only tray hide), split-terminal live coach (`watch`), Antigravity **V9.0 Open-Book Prompt Grimoire** (`composer`, `dna`, `atlas`, and FSRS `quiz` views + offline TTS), and the 6-language Web Workbench (`serve_ui.py --open`) with **30+1 Mini Demos**, **12-Industry / 36-Term Field Atlas**, & **Colloquial Reverse-Finder**. | One command |
+| **1. Inline Prompt Coach** *(default)* | Dual-Mode Coaching inside Antigravity, Claude Code, Cursor, and Codex chats: a `🎯 Next Time Say This` upgrade box (or `🌟 Good Prompt Win` praise via `--good-prompt`) beneath replies + early logging via the native `log_prompt_term` MCP tool (or CLI fallback), configurable via **Coaching Cadence** (`smart` / `every` / `quiet`) to prevent coaching fatigue. | None — install the skill and talk |
+| **2. Beside-Agent Live Companion** *(optional)* | Floating **V9.2 KuroCat+ Zero-Keylogger Companion** (`pythonw scripts/desktop_sprite.py` on Windows; `python3 scripts/desktop_sprite.py` on macOS/Linux; native zero-pip Windows WPF HUD via `--engine auto|wpf|tk`, **Click-Through Lock**, **3-Tab Menu**, **4-State Pixel Scholar Cat** + **38** 3D `.png` mascots, Coach / FSRS 5s Quiz + **Mythic Gold Foil** / Quick Term Compass bubble, S/M/L size, Edge Peek, `0%` keystroke hooks, **Storybook Day/Night**, **Spatial Liquid Glass** & **Swiss Monochrome Lab** themes, **41** localized concepts, Windows-only tray hide), split-terminal live coach (`watch`), Antigravity **V9.2 Open-Book Prompt Grimoire** (`composer`, `dna`, `atlas`, and FSRS `quiz` views + **72 bespoke artboards** + dynamic `visual_spec` renderer + honest offline custom-term language badges + offline TTS), and the 6-language Web Workbench (`serve_ui.py --open`) with **30+1 Mini Demos**, **12-Industry / 36-Term Field Atlas**, & **Colloquial Reverse-Finder**. | One command |
 | **3. 1-Click Obsidian Prompt Import** | Auto-detects your local Obsidian vaults (or runs via opt-in `obsidian-prefs --auto-sync`, off by default) and writes zero-plugin Active-Recall notes (3-second Speak-It card with `spoken_cue`/`next_prompt`/`tldr` properties, tight frameless compact `/embed` demo, collapsed full template, side-by-side Before/After table, red/green Mermaid paths, transfer-scenario + fill-in-the-blank drill, Combo links), 6-language `Speak-to-Learn MOC.md`, readable `Speak-to-Learn Board.canvas`, Flashcard `Speak-to-Learn.base`, and **18 official + community starter recipes** — via `export-obsidian`, the Desktop Sprite, the Web UI **Import to Obsidian** modal, or single-card export / `obsidian://new`. | One command or one click |
+
+### Platform & AI Host Support Matrix
+
+| Capability | Windows | macOS / Linux | Antigravity | Claude Code / Cursor / Codex |
+| --- | --- | --- | --- | --- |
+| **Inline Prompt Coach + `SKILL.md`** | Full | Full | Full (Plugin or Skill) | Full (Standalone Skill) |
+| **6-Language Offline Web Workbench (`serve_ui.py`)** | Full | Full | Full | Full |
+| **1-Click Obsidian Export (`.md` / `.canvas` / `.base`)** | Full | Full | Full | Full |
+| **Native Side-Pane MCP App + `log_prompt_term` Tool** | Full | Full | Full (Native Plugin) | CLI fallback (`log_vocab.py`) |
+| **KuroCat+ Desktop Companion (`desktop_sprite.py`)** | Native WPF HUD + Click-Through + Tray | Upgraded Tkinter *(no WPF Click-Through / Windows tray; Linux may need `python3-tk`)* | Full | Full |
 
 ```bash
 pythonw scripts/desktop_sprite.py                                  # Mode 2 (Windows; python3 on macOS/Linux): 3D Sprite
@@ -78,11 +88,13 @@ We built **Learn-as-You-Speak + Visual Companion** so you never have to pause re
 ## Core Features
 
 - **Everyday Speech ➔ Official & Community Prompt Playbook**: Translates casual voice phrasing and messy vibe-coding rants into structured prompts and agent commands grounded in official handbooks from **Google Antigravity**, **Anthropic Claude**, **OpenAI**, and **Google Gemini**, top GitHub prompt engineering libraries (`dair-ai/Prompt-Engineering-Guide`, `f/prompts.chat`, `danielmiessler/fabric`, `x1xhlol/system-prompts-and-models-of-ai-tools`), and global community findings — see [references/human-to-pro-prompts.md](references/human-to-pro-prompts.md) and [references/real-world-vague-speech.md](references/real-world-vague-speech.md).
-- **V9.0 Bundle A — Personal Prompt Superpowers**:
+- **V9.2 Prompt Grimoire & Personal Prompt Superpowers**:
+  - **72 Bespoke Visual Artboards + Dynamic `demo_config.visual_spec` Engine**: Every built-in concept renders a real miniature UI mockup/diagram in the Grimoire, and **any brand-new concept** logged with declarative `demo_config.visual_spec` (`ui-card`, `layout-grid`, `flow-diagram`, `slider-lab`, `metric-compare`) immediately renders a custom interactive visual card in both the Native MCP App and Web Workbench with zero code edits.
+  - **Native `log_prompt_term` MCP Tool & Coaching Cadence Control**: Agents inside Antigravity log concepts cleanly via structured JSON (`log_prompt_term`) with zero shell-escaping bugs or cross-workspace script-path issues, while users can tune **Coaching Cadence** (`smart` default / `every` / `quiet`) inside Plugin Settings to prevent coaching fatigue.
   - **Pre-Flight Spell Composer & Combos (`view: "composer"`)**: Pick 2–3 collected Grimoire cards or a 1-click Starter Combo (`safe-refactor-trio`, `anti-slop-ui-pack`, `truth-seeker-review`, `cinematic-visual-kit`) + a short goal to compile a Composite Power Prompt (`POST /api/compose`, `GET/POST/DELETE /api/combos`, MCP `app_compose_spell` / `app_save_combo` / `app_delete_combo`, stored locally in `combos.json`).
-  - **7-Domain Prompt DNA Radar & Cross-Session Hook Memory (`view: "dna"`)**: Inline 7-axis Heptagon SVG radar (`GET /api/dna`) highlights weakest domains and Top 3 overdue/unmastered blind spots. `agent_hook.py` `SessionStart` appends **metadata-only** due/unmastered term IDs & canonical names (zero raw spoken text, zero PII) so your agent gently reinforces weak spots across sessions.
+  - **7-Domain Prompt DNA Radar & Cross-Session Hook Memory (`view: "dna"`)**: Inline 7-axis Heptagon SVG radar (`GET /api/dna`) highlights weakest domains and Top 3 overdue/unmastered blind spots. `agent_hook.py` `SessionStart` appends **metadata-only** due/unmastered term IDs, canonical names, and active `cadence` (zero raw spoken text, zero PII) so your agent gently reinforces weak spots across sessions.
   - **Zero-Dep SM-2/FSRS Spaced Repetition & Mythic Gold Foil**: Grade 5s Recall trials with **Again `[1]`**, **Good `[2]`**, and **Easy `[3]`** across the Grimoire MCP App, Web UI, and KuroCat+ WPF bubble (`POST /api/srs/review`, MCP `app_review_srs`). Consistent recalls unlock a **Mythic Gold Foil** border & seal on mastered cards.
-  - **Offline `speechSynthesis` Pronunciation TTS**: Click the speaker button on Grimoire cards, 5s Trial answers, and Atlas entries to hear canonical English terms via browser-native `window.speechSynthesis` (graceful no-op if unavailable; zero mic, zero external network).
+  - **Offline `speechSynthesis` Pronunciation TTS & Transparent Custom-Term Badges**: Click the speaker button on Grimoire cards, 5s Trial answers, and Atlas entries to hear canonical English terms via browser-native `window.speechSynthesis` (graceful no-op if unavailable; zero mic, zero external network). User-created custom terms without an offline translation for the selected UI language transparently show an honest `Custom offline (<lang>)` badge.
 - **Open-Book Pixel Storybook Grimoire & 12-Industry Field Atlas (36 Sample Terms)**: Collect pro prompts inside a tactile two-page **Open-Book Prompt Grimoire** (colored bookmark tabs, RPG level & pixel XP bar, collected/pinned/mastered cards, plus `storybook-day` warm parchment & `storybook-night` midnight library themes) and explore the **12-Industry / 36-Term Field Atlas** (`references/field-atlas-directory.json` across `tech`, `creative`, and `pro` groups — "where to find pro terms" with authoritative free glossaries, 1-click Collect to Grimoire, and a **1-click AI Field-Mapper** prompt via `GET /api/atlas` or MCP `view: "atlas"`).
 - **Zero Third-Party Dependencies & Multi-Theme Design System**: Pure Python 3.9+ standard library + single-file offline HTML/CSS/JS (no `npm install`, no `pip install`, no external fonts or CDNs). Across the Web Workbench, Native MCP App Grimoire, and KuroCat+ Companion, switch seamlessly among **Storybook Day / Night**, **Spatial Liquid Glass** (dark translucent glass + aurora teal), and **Swiss Monochrome Lab** (crisp white + electric cobalt) — plus **Storybook Minimal** inside the Native MCP App Grimoire.
 - **Task-First, Dual-Mode Coaching**: Completes your code, UI, or prompt completely first, then logs early and appends either a concise `🎯 Next Time Say This` upgrade box — written in **your native spoken language** with canonical pro terms/commands/XML tags embedded — or **`🌟 Good Prompt Win`** praise (`--good-prompt` / `--kind good-prompt`) when you nail a clear pattern so strong habits stick.
@@ -131,17 +143,16 @@ Most users talk to AI in natural everyday speech — *"interview me before codin
   AI Agent (guided by SKILL.md + domain-jargon.md + human-to-pro-prompts.md + real-world-vague-speech.md)
   ├─ 1. Translates everyday speech with official & community prompt patterns, solving your primary task first
   ├─ 2. Extracts 0–2 high-leverage terms & maps each to one of 31 demo_type IDs (30 + 1)
-  ├─ 3. Silently runs:
-  │     python scripts/log_vocab.py add --lang <lang> --term-local "..." ...
-  │       ├──► ~/.speak-to-learn/vocab.json   (structured store, dedup + history + FSRS state)
+  ├─ 3. Silently logs via native MCP tool `log_prompt_term` (or CLI fallback `log_vocab.py add`):
+  │       ├──► ~/.speak-to-learn/vocab.json   (structured store, dedup + visual_spec + FSRS state)
   │       └──► ~/.speak-to-learn/glossary.md  (Obsidian-friendly Markdown glossary)
-  └─ 4. Appends a `🎯 Next Time Say This` inline prompt-upgrade box at the end of its reply
+  └─ 4. Appends a `🎯 Next Time Say This` inline prompt-upgrade box (honoring Coaching Cadence)
                 │
                 ▼
-  V9.0 Open-Book Grimoire (Native MCP App + 6-Lang Web UI) · KuroCat+ Companion (`0.35s` local watch)
+  V9.2 Open-Book Grimoire (Native MCP App + 6-Lang Web UI) · KuroCat+ Companion (`0.35s` local watch)
   └─ Instant SSE push `< 200ms` (4s fallback) · Switch EN / 廣東話 / 简体中文 / 日本語 / 한국어 / Español
-     Spell Composer & 4 Combos · 7-Domain DNA Radar · FSRS 5s Recall + Gold Foil · 12-Industry Atlas
-     Colloquial Reverse-Finder · 30+1 live Mini Demos · 18 Starter Recipes · 1-Click Obsidian Sync
+     72 Bespoke Artboards + Dynamic visual_spec · Spell Composer & 4 Combos · 7-Domain DNA Radar
+     FSRS 5s Recall + Gold Foil · 12-Industry Atlas · 30+1 live Mini Demos · 1-Click Obsidian Sync
 ```
 
 ---
@@ -180,7 +191,10 @@ Experience the full **Learn-as-You-Speak + Visual Companion** loop end-to-end in
 
 ## 7-Domain Learning Directory & 30+1 Interactive Mini Demos
 
-Every logged concept belongs to one of **7 Canonical Domains** and maps to one of **31 canonical `demo_type` IDs** (30 bespoke interactive Mini Demos + 1 universal fallback).
+Every logged concept belongs to one of **7 Canonical Domains** (`Prompting`, `AI Architecture`, `Agents & Tools`, `UI / Visual`, `Layout`, `Motion & UX`, `Engineering & Perf`) and maps to one of **31 canonical `demo_type` IDs** (30 bespoke interactive Mini Demos + `before-after` universal fallback with dynamic `demo_config.visual_spec`).
+
+<details>
+<summary><strong>Expand all 7 Domains & 30+1 Interactive Mini Demos</strong></summary>
 
 ### 1. `Prompting`
 *Why it matters:* Moves you from trial-and-error chatting to deterministic instructions that control reasoning steps, format consistency, honesty, and creativity.
@@ -258,7 +272,9 @@ Every logged concept belongs to one of **7 Canonical Domains** and maps to one o
 
 | `demo_type` | Concept | Interactive Mini Demo |
 | --- | --- | --- |
-| `before-after` | *(Any other technical term)* | Interactive **Spoken / Split Comparison / Pro Upgrade** toggle (customizable via `--demo-config`) |
+| `before-after` | *(Any other technical term)* | Interactive **Spoken / Split Comparison / Pro Upgrade** toggle + custom interactive UI mockups via `demo_config.visual_spec` |
+
+</details>
 
 ---
 
@@ -275,9 +291,9 @@ cd speak-to-learn-prompt-skill
 
 This repository is **dual-mode** from a single source of truth — choose whichever fits your AI client:
 
-#### Option A — Native Antigravity Plugin (V9.0 Prompt Grimoire MCP App + Spell Composer + DNA Radar + 1-Click On/Off)
+#### Option A — Native Antigravity Plugin (V9.2 Prompt Grimoire MCP App + `log_prompt_term` Tool + Cadence + 1-Click On/Off)
 
-Run the zero-dependency installer to package the Skill, `plugin.json`, **V9.0 Native Antigravity Side-Pane & Sidebar MCP App** (`mcp_config.json` + zero-pip `mcp_app_server.py` + offline **Open-Book Prompt Grimoire** `ui/mcp_app.html` with `composer`, `dna`, `atlas`, and FSRS `quiz` views, offline `speechSynthesis` TTS & 1-click chat send), compact always-on rule (`rules/AGENTS.md`), root metadata-only handshake & blind-spot hook (`hooks.json`), and SVG logo into `~/.gemini/config/plugins/speak-to-learn/`:
+Run the zero-dependency installer to package the Skill, `plugin.json` (`9.2.0`), **V9.2 Native Antigravity Side-Pane & Sidebar MCP App** (`mcp_config.json` + zero-pip `mcp_app_server.py` + offline **Open-Book Prompt Grimoire** `ui/mcp_app.html` with `composer`, `dna`, `atlas`, and FSRS `quiz` views, 72 bespoke artboards, dynamic `visual_spec`, Coaching Cadence, offline `speechSynthesis` TTS & 1-click chat send), compact always-on rule (`rules/AGENTS.md` with auto-resolved skill script path), root metadata-only handshake & blind-spot hook (`hooks.json`), and SVG logo into `~/.gemini/config/plugins/speak-to-learn/`:
 
 ```bash
 python -B scripts/install_plugin.py --clean-standalone
@@ -414,7 +430,7 @@ python scripts/log_vocab.py recipe-delete --id <id>
 - `--lang` accepts `en`, `zh-HK`, `zh-CN`, `ja`, `ko`, `es`.
 - `--term-local` stores the localized term name (`--term-zh` remains supported for backwards compatibility).
 
-### `scripts/desktop_sprite.py` (V9.0 KuroCat+ Zero-Keylogger Companion — Zero-Pip WPF HUD & Tk Fallback)
+### `scripts/desktop_sprite.py` (V9.2 KuroCat+ Zero-Keylogger Companion — Zero-Pip WPF HUD & Tk Fallback)
 
 ```bash
 # Windows (windowless GUI — defaults to native WPF HUD via desktop_companion_wpf.ps1):
@@ -428,6 +444,9 @@ python3 scripts/desktop_sprite.py [--theme spatial|swiss|storybook-day|storybook
 - Features the **4-State Pixel Scholar Cat** (`assets/sprites/pixelcat/{idle,think,eureka,sleep}.png`, driven purely by local `vocab.json` / pause / session state) **plus 38 sculptural 3D transparent `.png` mascots** (`128×128` RGBA, zero emoji stickers, plus custom `.png`/`.gif`) and **41** localized built-in concepts across 6 languages (auto-detects the OS system language on first run; `--lang en|zh-HK|zh-CN|ja|ko|es` still overrides), 1-click **Pause/Watch (`⏸` / `▶`)**, and **Auto-Hide** (`0.35s` active watch default, `0` disk checks when paused). `--start-hidden` and Notification Area System Tray hide/restore are **Windows-only**. **0% keystroke hooks**, zero mic, zero network, zero external fonts/URLs, zero OS startup persistence.
 
 ### `scripts/serve_ui.py` REST API
+
+<details>
+<summary><strong>Expand Local REST API Endpoints (21 routes, 127.0.0.1 loopback-only)</strong></summary>
 
 | Method | Endpoint | Description |
 | --- | --- | --- |
@@ -456,27 +475,38 @@ python3 scripts/desktop_sprite.py [--theme spatial|swiss|storybook-day|storybook
 
 - Optional flags: `--obsidian-config <path>`, `--host 0.0.0.0` (opt-in LAN access), `--strict-port`, `--no-open` (supports `http://127.0.0.1` and IPv6 `http://[::1]` same-origin requests).
 
+</details>
+
 ---
 
-## Project Structure
+## Project Structure & Source Transparency
+
+End users require **zero `pip` or `npm` dependencies** (pre-built single-file `ui/mcp_app.html` and `ui/index.html` run 100% offline). Contributors who want to audit or modify the Native MCP App UI source can inspect [`mcp-app-src/`](mcp-app-src/) (`app.mjs` + `build.mjs` + `package.json`) and rebuild locally with `cd mcp-app-src && npm install && npm run build`.
+
+<details>
+<summary><strong>Expand Full Repository Directory Tree</strong></summary>
 
 ```text
 speak-to-learn-prompt-skill/
 ├── .github/
 │   └── workflows/
-│       └── official-handbook-radar.yml # Cloud-only monthly CI handbook radar (0 user network calls)
+│       └── official-handbook-radar.yml # Cloud-only monthly CI handbook radar (0 user network calls; graceful 403 PR fallback)
 ├── SKILL.md                      # AI Agent Skill core instructions & 4-step workflow
 ├── assets/
-│   ├── demo.gif                  # Animated walkthrough of voice logging, Mini Demos & Obsidian sync
+│   ├── demo.gif                  # Animated walkthrough of Live voice logging, visual_spec, Mini Demos & Obsidian sync
 │   ├── logo.svg                  # Square transparent SVG logo for the Antigravity Plugin card
 │   └── sprites/                  # 38 sculptural 3D shaded transparent .png sprites (128x128 RGBA)
 │       └── pixelcat/             # 4-state Pixel Scholar Cat PNGs (idle, think, eureka, sleep)
+├── mcp-app-src/                  # Transparent contributor source for ui/mcp_app.html (optional local Node rebuild; 0 runtime deps)
+│   ├── app.mjs                   # Source ES module (72 visual artboards, dynamic visual_spec, Cadence picker, 6-lang UI)
+│   ├── build.mjs                 # Portable relative-path esbuild single-file offline bundler -> ../ui/mcp_app.html
+│   └── package.json              # Dev-only build dependencies (node_modules is gitignored and never shipped)
 ├── plugin/
-│   ├── plugin.json               # Native Antigravity plugin manifest (V9.0.0 manifest, logo, 3 starter prompts)
+│   ├── plugin.json               # Native Antigravity plugin manifest (V9.2.0 manifest, logo, 3 starter prompts)
 │   ├── mcp_config.json           # Native Antigravity MCP App server config (Side-Pane + Sidebar entrypoints)
-│   ├── hooks.json                # Root-level metadata-only lifecycle & blind-spot hooks (zero mic / zero raw text)
+│   ├── hooks.json                # Root-level metadata-only lifecycle, cadence & blind-spot hooks (zero mic / zero raw text)
 │   └── rules/
-│       └── AGENTS.md             # Compact always-on coaching trigger rule while plugin is enabled
+│       └── AGENTS.md             # Compact always-on coaching trigger rule (prefers native log_prompt_term MCP tool)
 ├── docs/
 │   ├── README.zh-HK.md           # 廣東話 / 繁體中文 documentation
 │   ├── README.zh-CN.md           # 简体中文 documentation
@@ -489,32 +519,36 @@ speak-to-learn-prompt-skill/
 │   ├── human-to-pro-prompts.md   # Everyday speech -> official AI & community rescue playbook (24 recipes)
 │   ├── obsidian-playbooks.json   # 6-language Active-Recall Obsidian note UI strings, combos & concept playbooks
 │   ├── official-radar-state.json # Baseline state manifest for cloud-only Official Handbook Radar CI
-│   └── real-world-vague-speech.md # Global forum & YouTube "hard-to-describe" speech -> pro prompts (37 rescues)
+│   ├── real-world-vague-speech.md # Global forum & YouTube "hard-to-describe" speech -> pro prompts (37 rescues)
+│   ├── sprite-i18n.json          # Modular 6-language Desktop Companion copy, 41 concepts & prompt upgrades (0 URLs)
+│   └── starter-recipes-i18n.json # Modular 6-language Starter Pack recipe metadata (0 URLs)
 ├── examples/
 │   ├── voice-sessions.md         # End-to-end multilingual voice sessions (everyday speech -> pro prompts -> Mini Demos)
 │   └── sample-vocab.json         # Importable sample vocabulary across all 7 domains & 6 languages
 ├── scripts/
 │   ├── check_official_docs.py    # Cloud-only CI/maintainer official handbook drift checker (allowlisted HTTPS)
-│   ├── agent_hook.py             # Zero-dependency stdlib metadata-only heartbeat & SessionStart blind-spot hook
+│   ├── agent_hook.py             # Zero-dependency stdlib metadata-only heartbeat, cadence & SessionStart blind-spot hook
 │   ├── desktop_companion_wpf.ps1 # Pure-ASCII zero-pip Windows WPF KuroCat+ HUD (Click-Through, 3-Tab Menu, 0 hooks)
 │   ├── desktop_sprite.py         # Floating KuroCat+ Companion (4-state Pixel Cat + 38 3D PNGs, local-only)
-│   ├── install_plugin.py         # Zero-dependency Antigravity plugin packager, installer & verifier
+│   ├── install_plugin.py         # Zero-dependency Antigravity plugin packager, path resolver, installer & verifier
 │   ├── log_vocab.py              # Vocabulary, FSRS, Spell Composer, DNA, Field Atlas & custom recipe CLI
-│   ├── mcp_app_server.py         # Zero-dependency Python stdlib MCP App stdio server (V9.0 Grimoire, Composer, DNA, FSRS & Atlas)
+│   ├── mcp_app_server.py         # Zero-dependency Python stdlib MCP App stdio server (V9.2 Grimoire + log_prompt_term + Cadence)
 │   └── serve_ui.py               # Zero-dependency local HTTP + SSE server & REST API (/api/compose, /api/dna, /api/srs/review, /api/atlas)
 ├── templates/
 │   ├── antigravity-hooks.json    # Strictly opt-in Antigravity metadata-only hook template
 │   └── glossary-template.md      # Obsidian-friendly Markdown glossary template
 ├── ui/
-│   ├── index.html                # Single-file offline 6-language workbench (V9.0 Grimoire, Composer, DNA, FSRS & Field Atlas)
-│   └── mcp_app.html              # Single-file offline V9.0 Open-Book Prompt Grimoire MCP App (Composer, DNA, FSRS, Atlas & TTS)
+│   ├── index.html                # Single-file offline 6-language workbench (V9.2 Grimoire, visual_spec, Composer, DNA, FSRS & Atlas)
+│   └── mcp_app.html              # Pre-built single-file offline V9.2 Open-Book Prompt Grimoire MCP App (built from mcp-app-src/)
 ├── tests/
-│   └── test_log_vocab.py         # Unit, CLI subprocess, and HTTP integration tests
+│   └── test_log_vocab.py         # Unit, CLI subprocess, MCP stdio, and HTTP integration tests
 ├── .gitignore
-├── CONTRIBUTING.md               # Contribution guide for recipes, mappings, demos & docs
+├── CONTRIBUTING.md               # Contribution guide for recipes, mappings, demos, mcp-app-src & docs
 ├── LICENSE                       # MIT License
 └── README.md                     # English primary documentation
 ```
+
+</details>
 
 ---
 

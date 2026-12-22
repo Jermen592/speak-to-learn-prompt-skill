@@ -4,7 +4,7 @@
 
 # Speak to Learn Prompt Skill (`speak-to-learn-prompt-skill`)
 
-> **Aprende mientras hablas + Grimorio V9.0 (Learn-as-You-Speak + Prompt Grimoire)** — Una Skill de código abierto y cero dependencias para agentes de IA que traduce silenciosamente el habla cotidiana en cualquier idioma en **prompts profesionales oficiales y rescates de comunidad** (basados en manuales de **Google Antigravity**, **Anthropic Claude**, **OpenAI**, **Google Gemini**, las principales bibliotecas de GitHub y foros reales) más terminología canónica de IA, UI/UX e ingeniería — acompañada de **30+1 Mini Demos interactivos**, **Spell Composer y Combos**, **Radar Prompt DNA de 7 dominios**, **SM-2/FSRS de 5s con Sello Gold Foil**, **Atlas de 12 Industrias y 36 Términos**, **TTS offline con `speechSynthesis`** y el compañero opcional **KuroCat+ sin keylogger**.
+> **Aprende mientras hablas + Grimorio V9.2 (Learn-as-You-Speak + Prompt Grimoire)** — Una Skill de código abierto y MCP App nativa para Antigravity sin dependencias que traduce el habla cotidiana en 6 idiomas en **prompts profesionales oficiales y rescates de comunidad** (basados en manuales de **Google Antigravity**, **Anthropic Claude**, **OpenAI**, **Google Gemini**, bibliotecas de GitHub y foros reales) más terminología canónica de IA, UI/UX e ingeniería — acompañada de **30+1 Mini Demos interactivos**, **72 bocetos visuales propios + motor dinámico `demo_config.visual_spec` para conceptos nuevos**, **Spell Composer y Combos**, **Radar Prompt DNA de 7 dominios**, **SM-2/FSRS de 5s con Sello Gold Foil**, **Atlas de 12 Industrias y 36 Términos**, **herramienta MCP nativa `log_prompt_term` + Cadencia de Coaching (`smart`/`every`/`quiet`)**, **TTS offline con `speechSynthesis`** y el compañero opcional **KuroCat+ sin keylogger**.
 
 ![Speak to Learn Demo](../assets/demo.gif)
 
@@ -26,9 +26,19 @@ Abre tu agente de IA (Antigravity, Claude Code, Cursor, Codex) y simplemente hab
 
 | Modo | Qué obtienes | Configuración |
 | --- | --- | --- |
-| **1. Coach de prompts en línea** *(por defecto)* | Coaching en modo dual dentro de Antigravity, Claude Code, Cursor y Codex: tarjeta `🎯 Next Time Say This` debajo de cada respuesta (o elogio `🌟 Good Prompt Win` con `--good-prompt` cuando ya diste una instrucción clara) + registro silencioso temprano. | Ninguna: instala la Skill y habla |
-| **2. Compañero en vivo junto al agente** *(opcional)* | **Compañero KuroCat+ V9.0 sin keylogger** (`pythonw scripts/desktop_sprite.py` en Windows; `python3 scripts/desktop_sprite.py` en macOS/Linux; HUD nativo WPF sin `pip` en Windows con `--engine auto|wpf|tk`, **Bloqueo Click-Through**, **Menú de 3 pestañas**, **Gato Píxel de 4 estados** + **38** mascotas 3D `.png`, burbuja Coach / Quiz FSRS 5s + **Gold Foil** / Brújula de Industrias, tamaño S/M/L, Edge Peek, `0%` hooks de teclado, temas **Storybook Day/Night** y **Spatial / Swiss**, **41** conceptos localizados y bandeja solo en Windows), coach en terminal (`watch`), **Grimorio Abierto V9.0** de Antigravity (vistas `composer`, `dna`, `atlas` y `quiz` FSRS + TTS offline) y el Workbench web en 6 idiomas (`serve_ui.py --open`) con **30+1 Mini Demos**, **Atlas de 12 Industrias / 36 Términos** y **Buscador Inverso**. | Un comando |
+| **1. Coach de prompts en línea** *(por defecto)* | Coaching en modo dual dentro de Antigravity, Claude Code, Cursor y Codex: tarjeta `🎯 Next Time Say This` (o elogio `🌟 Good Prompt Win`) + registro silencioso mediante la herramienta MCP nativa `log_prompt_term` (o CLI), con **Cadencia de Coaching** (`smart` / `every` / `quiet`) para evitar fatiga. | Ninguna: instala la Skill y habla |
+| **2. Compañero en vivo junto al agente** *(opcional)* | **Compañero KuroCat+ V9.2 sin keylogger** (`pythonw scripts/desktop_sprite.py` en Windows; `python3 scripts/desktop_sprite.py` en macOS/Linux; HUD nativo WPF sin `pip` en Windows con `--engine auto|wpf|tk`, **Bloqueo Click-Through**, **Menú de 3 pestañas**, **Gato Píxel de 4 estados** + **38** mascotas 3D `.png`, burbuja Coach / Quiz FSRS 5s + **Gold Foil** / Brújula de Industrias, tamaño S/M/L, Edge Peek, `0%` hooks de teclado, temas **Storybook Day/Night** y **Spatial / Swiss**, **41** conceptos localizados y bandeja solo en Windows), coach en terminal (`watch`), **Grimorio Abierto V9.2** de Antigravity (vistas `composer`, `dna`, `atlas` y `quiz` FSRS + **72 bocetos visuales** + motor dinámico `visual_spec` + insignia transparente de idioma offline para términos propios + TTS offline) y el Workbench web en 6 idiomas (`serve_ui.py --open`) con **30+1 Mini Demos**, **Atlas de 12 Industrias / 36 Términos** y **Buscador Inverso**. | Un comando |
 | **3. Importación a Obsidian en 1 clic** | Detecta tus bóvedas locales de Obsidian (o sincroniza automáticamente en local con `obsidian-prefs --auto-sync`, desactivado por defecto) y escribe notas de recuerdo activo sin plugins (tarjeta Speak-It de 3 segundos con propiedades `spoken_cue`/`next_prompt`/`tldr`, demo `/embed` compacto sin marco, plantilla completa plegable, tabla Before/After lado a lado, rutas `Mermaid` rojo/verde, escenario de transferencia + ejercicio de completar huecos, enlaces Combo), `Speak-to-Learn MOC.md` en 6 idiomas, tablero legible `Speak-to-Learn Board.canvas`, base Flashcards `Speak-to-Learn.base` y **18 recetas oficiales + de comunidad**, mediante `export-obsidian`, el Sprite 3D, el modal web **Importar a Obsidian** o exportación individual / `obsidian://new`. | Un comando o un clic |
+
+### Matriz de soporte de plataformas y clientes de IA
+
+| Capacidad | Windows | macOS / Linux | Antigravity | Claude Code / Cursor / Codex |
+| --- | --- | --- | --- | --- |
+| **Coach de prompts en línea + `SKILL.md`** | Completo | Completo | Completo (Plugin o Skill) | Completo (Skill independiente) |
+| **Workbench web offline en 6 idiomas (`serve_ui.py`)** | Completo | Completo | Completo | Completo |
+| **Exportación a Obsidian en 1 clic (`.md` / `.canvas` / `.base`)** | Completo | Completo | Completo | Completo |
+| **MCP App nativa en Panel Lateral + herramienta `log_prompt_term`** | Completo | Completo | Completo (Plugin nativo) | Respaldo CLI (`log_vocab.py`) |
+| **Compañero KuroCat+ (`desktop_sprite.py`)** | HUD WPF nativo + Click-Through + Bandeja | Tkinter mejorado *(sin Click-Through WPF ni bandeja de Windows; Linux puede requerir `python3-tk`)* | Completo | Completo |
 
 ```bash
 pythonw scripts/desktop_sprite.py                                  # Modo 2 (Windows; python3 en macOS/Linux): Sprite 3D
@@ -78,7 +88,9 @@ Creamos **Learn-as-You-Speak + Visual Companion** para que nunca tengas que paus
 ## Características principales
 
 - **Del habla cotidiana al Playbook oficial y de comunidad**: Traduce peticiones habladas informales y frustraciones reales de *vibe coding* en prompts estructurados respaldados por manuales oficiales de **Google Antigravity**, **Anthropic Claude**, **OpenAI** y **Google Gemini**, repositorios líderes en GitHub (`dair-ai/Prompt-Engineering-Guide`, `f/prompts.chat`, `danielmiessler/fabric`, `x1xhlol/system-prompts-and-models-of-ai-tools`) y hallazgos reales de foros — consulta [../references/human-to-pro-prompts.md](../references/human-to-pro-prompts.md) y [../references/real-world-vague-speech.md](../references/real-world-vague-speech.md).
-- **V9.0 Bundle A — Superpoderes Personales de Prompting**:
+- **V9.2 Grimorio de Prompts y Superpoderes Personales**:
+  - **72 bocetos visuales propios + Motor dinámico `demo_config.visual_spec`**: Cada concepto integrado muestra una maqueta visual real y cualquier término nuevo registrado con `demo_config.visual_spec` (`ui-card`, `layout-grid`, `flow-diagram`, `slider-lab`, `metric-compare`) genera al instante una tarjeta visual interactiva tanto en la MCP App nativa como en la UI web sin tocar código.
+  - **Herramienta MCP nativa `log_prompt_term` y Cadencia de Coaching**: Permite registrar conceptos desde Antigravity en JSON estructurado sin fallos de escape de shell ni rutas cruzadas; incluye selector de cadencia (`smart` por defecto / `every` / `quiet`) en Ajustes e insignia honesta `Personalizado offline (<idioma>)` para términos propios sin traducción offline.
   - **Spell Composer y Combos (`view: "composer"`)**: Combina 2–3 cartas de tu Grimorio o un Combo inicial en 1 clic (`safe-refactor-trio`, `anti-slop-ui-pack`, `truth-seeker-review`, `cinematic-visual-kit`) + una meta breve para compilar un prompt compuesto (`POST /api/compose`, `GET/POST/DELETE /api/combos`, MCP `app_compose_spell` / `app_save_combo` / `app_delete_combo`, guardado localmente en `combos.json`).
   - **Radar Prompt DNA de 7 Dominios y Memoria entre Sesiones (`view: "dna"`)**: Un radar SVG heptagonal en línea (`GET /api/dna`) muestra los dominios más débiles y los 3 principales puntos ciegos pendientes. En `SessionStart`, `agent_hook.py` añade **solo metadatos** (IDs y nombres canónicos pendientes, cero texto hablado crudo y cero PII) para reforzarlos de forma natural entre sesiones.
   - **Repetición Espaciada SM-2/FSRS sin dependencias y Gold Foil Mítico**: Califica los repasos de 5s con **Again `[1]` / Good `[2]` / Easy `[3]`** en el Grimorio MCP App, la UI web y la burbuja WPF de KuroCat+ (`POST /api/srs/review`, MCP `app_review_srs`). Los aciertos constantes desbloquean el borde y sello metálico **Gold Foil**.
@@ -131,17 +143,16 @@ La mayoría de los usuarios hablan a la IA con lenguaje cotidiano natural: *"dej
   AI Agent (guiado por SKILL.md + domain-jargon.md + human-to-pro-prompts.md + real-world-vague-speech.md)
   ├─ 1. Traduce el habla cotidiana a patrones oficiales/comunidad y resuelve tu tarea primero
   ├─ 2. Extrae 0–2 términos de alto impacto y los asigna a uno de los 31 demo_type IDs (30 + 1)
-  ├─ 3. Ejecuta en silencio:
-  │     python scripts/log_vocab.py add --lang <lang> --term-local "..." ...
-  │       ├──► ~/.speak-to-learn/vocab.json   (JSON estructurado, deduplicado + historial + estado FSRS)
+  ├─ 3. Registra en silencio vía herramienta MCP `log_prompt_term` (o respaldo CLI `log_vocab.py add`):
+  │       ├──► ~/.speak-to-learn/vocab.json   (JSON estructurado, deduplicado + visual_spec + estado FSRS)
   │       └──► ~/.speak-to-learn/glossary.md  (Glosario Markdown listo para Obsidian)
-  └─ 4. Añade una tarjeta en línea `🎯 Next Time Say This` con el prompt mejorado al final de la respuesta
+  └─ 4. Añade la tarjeta `🎯 Next Time Say This` respetando la Cadencia (`smart`/`every`/`quiet`)
                 │
                 ▼
-  Grimorio Abierto V9.0 (MCP App nativa + UI Web en 6 idiomas) · Compañero KuroCat+ (`0.35s` vigilancia local)
+  Grimorio Abierto V9.2 (MCP App nativa + UI Web en 6 idiomas) · Compañero KuroCat+ (`0.35s` vigilancia local)
   └─ Push SSE `< 200ms` (respaldo 4s) · Alterna EN / 廣東話 / 简体中文 / 日本語 / 한국어 / Español
-     Spell Composer y 4 Combos · Radar DNA de 7 Dominios · Quiz FSRS 5s + Gold Foil · Atlas de 12 Industrias
-     Buscador inverso coloquial · 30+1 Mini Demos · 18 recetas iniciales · Sincronización Obsidian en 1 clic
+     72 bocetos visuales + visual_spec dinámico · Spell Composer y 4 Combos · Radar DNA de 7 Dominios
+     Quiz FSRS 5s + Gold Foil · Atlas de 12 Industrias · 30+1 Mini Demos · Sincronización Obsidian en 1 clic
 ```
 
 ---
@@ -275,9 +286,9 @@ cd speak-to-learn-prompt-skill
 
 Este repositorio es **dual** desde una única fuente de verdad — elige la opción que mejor encaje con tu cliente de IA:
 
-#### Opción A — Plugin nativo de Antigravity (MCP App Grimorio V9.0 + Spell Composer + Radar DNA + 1 clic)
+#### Opción A — Plugin nativo de Antigravity (MCP App Grimorio V9.2 + `log_prompt_term` + Cadencia + 1 clic)
 
-Ejecuta el instalador sin dependencias para empaquetar la Skill, `plugin.json`, la **MCP App nativa V9.0 para el Panel Lateral y la Barra Lateral de Antigravity** (`mcp_config.json` + servidor `mcp_app_server.py` en biblioteca estándar + **Grimorio Abierto** offline `ui/mcp_app.html` con vistas `composer`, `dna`, `atlas` y `quiz` FSRS, TTS offline `speechSynthesis` y envío al chat en 1 clic), la regla compacta activa (`rules/AGENTS.md`), el hook de metadatos y puntos ciegos en la raíz (`hooks.json`) y el logo SVG dentro de `~/.gemini/config/plugins/speak-to-learn/`:
+Ejecuta el instalador sin dependencias para empaquetar la Skill, `plugin.json` (`9.2.0`), la **MCP App nativa V9.2 para el Panel Lateral y la Barra Lateral de Antigravity** (`mcp_config.json` + servidor `mcp_app_server.py` en biblioteca estándar + **Grimorio Abierto** offline `ui/mcp_app.html` con vistas `composer`, `dna`, `atlas` y `quiz` FSRS, 72 bocetos visuales, `visual_spec` dinámico, Cadencia de Coaching, TTS offline `speechSynthesis` y envío al chat en 1 clic), la regla compacta activa (`rules/AGENTS.md` con ruta absoluta de scripts resuelta automáticamente), el hook de metadatos y puntos ciegos en la raíz (`hooks.json`) y el logo SVG dentro de `~/.gemini/config/plugins/speak-to-learn/`:
 
 ```bash
 python3 -B scripts/install_plugin.py --clean-standalone
@@ -414,7 +425,7 @@ python scripts/log_vocab.py recipe-delete --id <id>
 - `--lang` admite `en`, `zh-HK`, `zh-CN`, `ja`, `ko`, `es`.
 - `--term-local` guarda el término traducido al idioma local (`--term-zh` sigue siendo compatible).
 
-### `scripts/desktop_sprite.py` (Compañero KuroCat+ V9.0 sin keylogger — HUD WPF sin `pip` y Tkinter)
+### `scripts/desktop_sprite.py` (Compañero KuroCat+ V9.2 sin keylogger — HUD WPF sin `pip` y Tkinter)
 
 ```bash
 # Windows (sin ventana de consola — HUD nativo WPF por defecto con desktop_companion_wpf.ps1):
@@ -458,25 +469,31 @@ python3 scripts/desktop_sprite.py [--theme spatial|swiss|storybook-day|storybook
 
 ---
 
-## Estructura del proyecto
+## Estructura del proyecto y transparencia de código fuente
+
+Los usuarios finales requieren **cero dependencias `pip` o `npm`** (los archivos offline precompilados `ui/mcp_app.html` y `ui/index.html` funcionan de inmediato). Quienes deseen auditar o modificar la fuente de la MCP App pueden inspeccionar [`../mcp-app-src/`](../mcp-app-src/) y recompilar localmente con `cd mcp-app-src && npm install && npm run build`.
 
 ```text
 speak-to-learn-prompt-skill/
 ├── .github/
 │   └── workflows/
-│       └── official-handbook-radar.yml # Radar CI mensual solo en la nube (0 llamadas de red del usuario)
+│       └── official-handbook-radar.yml # Radar CI mensual solo en la nube (0 llamadas de red del usuario; respaldo ante 403)
 ├── SKILL.md                      # Instrucciones principales de la Skill y flujo en 4 pasos
 ├── assets/
-│   ├── demo.gif                  # Demo animada del registro por voz, Mini Demos y sincronización con Obsidian
+│   ├── demo.gif                  # Demo animada del registro por voz, visual_spec, Mini Demos y sincronización Obsidian
 │   ├── logo.svg                  # Logo SVG cuadrado transparente para la tarjeta de plugin de Antigravity
 │   └── sprites/                  # 38 sprites .png 3D escultóricos transparentes (128x128 RGBA)
 │       └── pixelcat/             # 4 PNGs del Gato Erudito Píxel (idle, think, eureka, sleep)
+├── mcp-app-src/                  # Código fuente abierto de ui/mcp_app.html (recompilación local opcional; 0 deps en ejecución)
+│   ├── app.mjs                   # Módulo ES fuente (72 bocetos visuales, visual_spec dinámico, Cadencia, UI en 6 idiomas)
+│   ├── build.mjs                 # Empaquetador offline portátil con ruta relativa -> ../ui/mcp_app.html
+│   └── package.json              # Dependencias solo de desarrollo (node_modules está en .gitignore)
 ├── plugin/
-│   ├── plugin.json               # Manifiesto nativo del plugin de Antigravity (V9.0.0 manifiesto, logo, 3 prompts)
+│   ├── plugin.json               # Manifiesto nativo del plugin de Antigravity (V9.2.0 manifiesto, logo, 3 prompts)
 │   ├── mcp_config.json           # Configuración MCP App nativa de Antigravity (panel lateral y barra lateral)
-│   ├── hooks.json                # Hooks de ciclo de vida y puntos ciegos solo de metadatos (0 micrófono / 0 texto crudo)
+│   ├── hooks.json                # Hooks de ciclo de vida, cadencia y puntos ciegos solo de metadatos (0 micrófono / 0 texto crudo)
 │   └── rules/
-│       └── AGENTS.md             # Regla compacta siempre activa mientras el plugin está habilitado
+│       └── AGENTS.md             # Regla compacta siempre activa (prefiere la herramienta MCP nativa log_prompt_term)
 ├── docs/
 │   ├── README.zh-HK.md           # Documentación en 廣東話 / 繁體中文
 │   ├── README.zh-CN.md           # Documentación en 简体中文
@@ -489,29 +506,31 @@ speak-to-learn-prompt-skill/
 │   ├── human-to-pro-prompts.md   # Habla cotidiana ➔ playbook oficial y de comunidad (24 recetas)
 │   ├── obsidian-playbooks.json   # Textos UI, combos y guías de recuerdo activo en 6 idiomas para Obsidian
 │   ├── official-radar-state.json # Manifiesto base del Radar de Manuales Oficiales en CI
-│   └── real-world-vague-speech.md # Frases reales de foros y YouTube "difíciles de describir" (37 rescates)
+│   ├── real-world-vague-speech.md # Frases reales de foros y YouTube "difíciles de describir" (37 rescates)
+│   ├── sprite-i18n.json          # Textos modulares en 6 idiomas y 41 conceptos del compañero de escritorio (0 URLs)
+│   └── starter-recipes-i18n.json # Recetas iniciales modulares en 6 idiomas (0 URLs)
 ├── examples/
 │   ├── voice-sessions.md         # Sesiones de voz completas en 6 idiomas (habla cotidiana ➔ prompts pro ➔ Mini Demos)
 │   └── sample-vocab.json         # Glosario de muestra importable (7 dominios, 6 idiomas)
 ├── scripts/
 │   ├── check_official_docs.py    # Detector de cambios en docs oficiales para CI/mantenedores (HTTPS con lista blanca)
-│   ├── agent_hook.py             # Hook de metadatos y puntos ciegos SessionStart sin dependencias (stdlib Python)
+│   ├── agent_hook.py             # Hook de metadatos, cadencia y puntos ciegos SessionStart sin dependencias (stdlib Python)
 │   ├── desktop_companion_wpf.ps1 # HUD WPF KuroCat+ en Windows puro ASCII sin pip (Click-Through, 3 pestañas, 0 hooks)
 │   ├── desktop_sprite.py         # Compañero KuroCat+ (Gato Píxel 4 estados + 38 PNGs 3D, solo local)
-│   ├── install_plugin.py         # Empaquetador, instalador y verificador de plugin de Antigravity sin dependencias
+│   ├── install_plugin.py         # Empaquetador, resolvedor de rutas, instalador y verificador de plugin sin dependencias
 │   ├── log_vocab.py              # CLI de vocabulario, FSRS, Spell Composer, DNA, Atlas y recetas
-│   ├── mcp_app_server.py         # Servidor stdio MCP App en biblioteca estándar Python (Grimorio V9.0, Composer, DNA, FSRS y Atlas)
+│   ├── mcp_app_server.py         # Servidor stdio MCP App en stdlib Python (Grimorio V9.2, log_prompt_term y Cadencia)
 │   └── serve_ui.py               # Servidor HTTP + SSE local sin dependencias y REST API (/api/compose, /api/dna, /api/srs/review, /api/atlas)
 ├── templates/
 │   ├── antigravity-hooks.json    # Plantilla estrictamente opt-in de hooks solo de metadatos para Antigravity
 │   └── glossary-template.md      # Plantilla Markdown optimizada para Obsidian
 ├── ui/
-│   ├── index.html                # Workbench offline en 6 idiomas (Grimorio V9.0, Composer, DNA, FSRS y Atlas)
-│   └── mcp_app.html              # UI offline V9.0 Grimorio Abierto MCP App (Composer, DNA, FSRS, Atlas y TTS)
+│   ├── index.html                # Workbench offline en 6 idiomas (Grimorio V9.2, visual_spec, Composer, DNA, FSRS y Atlas)
+│   └── mcp_app.html              # UI offline precompilada V9.2 Grimorio Abierto MCP App (generada desde mcp-app-src/)
 ├── tests/
-│   └── test_log_vocab.py         # Pruebas unitarias, de subproceso CLI y de integración HTTP
+│   └── test_log_vocab.py         # Pruebas unitarias, CLI, MCP stdio y de integración HTTP
 ├── .gitignore
-├── CONTRIBUTING.md               # Guía de contribución para recetas, mapeos, demos y docs
+├── CONTRIBUTING.md               # Guía de contribución para recetas, mapeos, demos, mcp-app-src y docs
 ├── LICENSE                       # MIT License
 └── README.md                     # Documentación principal en inglés
 ```

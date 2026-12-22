@@ -122,6 +122,20 @@ def _build_session_start_system_message(
         "(or voice when <talker_agent_context> is active). When the user asks which agent/model they are "
         "speaking to or on the first Voice Mode coaching turn, state your host + model identity clearly."
     )
+    if paths is not None:
+        pref_file = paths.data_dir / "mcp_ui_prefs.json"
+        if pref_file.is_file():
+            try:
+                parsed_prefs = json.loads(pref_file.read_text(encoding="utf-8-sig"))
+                cadence = str((parsed_prefs if isinstance(parsed_prefs, dict) else {}).get("cadence") or "smart").strip().lower()
+                if cadence == "quiet":
+                    msg += " Coaching cadence: quiet (log silently via log_prompt_term; omit inline coaching box unless user asks)."
+                elif cadence == "smart":
+                    msg += " Coaching cadence: smart (skip inline box during repetitive routine debug turns; coach genuinely new concepts)."
+                elif cadence == "every":
+                    msg += " Coaching cadence: every (append concise coaching note on every substantive turn)."
+            except Exception:
+                pass
     if paths is not None and paths.json_path.is_file():
         try:
             store = log_vocab.load_store(paths.json_path)

@@ -26,19 +26,25 @@ Edit [`references/domain-jargon.md`](references/domain-jargon.md) to add everyda
 - If a concept does not match one of the 30 bespoke interactive demos, map it to `before-after` (the universal fallback comparator).
 - Include a concise plain explanation and an actionable `Pro Prompt Upgrade`.
 
-### 3. Add or Improve an Interactive Mini Demo
+### 3. Add or Improve an Interactive Mini Demo (or `visual_spec`)
 
-All components in this repository remain **zero-dependency** (Python 3.9+ standard library and single-file offline HTML/CSS/JS with no external CDNs or build step). To propose a new bespoke interactive demo:
+End-user runtime remains **zero-dependency** (Python 3.9+ standard library and single-file offline HTML/CSS/JS with no external CDNs, `pip install`, or `npm install`). For brand-new concepts outside the 31 canonical `demo_type` IDs, pass declarative `demo_config.visual_spec` (`ui-card`, `layout-grid`, `flow-diagram`, `slider-lab`, `metric-compare`) via the native `log_prompt_term` MCP tool or `log_vocab.py add --demo-config`. To propose a permanent new bespoke interactive demo:
 
 1. Register the canonical ID in `SUPPORTED_DEMO_TYPES` (and optional aliases in `DEMO_ALIASES`) in [`scripts/log_vocab.py`](scripts/log_vocab.py).
 2. Add its catalog entry and interactive renderer to `DEMO_CATALOG` and `DEMO_REGISTRY` in [`ui/index.html`](ui/index.html), supporting all 6 UI languages (`EN`, `廣東話`, `简体中文`, `日本語`, `한국어`, `Español`).
 3. Update [`SKILL.md`](SKILL.md), [`references/domain-jargon.md`](references/domain-jargon.md), [`README.md`](README.md), and all 5 localized guides in [`docs/`](docs/).
 4. Add or update coverage in [`tests/test_log_vocab.py`](tests/test_log_vocab.py).
 
-### 4. Expand the 12-Industry Field Atlas or Starter Combos
+### 4. Expand the 12-Industry Field Atlas, Static i18n Modules, or Native MCP App UI
 
-- **12-Industry Field Atlas**: Edit [`references/field-atlas-directory.json`](references/field-atlas-directory.json) (`tech`, `creative`, `pro` groups; 12 industries / 36 sample terms) while keeping **0 external `http(s)://` URLs** and matching 6-language metadata.
-- **Native Antigravity Plugin & MCP App**: Keep [`plugin/plugin.json`](plugin/plugin.json), [`scripts/mcp_app_server.py`](scripts/mcp_app_server.py), and [`ui/mcp_app.html`](ui/mcp_app.html) zero-dependency and 100% offline.
+- **12-Industry Field Atlas & Static i18n Data**: Edit [`references/field-atlas-directory.json`](references/field-atlas-directory.json) (`tech`, `creative`, `pro` groups; 12 industries / 36 sample terms), [`references/sprite-i18n.json`](references/sprite-i18n.json) (6-language Desktop Companion copy & 41 concepts), or [`references/starter-recipes-i18n.json`](references/starter-recipes-i18n.json) (6-language Starter Pack copy) while keeping **0 external `http(s)://` URLs** and matching 6-language metadata.
+- **Native Antigravity Plugin & MCP App Source (`mcp-app-src/`)**: Keep [`plugin/plugin.json`](plugin/plugin.json), [`scripts/mcp_app_server.py`](scripts/mcp_app_server.py) (including the model-visible `log_prompt_term` tool and Coaching Cadence prefs), and the committed pre-built [`ui/mcp_app.html`](ui/mcp_app.html) zero-dependency and 100% offline. If you edit the MCP App frontend source in [`mcp-app-src/app.mjs`](mcp-app-src/app.mjs), rebuild the single-file bundle locally (optional contributor toolchain only — end users never need Node.js):
+  ```bash
+  cd mcp-app-src
+  npm install
+  npm run build
+  ```
+  Never commit `mcp-app-src/node_modules/` or hardcode local machine paths in `mcp-app-src/build.mjs`.
 
 ### 5. Improve Documentation & Translations
 
@@ -82,9 +88,9 @@ Before opening a pull request, please verify your changes locally:
    - Note that `--start-hidden` and Notification Area System Tray hide/restore in `desktop_sprite.py` are Windows-only (macOS/Linux keep the sprite window visible normally), bundled mascots include the **4-state Pixel Scholar Cat** (`assets/sprites/pixelcat/*.png`) + **38** 3D `.png` sprites, and built-in sprite i18n covers **41** concepts across 6 languages.
 4. **Privacy, Zero-Telemetry & Security Hygiene Checklist**:
    - **Zero microphone, audio, keystroke, or screen capture**: Never introduce audio capture APIs, keyboard/mouse hooks (`SetWindowsHookEx`, `GetAsyncKeyState`), or background listeners; the KuroCat+ Companion (including its pure Windows `ctypes` Notification Area tray icon and `desktop_companion_wpf.ps1` HUD) and `watch` mode must only `stat()`/read local `vocab.json`.
-   - **Zero outbound network requests**: `ui/index.html` and `references/field-atlas-directory.json` must maintain `0` external `http(s)://` URLs (`ui/mcp_app.html` must perform `0` external runtime network fetches), and `KNOWN_ENTRY_I18N` / 6-language colloquial localization must stay free of cross-language leakage; `serve_ui.py` binds `127.0.0.1` by default (opt-in `--host 0.0.0.0` for LAN), enforces `Host`/`Origin` + strict `Content-Security-Policy` & `X-Frame-Options: DENY` headers, and validates write keys strictly (`400` on unknown keys).
+   - **Zero outbound network requests**: `ui/index.html`, `references/field-atlas-directory.json`, `references/sprite-i18n.json`, and `references/starter-recipes-i18n.json` must maintain `0` external `http(s)://` URLs (`ui/mcp_app.html` must perform `0` external runtime network fetches), and `KNOWN_ENTRY_I18N` / 6-language colloquial localization must stay free of cross-language leakage; `serve_ui.py` binds `127.0.0.1` by default (opt-in `--host 0.0.0.0` for LAN), enforces `Host`/`Origin` + strict `Content-Security-Policy` & `X-Frame-Options: DENY` headers, and validates write keys strictly (`400` on unknown keys).
    - **Zero OS startup persistence**: Never add Windows Registry `Run` keys, macOS LaunchAgents, or cron auto-installers.
-   - **Clean git hygiene**: Never commit personal `.speak-to-learn/`, `vocab.json`, `glossary.md`, `combos.json`, `custom_recipes.json`, `obsidian_prefs.json`, `mcp_ui_prefs.json`, `session.json`, `sprite_prefs.json`, `.env`, API keys, or PII.
+   - **Clean git hygiene**: Never commit `node_modules/`, `mcp-app-src/node_modules/`, personal `.speak-to-learn/`, `vocab.json`, `glossary.md`, `combos.json`, `custom_recipes.json`, `obsidian_prefs.json`, `mcp_ui_prefs.json`, `session.json`, `sprite_prefs.json`, `.env`, API keys, or PII.
 
 ---
 
