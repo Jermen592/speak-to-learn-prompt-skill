@@ -1,0 +1,25 @@
+{
+  "speak-to-learn-handshake": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python -B \"skills/speak-to-learn-prompt-skill/scripts/agent_hook.py\"",
+        "timeout": 5
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python -B \"skills/speak-to-learn-prompt-skill/scripts/agent_hook.py\"",
+        "timeout": 5
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python -B \"skills/speak-to-learn-prompt-skill/scripts/agent_hook.py\"",
+        "timeout": 5
+      }
+    ]
+  }
+}

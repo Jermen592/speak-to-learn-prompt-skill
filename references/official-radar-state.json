@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "purpose": "CI-only baseline state for official AI prompting handbook drift detection. End-user machines never fetch these URLs.",
+  "last_checked_at": null,
+  "sources": {
+    "antigravity-llms-index": {
+      "provider": "Google Antigravity",
+      "label": "Antigravity Docs Index (llms.txt)",
+      "url": "https://antigravity.google/llms.txt",
+      "etag": null,
+      "last_modified": null,
+      "sha256": null,
+      "title": null,
+      "content_length": null,
+      "last_http_status": null,
+      "last_checked_at": null,
+      "last_changed_at": null
+    },
+    "antigravity-releases": {
+      "provider": "Google Antigravity",
+      "label": "Antigravity Releases & Models Changelog",
+      "url": "https://antigravity.google/api/releases.json",
+      "etag": null,
+      "last_modified": null,
+      "sha256": null,
+      "title": null,
+      "content_length": null,
+      "last_http_status": null,
+      "last_checked_at": null,
+      "last_changed_at": null
+    },
+    "anthropic-prompt-engineering": {
+      "provider": "Anthropic",
+      "label": "Claude Prompt Engineering Overview",
+      "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview",
+      "etag": null,
+      "last_modified": null,
+      "sha256": null,
+      "title": null,
+      "content_length": null,
+      "last_http_status": null,
+      "last_checked_at": null,
+      "last_changed_at": null
+    },
+    "anthropic-xml-tags": {
+      "provider": "Anthropic",
+      "label": "Claude Use XML Tags Guide",
+      "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/use-xml-tags",
+      "etag": null,
+      "last_modified": null,
+      "sha256": null,
+      "title": null,
+      "content_length": null,
+      "last_http_status": null,
+      "last_checked_at": null,
+      "last_changed_at": null
+    },
+    "openai-prompt-engineering": {
+      "provider": "OpenAI",
+      "label": "OpenAI Prompt Engineering Guide",
+      "url": "https://platform.openai.com/docs/guides/prompt-engineering",
+      "etag": null,
+      "last_modified": null,
+      "sha256": null,
+      "title": null,
+      "content_length": null,
+      "last_http_status": null,
+      "last_checked_at": null,
+      "last_changed_at": null
+    },
+    "gemini-prompting-strategies": {
+      "provider": "Google Gemini",
+      "label": "Gemini API Prompt Design Strategies",
+      "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies",
+      "etag": null,
+      "last_modified": null,
+      "sha256": null,
+      "title": null,
+      "content_length": null,
+      "last_http_status": null,
+      "last_checked_at": null,
+      "last_changed_at": null
+    }
+  }
+}

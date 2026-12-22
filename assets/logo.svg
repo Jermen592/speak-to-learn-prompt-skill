@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="28" y1="24" x2="228" y2="232" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#142038"/>
+      <stop offset="100%" stop-color="#090E1A"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="28" y1="24" x2="228" y2="232" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0.92"/>
+      <stop offset="50%" stop-color="#2DD4BF" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="66" y1="84" x2="122" y2="172" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5EEAD4"/>
+      <stop offset="100%" stop-color="#14B8A6"/>
+    </linearGradient>
+    <linearGradient id="prompt" x1="138" y1="88" x2="196" y2="168" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#BAE6FD"/>
+    </linearGradient>
+  </defs>
+  <!-- ~10% transparent outer margin baked in; high-contrast squircle works on dark & light UIs -->
+  <rect x="24" y="24" width="208" height="208" rx="48" fill="url(#bg)" stroke="#020617" stroke-width="4"/>
+  <rect x="28" y="28" width="200" height="200" rx="44" stroke="url(#rim)" stroke-width="4"/>
+  <!-- Left: everyday voice waveform bars -->
+  <rect x="66" y="106" width="14" height="44" rx="7" fill="url(#wave)"/>
+  <rect x="90" y="80" width="14" height="96" rx="7" fill="url(#wave)"/>
+  <rect x="114" y="98" width="14" height="60" rx="7" fill="url(#wave)"/>
+  <!-- Right: crisp pro-prompt chevron & spark -->
+  <path d="M148 92 L186 128 L148 164" stroke="url(#prompt)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="186" cy="84" r="9" fill="#2DD4BF"/>
+</svg>

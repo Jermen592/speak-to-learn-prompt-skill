@@ -1,0 +1,13 @@
+{
+  "name": "speak-to-learn",
+  "displayName": "Speak to Learn",
+  "version": "9.0.0",
+  "description": "V9.0 Prompt Grimoire & Native Antigravity MCP App: Pre-Flight Spell Composer & Combos, 7-Domain Prompt DNA Radar, SM-2/FSRS 5s Recall Trial with Mythic Gold Foil, 12-Industry Field Atlas, offline TTS, and the KuroCat+ zero-keylogger companion.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Open the Spell Composer and combine a safe refactor combo to protect unrelated files while keeping minimal diffs.",
+    "Show my 7-Domain Prompt DNA radar and run a due-first FSRS 5-second recall trial on my blind spots.",
+    "Open the 12-Industry Field Atlas so I can find where pro photography and architecture terms live and collect them into my grimoire."
+  ],
+  "author": "Speak to Learn Contributors"
+}

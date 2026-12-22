@@ -1,0 +1,716 @@
+{
+  "schema_version": 1,
+  "version": "8.0.0",
+  "groups": [
+    {
+      "id": "tech",
+      "icon": "💻",
+      "name": {
+        "en": "Tech & AI",
+        "zh-HK": "科技與 AI",
+        "zh-CN": "科技与 AI",
+        "ja": "テック・AI",
+        "ko": "테크 & AI",
+        "es": "Tecnología e IA"
+      }
+    },
+    {
+      "id": "creative",
+      "icon": "🎨",
+      "name": {
+        "en": "Creative & Design",
+        "zh-HK": "創作與設計",
+        "zh-CN": "创作与设计",
+        "ja": "クリエイティブ",
+        "ko": "크리에이티브",
+        "es": "Creatividad y Diseño"
+      }
+    },
+    {
+      "id": "pro",
+      "icon": "📚",
+      "name": {
+        "en": "Business & Life",
+        "zh-HK": "商業與生活",
+        "zh-CN": "商业与生活",
+        "ja": "ビジネス・生活",
+        "ko": "비즈니스 & 라이프",
+        "es": "Negocios y Vida"
+      }
+    }
+  ],
+  "fields": [
+    {
+      "id": "prompting",
+      "group": "tech",
+      "icon": "✨",
+      "name": {
+        "en": "Prompt Engineering",
+        "zh-HK": "提示詞工程",
+        "zh-CN": "提示词工程",
+        "ja": "プロンプト設計",
+        "ko": "프롬프트 엔지니어링",
+        "es": "Ingeniería de Prompts"
+      },
+      "cues": [
+        "give it 2-3 examples to copy",
+        "俾幾個例子佢跟住寫",
+        "think step by step before answering",
+        "唔好擦我鞋，搵我錯處"
+      ],
+      "where": [
+        "Anthropic Prompt Library (docs.anthropic.com)",
+        "OpenAI Prompt Engineering Guide (platform.openai.com)",
+        "DAIR.AI Prompt Engineering Guide (promptingguide.ai)"
+      ],
+      "terms": [
+        {
+          "id": "few-shot-prompting",
+          "term": "Few-Shot Prompting",
+          "local": "少樣本提示",
+          "cue": "俾兩三個例子佢跟住寫 / give it 2-3 examples to copy",
+          "prompt": "Use few-shot prompting with 3 concise input/output pairs matching this exact tone and JSON structure.",
+          "prompt_zh": "請用少樣本提示（Few-Shot Prompting），跟住以下 3 組輸入輸出範例嘅語氣同格式作答。",
+          "why": "Anchoring 2–3 concrete examples locks formatting, register, and edge-case rules immediately without fine-tuning.",
+          "rarity": "RARE"
+        },
+        {
+          "id": "anti-sycophancy",
+          "term": "Anti-Sycophancy",
+          "local": "反諂媚／紅隊批判",
+          "cue": "咪再擦我鞋，直接講錯處 / stop agreeing with everything I say",
+          "prompt": "Skip praise and agreement; act as a skeptical senior reviewer and list 3 concrete failure modes in this plan.",
+          "prompt_zh": "唔好客套同讚美，用反諂媚（Anti-Sycophancy）視角做紅隊批判，直接列出呢個方案 3 個最致命風險。",
+          "why": "Counters default yes-man RLHF bias so you get honest stress-testing before investing time or money.",
+          "rarity": "EPIC"
+        },
+        {
+          "id": "structured-output",
+          "term": "Structured Output",
+          "local": "結構化輸出",
+          "cue": "唔好出一段字，整齊用 JSON／表格 / give me clean JSON, not a wall of text",
+          "prompt": "Return structured output strictly conforming to the schema below with zero markdown preamble or commentary.",
+          "prompt_zh": "請用結構化輸出（Structured Output），嚴格依照以下 JSON Schema 回傳，唔好加任何前言廢話。",
+          "why": "Machine-ready schemas let code, spreadsheets, and workflows parse AI responses deterministically.",
+          "rarity": "RARE"
+        }
+      ]
+    },
+    {
+      "id": "uiux",
+      "group": "tech",
+      "icon": "🧩",
+      "name": {
+        "en": "UI / Visual & Layout",
+        "zh-HK": "介面視覺與排版",
+        "zh-CN": "界面视觉与排版",
+        "ja": "UI・レイアウト設計",
+        "ko": "UI / 비주얼 & 레이아웃",
+        "es": "UI / Visual y Maquetación"
+      },
+      "cues": [
+        "everything feels cramped, give it room to breathe",
+        "啲嘢逼埋一嚿，鬆動啲",
+        "frosted translucent glass card",
+        "便當盒大細格排版"
+      ],
+      "where": [
+        "Nielsen Norman Group UX Glossary (nngroup.com)",
+        "MDN Web Docs CSS Reference (developer.mozilla.org)",
+        "Material Design 3 Guidelines (m3.material.io)"
+      ],
+      "terms": [
+        {
+          "id": "visual-hierarchy",
+          "term": "Visual Hierarchy",
+          "local": "視覺層級",
+          "cue": "一眼睇唔出邊句最緊要 / all text looks the same size",
+          "prompt": "Establish clear visual hierarchy using display weight, muted secondary metadata, generous spacing, and one primary CTA.",
+          "prompt_zh": "建立清晰視覺層級（Visual Hierarchy）：主標題加重、次要資訊減淡、留足間距，每屏只保留一個主按鈕。",
+          "why": "Guides the eye to the most important decision first without adding decorative clutter.",
+          "rarity": "RARE"
+        },
+        {
+          "id": "bento-grid",
+          "term": "Bento Grid",
+          "local": "便當盒網格排版",
+          "cue": "好似日本便當盒咁大細方格拼埋 / uneven boxes like a lunchbox",
+          "prompt": "Arrange the overview cards in an asymmetric Bento Grid with 2x1 hero tiles, uniform 16px gutters, and mobile single-column fallback.",
+          "prompt_zh": "將總覽卡排成便當盒網格（Bento Grid），重點卡用 2x1 大格，統一 16px 間距，手機自動轉單欄。",
+          "why": "Mixes primary hero proof and compact secondary stats cleanly inside one balanced viewport.",
+          "rarity": "RARE"
+        },
+        {
+          "id": "anti-ai-slop",
+          "term": "Anti-AI-Slop",
+          "local": "反 AI 廉價模板感",
+          "cue": "唔好整紫色漸變發光球三張卡 / don't look like generic purple AI template",
+          "prompt": "Avoid generic purple gradients, glowing blobs, and 3-column SaaS clichés; use disciplined neutrals, hairline dividers, and one intentional accent.",
+          "prompt_zh": "遵循反 AI 廉價模板感（Anti-AI-Slop），禁用紫藍漸變同發光球，改用克制中性底色、幼線分隔同單一點綴色。",
+          "why": "Replaces median Tailwind clichés with deliberate craft and recognizable visual identity.",
+          "rarity": "EPIC"
+        }
+      ]
+    },
+    {
+      "id": "engineering",
+      "group": "tech",
+      "icon": "⚙️",
+      "name": {
+        "en": "Software Engineering & Perf",
+        "zh-HK": "軟件工程與效能",
+        "zh-CN": "软件工程与性能",
+        "ja": "ソフトウェア工学・性能",
+        "ko": "소프트웨어 엔지니어링",
+        "es": "Ingeniería de Software"
+      },
+      "cues": [
+        "wait until typing stops before searching",
+        "停手半秒先開始查",
+        "clicking twice shouldn't duplicate records",
+        "改一行唔好爆三行"
+      ],
+      "where": [
+        "web.dev Core Web Vitals & Performance (web.dev)",
+        "Martin Fowler Software Architecture Guide (martinfowler.com)",
+        "MDN Web APIs & HTTP Reference (developer.mozilla.org)"
+      ],
+      "terms": [
+        {
+          "id": "debounce",
+          "term": "Debounce",
+          "local": "防抖",
+          "cue": "打字唔好每粒字都查，等停手先查 / wait until typing stops",
+          "prompt": "Apply a 300ms debounce to the search handler and cancel stale in-flight requests so typing never floods the backend.",
+          "prompt_zh": "喺搜尋輸入加 300ms 防抖（Debounce），等用戶停手先觸發查詢並取消舊請求，避免打爆後端。",
+          "why": "Eliminates redundant intermediate calls and keeps live search smooth under fast keystrokes.",
+          "rarity": "RARE"
+        },
+        {
+          "id": "idempotency",
+          "term": "Idempotency",
+          "local": "冪等性",
+          "cue": "撳兩下都唔會寫重複兩筆 / double-clicking must not duplicate",
+          "prompt": "Make the write endpoint idempotent using a client-generated idempotency key so retries never create duplicate records.",
+          "prompt_zh": "令寫入接口符合冪等性（Idempotency），用唯一識別鍵避免用戶重複點擊或重試產生雙重記錄。",
+          "why": "Protects payments, forms, and sync pipelines from network retries and impatient double-clicks.",
+          "rarity": "EPIC"
+        },
+        {
+          "id": "blast-radius-scope-guard",
+          "term": "Blast-Radius Scope Guard",
+          "local": "影響範圍鎖定／防誤改",
+          "cue": "改一粒掣唔好亂改我其他檔案 / fix one bug without breaking 3 files",
+          "prompt": "Restrict edits strictly to the named target files using a minimal surgical diff; leave unrelated modules and exports untouched.",
+          "prompt_zh": "套用影響範圍鎖定（Blast-Radius Scope Guard），只對指定檔案做最小差異修改，唔好掂無關模組。",
+          "why": "Keeps diffs reviewable and prevents collateral regressions during AI-assisted editing.",
+          "rarity": "EPIC"
+        }
+      ]
+    },
+    {
+      "id": "photo",
+      "group": "creative",
+      "icon": "📷",
+      "name": {
+        "en": "Photography, Film & AI Image",
+        "zh-HK": "攝影、電影與 AI 生圖",
+        "zh-CN": "摄影、电影与 AI 生图",
+        "ja": "写真・映像・AI画像",
+        "ko": "사진·영상 & AI 이미지",
+        "es": "Fotografía, Cine e Imagen IA"
+      },
+      "cues": [
+        "blurry creamy background behind the subject",
+        "後面矇晒淨係人清",
+        "dramatic moody half-shadow lighting on the face",
+        "黃昏金色暖光電影感"
+      ],
+      "where": [
+        "StudioBinder Film Glossary (studiobinder.com)",
+        "Nikon Learn & Explore Photography (nikonusa.com)",
+        "Cambridge in Colour Tutorials (cambridgeincolour.com)"
+      ],
+      "terms": [
+        {
+          "id": "shallow-depth-of-field",
+          "term": "Shallow Depth of Field (Bokeh)",
+          "local": "淺景深／散景",
+          "cue": "前面人清、後面背景矇晒 / blurry creamy background",
+          "prompt": "Portrait shot at 85mm f/1.8 with shallow depth of field and soft circular bokeh, tack-sharp eye focus, natural skin texture.",
+          "prompt_zh": "85mm f/1.8 人像攝影，淺景深（Shallow Depth of Field）配柔和散景（Bokeh），對焦雙眼銳利清晰。",
+          "why": "Specifies real lens physics instead of 'make background blurry', producing authentic optical separation.",
+          "rarity": "RARE"
+        },
+        {
+          "id": "chiaroscuro-lighting",
+          "term": "Chiaroscuro / Rembrandt Lighting",
+          "local": "明暗對比／倫勃朗光",
+          "cue": "一半面光一半面暗好有戲劇感 / moody half-shadow cinematic lighting",
+          "prompt": "Dramatic chiaroscuro Rembrandt lighting with a small triangle of light on the shadow cheek, deep velvety blacks, subtle rim light.",
+          "prompt_zh": "戲劇性倫勃朗光（Rembrandt Lighting）配明暗對比（Chiaroscuro），背光面面頰保留倒三角高光，加幼邊緣輪廓光。",
+          "why": "Names classic cinema lighting geometry so image models sculpt three-dimensional mood instantly.",
+          "rarity": "EPIC"
+        },
+        {
+          "id": "golden-hour-rim-light",
+          "term": "Golden Hour Backlight",
+          "local": "黃金時刻逆光",
+          "cue": "日落暖黃陽光喺頭髮邊發光 / warm sunset glow around edges",
+          "prompt": "Captured during golden hour with warm low-angle backlight, delicate hair rim light, gentle atmospheric haze, balanced shadows.",
+          "prompt_zh": "黃金時刻逆光（Golden Hour Backlight）拍攝，低角度暖金陽光勾出髮絲輪廓光，配輕微空氣霧感。",
+          "why": "Replaces generic 'nice sunset vibe' with concrete sun angle, color temperature, and haze cues.",
+          "rarity": "RARE"
+        }
+      ]
+    },
+    {
+      "id": "audio",
+      "group": "creative",
+      "icon": "🎧",
+      "name": {
+        "en": "Music & Sound Design",
+        "zh-HK": "音樂與聲音設計",
+        "zh-CN": "音乐与声音设计",
+        "ja": "音楽・サウンドデザイン",
+        "ko": "음악 & 사운드 디자인",
+        "es": "Música y Diseño Sonoro"
+      },
+      "cues": [
+        "make the music duck down whenever the drum kicks",
+        "鼓一打落去背景音樂就自動縮細",
+        "clean muddy low-end vocals",
+        "聲音太悶太混濁唔夠通透"
+      ],
+      "where": [
+        "iZotope Learn Audio Production (izotope.com)",
+        "Sound On Sound Glossary (soundonsound.com)",
+        "Ableton Learning Music (learningmusic.ableton.com)"
+      ],
+      "terms": [
+        {
+          "id": "sidechain-compression",
+          "term": "Sidechain Compression",
+          "local": "側鏈壓縮",
+          "cue": "大鼓一響就壓低 bass 同墊底音 / music pumps down on kick",
+          "prompt": "Apply sidechain compression to the synth pad triggered by the kick drum with fast attack and musical 180ms release for breathing groove.",
+          "prompt_zh": "喺 synth pad 加側鏈壓縮（Sidechain Compression），由 kick drum 觸發，快 attack 同約 180ms release 造出呼吸律動。",
+          "why": "Carves instant rhythmic space in dense mixes so drums punch through without raising master volume.",
+          "rarity": "EPIC"
+        },
+        {
+          "id": "high-pass-filter",
+          "term": "High-Pass Filter (HPF)",
+          "local": "高通濾波器（切低頻）",
+          "cue": "剪走人聲底層轟轟聲雜音 / remove low rumble and mud",
+          "prompt": "Insert a clean high-pass filter at 90Hz with a 12dB/oct slope on dialogue tracks to clear sub-rumble without thinning warmth.",
+          "prompt_zh": "喺人聲軌加 90Hz 高通濾波器（High-Pass Filter，12dB/oct 斜率），濾走底層轟轟聲又保留聲音厚度。",
+          "why": "Eliminates invisible low-frequency buildup that makes recordings sound boomy and muddy.",
+          "rarity": "RARE"
+        },
+        {
+          "id": "foley-sound-design",
+          "term": "Foley & Room Tone",
+          "local": "擬音與環境底噪",
+          "cue": "加返啲真實腳步聲同空間空氣感 / subtle real-world footsteps and air",
+          "prompt": "Layer subtle foley textures (soft cloth rustle, ceramic tap) over continuous room tone so dialogue edits blend seamlessly.",
+          "prompt_zh": "喺畫面疊加細緻擬音（Foley，如衫袖摩擦、杯碟輕碰）同連續環境底噪（Room Tone），令剪接位自然唔突兀。",
+          "why": "Stops clean digital audio from feeling sterile or jarring between cuts.",
+          "rarity": "RARE"
+        }
+      ]
+    },
+    {
+      "id": "arch",
+      "group": "creative",
+      "icon": "🏛️",
+      "name": {
+        "en": "Architecture & Industrial Design",
+        "zh-HK": "建築與工業設計",
+        "zh-CN": "建筑与工业设计",
+        "ja": "建築・プロダクト設計",
+        "ko": "건축 & 산업 디자인",
+        "es": "Arquitectura y Diseño Industrial"
+      },
+      "cues": [
+        "warm cozy wood cabin with sunlight beams",
+        "木頭清水模日光灑入嚟好治癒",
+        "a hanging roof with zero pillar underneath",
+        "凌空伸出嚟冇柱撐嘅屋簷"
+      ],
+      "where": [
+        "ArchDaily Architecture Glossary (archdaily.com)",
+        "Dezeen Design Guide (dezeen.com)",
+        "Designboom Archive (designboom.com)"
+      ],
+      "terms": [
+        {
+          "id": "cantilever",
+          "term": "Cantilever",
+          "local": "懸挑結構",
+          "cue": "伸出半空冇柱撐住嘅陽台或屋頂 / floating roof with no pillar",
+          "prompt": "Minimalist concrete pavilion featuring a dramatic 6-meter cantilever roof casting crisp geometric shadows across pale timber decking.",
+          "prompt_zh": "極簡清水模展館，採用 6 米長懸挑結構（Cantilever）屋頂，喺淺色木平台投射銳利幾何光影。",
+          "why": "Pins down structural engineering language that creates believable, dramatic silhouettes.",
+          "rarity": "EPIC"
+        },
+        {
+          "id": "fenestration-clerestory",
+          "term": "Clerestory Window",
+          "local": "高側天窗",
+          "cue": "牆頂開一排細窗透光又唔會畀人望入嚟 / high strip window for privacy light",
+          "prompt": "Bring diffuse north daylight indoors via continuous clerestory windows along the roofline while maintaining wall privacy and display space.",
+          "prompt_zh": "沿屋頂線開一排高側天窗（Clerestory Window），引入柔和北向自然光之餘同時保障私隱同留出牆身空間。",
+          "why": "Solves daylighting and privacy simultaneously with one classic architectural term.",
+          "rarity": "RARE"
+        },
+        {
+          "id": "chamfer-vs-fillet",
+          "term": "Chamfer vs. Fillet",
+          "local": "倒角（斜切）vs 圓角",
+          "cue": "個盒邊角磨斜定磨圓好？ / beveled flat edge vs smooth round corner",
+          "prompt": "Machine the anodized aluminum enclosure with a crisp 1.5mm 45-degree chamfer along top edges and ergonomic R4 fillets at grip corners.",
+          "prompt_zh": "陽極氧化鋁外殼頂邊用 1.5mm 45 度斜切倒角（Chamfer）展現利落感，握持轉角用 R4 圓角（Fillet）提升手感。",
+          "why": "Distinguishes tactile hardware aesthetics precisely in CAD briefs and product renders.",
+          "rarity": "RARE"
+        }
+      ]
+    },
+    {
+      "id": "gamedev",
+      "group": "creative",
+      "icon": "🎮",
+      "name": {
+        "en": "Game Art, Pixel Art & Juice",
+        "zh-HK": "遊戲美術、像素風與打擊感",
+        "zh-CN": "游戏美术、像素风与打击感",
+        "ja": "ゲームアート・手触り",
+        "ko": "게임 아트 & 게임 주스",
+        "es": "Arte de Videojuegos y Game Feel"
+      },
+      "cues": [
+        "make hitting enemies feel super crunchy and punchy",
+        "打中怪嗰一下要好爽好有力",
+        "tiny smooth pause when a sword connects",
+        "砍中一瞬間定格兩格"
+      ],
+      "where": [
+        "Game Programming Patterns (gameprogrammingpatterns.com)",
+        "Lospec Pixel Art Tutorials (lospec.com)",
+        "MDN Games Development Docs (developer.mozilla.org)"
+      ],
+      "terms": [
+        {
+          "id": "hitstop-freeze-frame",
+          "term": "Hitstop (Impact Freeze)",
+          "local": "頓幀／打擊定格",
+          "cue": "砍中敵人停格幾十毫秒好有重量感 / brief freeze on impact",
+          "prompt": "Add 60ms hitstop freeze frames plus a 3px damped screen shake and white flash tint on heavy melee impacts to heighten punchiness.",
+          "prompt_zh": "喺重擊命中時加入 60ms 頓幀（Hitstop）、3px 衰減震屏同 1 格白閃，即時拉滿打擊感。",
+          "why": "Turns floaty animations into crisp, weighty combat feel with just a few lines of timing code.",
+          "rarity": "EPIC"
+        },
+        {
+          "id": "coyote-time",
+          "term": "Coyote Time",
+          "local": "土狼時間（寬容跳躍）",
+          "cue": "踩出平台邊少少仲可以跳到，唔會覺得掣唔靈 / forgiving jump right off ledge",
+          "prompt": "Implement 100ms coyote time and 120ms jump buffering so platformer leaps feel responsive near ledges and slightly before landing.",
+          "prompt_zh": "加入 100ms 土狼時間（Coyote Time）同 120ms 跳躍預輸入緩衝，令跳躍手感順滑唔會覺得食鍵。",
+          "why": "The hidden secret behind great platformers—players feel skilled instead of cheated by pixel edges.",
+          "rarity": "EPIC"
+        },
+        {
+          "id": "squash-and-stretch",
+          "term": "Squash and Stretch",
+          "local": "擠壓與拉伸",
+          "cue": "跳起拉長落地壓扁，似有彈性咁 / bouncy rubbery cartoon motion",
+          "prompt": "Apply volume-preserving squash and stretch on jump launch (scale 0.85, 1.18) and landing (1.22, 0.82) easing cleanly back to 1.0.",
+          "prompt_zh": "跳躍起飛同落地加入保持體積嘅擠壓與拉伸（Squash & Stretch），迅速回彈至 1.0 比例增加彈性活力。",
+          "why": "One of Disney's core animation principles that brings even tiny sprites and UI buttons to life.",
+          "rarity": "RARE"
+        }
+      ]
+    },
+    {
+      "id": "business",
+      "group": "pro",
+      "icon": "💼",
+      "name": {
+        "en": "Business, Finance & Product",
+        "zh-HK": "商業、財務與產品",
+        "zh-CN": "商业、财务与产品",
+        "ja": "ビジネス・財務・PM",
+        "ko": "비즈니스·재무 & PM",
+        "es": "Negocios, Finanzas y Producto"
+      },
+      "cues": [
+        "are we actually making money on each customer?",
+        "每個客究竟賺唔賺到錢？",
+        "build the tiniest version first to test demand",
+        "做個最細可用版試水溫先"
+      ],
+      "where": [
+        "Investopedia Financial Dictionary (investopedia.com)",
+        "Y Combinator Startup Library (ycombinator.com)",
+        "Stripe Atlas Guides (stripe.com)"
+      ],
+      "terms": [
+        {
+          "id": "unit-economics",
+          "term": "Unit Economics (LTV:CAC)",
+          "local": "單位經濟模型",
+          "cue": "計清一個客一世賺幾多減返拉客成本 / profit per single customer",
+          "prompt": "Evaluate unit economics including gross margin, CAC, LTV, payback period in months, and sensitivity to 20% higher churn.",
+          "prompt_zh": "用單位經濟模型（Unit Economics）分析：列明毛利率、獲客成本 CAC、生命週期價值 LTV 同回本期，並測試流失率升 20% 嘅影響。",
+          "why": "Separates genuinely profitable business models from revenue growth that burns cash on every signup.",
+          "rarity": "EPIC"
+        },
+        {
+          "id": "churn-rate",
+          "term": "Churn Rate & Cohort Retention",
+          "local": "流失率與同期群留存",
+          "cue": "幾多人用用下退訂唔再返嚟 / how many users stop paying",
+          "prompt": "Break down monthly logo churn, net revenue retention, and Day-30 cohort retention curves to spot early drop-off drivers.",
+          "prompt_zh": "拆解每月流失率（Churn Rate）、淨收入留存同 30 日同期群留存曲線，搵出早期退訂關鍵原因。",
+          "why": "Shows whether growth actually compounds or leaks out the bottom of the bucket.",
+          "rarity": "RARE"
+        },
+        {
+          "id": "mvp-vertical-slice",
+          "term": "Minimum Viable Product (MVP)",
+          "local": "最小可行性產品 (MVP)",
+          "cue": "唔好一下起晒大屋，整最核心嗰粒功能試下先 / smallest testable version",
+          "prompt": "Define a 1-week MVP vertical slice proving the single riskiest customer assumption, listing explicit non-goals to defer.",
+          "prompt_zh": "界定一個 1 星期做到嘅最小可行性產品（MVP）垂直切片，只驗證最核心假設，並清楚列出暫緩嘅 Non-goals。",
+          "why": "Prevents months of over-building features nobody asked for before validating real demand.",
+          "rarity": "RARE"
+        }
+      ]
+    },
+    {
+      "id": "legal",
+      "group": "pro",
+      "icon": "⚖️",
+      "name": {
+        "en": "Legal, Contracts & Open Source",
+        "zh-HK": "法律、合約與開源授權",
+        "zh-CN": "法律、合同与开源许可",
+        "ja": "法務・契約・OSS",
+        "ko": "법률·계약 & 오픈소스",
+        "es": "Legal, Contratos y Código Abierto"
+      },
+      "cues": [
+        "if something goes wrong, who has to pay the bill?",
+        "出咗事邊個負責賠錢？",
+        "can I use this open-source code in a commercial app?",
+        "呢份開源授權可唔可以商用？"
+      ],
+      "where": [
+        "Choose a License (choosealicense.com)",
+        "Cornell LII Legal Encyclopedia (law.cornell.edu)",
+        "SPDX License List (spdx.org)"
+      ],
+      "terms": [
+        {
+          "id": "indemnification",
+          "term": "Indemnification",
+          "local": "損害賠償擔保／免責補償",
+          "cue": "對方整出事要唔要幫我頂哂律師費同賠款 / who pays if a third party sues",
+          "prompt": "Summarize the indemnification clause in plain language: who protects whom, trigger events, exclusions, and whether liability is capped.",
+          "prompt_zh": "用白話解釋合約入面嘅損害賠償擔保（Indemnification）條款：邊個包底、觸發條件、豁免項，同埋有冇賠償上限。",
+          "why": "One buried sentence can create unlimited financial exposure; reading it directly prevents nasty surprises.",
+          "rarity": "EPIC"
+        },
+        {
+          "id": "copyleft-vs-permissive",
+          "term": "Copyleft vs. Permissive License",
+          "local": "著佐權（傳染性）vs 寬鬆授權",
+          "cue": "用咗佢段 Code 我自己個軟件要唔要開源？ / must I share my source code too?",
+          "prompt": "Compare MIT (permissive) versus GPL-3.0 (strong copyleft) for shipping a closed-source commercial desktop product.",
+          "prompt_zh": "比較寬鬆授權（Permissive，如 MIT）同強著佐權授權（Copyleft，如 GPL-3.0）對閉源商業產品嘅合規影響。",
+          "why": "Clarifies immediately whether an open-source dependency obligates you to publish proprietary source code.",
+          "rarity": "RARE"
+        },
+        {
+          "id": "limitation-of-liability",
+          "term": "Limitation of Liability",
+          "local": "責任上限條款",
+          "cue": "最多賠幾多錢封頂 / maximum cap on damages",
+          "prompt": "Review the limitation of liability cap, note any consequential damages waiver, and flag super-cap carve-outs for data breaches or IP.",
+          "prompt_zh": "檢查責任上限條款（Limitation of Liability）：賠償封頂金額、間接損失豁免，以及私隱外洩／侵權嘅例外。",
+          "why": "Defines the exact worst-case financial downside of signing a vendor or client agreement.",
+          "rarity": "RARE"
+        }
+      ]
+    },
+    {
+      "id": "marketing",
+      "group": "pro",
+      "icon": "📣",
+      "name": {
+        "en": "Marketing, Copy & Growth",
+        "zh-HK": "行銷、文案與增長",
+        "zh-CN": "营销、文案与增长",
+        "ja": "マーケ・コピー・成長",
+        "ko": "마케팅·카피 & 그로스",
+        "es": "Marketing, Copy y Crecimiento"
+      },
+      "cues": [
+        "write a landing page hook that makes people click",
+        "寫一句頭版標題令客即刻想撳",
+        "test two headlines to see which converts better",
+        "兩個標題邊個多人撳啲"
+      ],
+      "where": [
+        "Copyblogger Copywriting Guides (copyblogger.com)",
+        "Google Think with Google Insights (thinkwithgoogle.com)",
+        "HubSpot Marketing Glossary (hubspot.com)"
+      ],
+      "terms": [
+        {
+          "id": "value-proposition",
+          "term": "Unique Value Proposition (UVP)",
+          "local": "核心價值主張",
+          "cue": "一句講清憑乜揀你唔揀隔離嗰間 / why choose us in one line",
+          "prompt": "Craft 3 crisp value proposition headlines using the formula: [concrete outcome] for [specific audience] without [main friction].",
+          "prompt_zh": "用「幫[特定受眾]做到[具體成果]，而且唔使[主要痛點]」寫 3 條核心價值主張（UVP）主標題。",
+          "why": "Forces specificity over fluffy slogans so visitors understand why your product matters in 3 seconds.",
+          "rarity": "RARE"
+        },
+        {
+          "id": "ab-testing-cro",
+          "term": "A/B Testing & Conversion Rate",
+          "local": "A/B 測試與轉化率",
+          "cue": "整兩版試下邊版多人買單 / compare two versions for clicks",
+          "prompt": "Design a disciplined A/B test hypothesis changing ONE element (hero CTA copy), defining sample size, primary metric, and guardrails.",
+          "prompt_zh": "設計一次嚴謹嘅 A/B 測試（A/B Testing）：每次只改一個變數（如按鈕文案），列明樣本量、主要轉化指標同止蝕線。",
+          "why": "Replaces gut-feel debates with measurable proof of which message actually drives signups.",
+          "rarity": "RARE"
+        },
+        {
+          "id": "pas-copywriting",
+          "term": "PAS Copywriting Framework",
+          "local": "PAS 痛點文案結構",
+          "cue": "先講中痛點、再放大代價、最後交解法 / problem then solution story",
+          "prompt": "Rewrite this product pitch using PAS (Problem, Agitate, Solution) in plain conversational prose under 120 words with zero hype words.",
+          "prompt_zh": "用 PAS 結構（痛點 Problem → 放大 Agitate → 解法 Solution）改寫呢段介紹，120 字內自然口語、唔用浮誇套話。",
+          "why": "Structures persuasion around the reader's real annoyance instead of a boring feature checklist.",
+          "rarity": "EPIC"
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "group": "pro",
+      "icon": "🔬",
+      "name": {
+        "en": "Academic Research & Data",
+        "zh-HK": "學術研究與數據分析",
+        "zh-CN": "学术研究与数据分析",
+        "ja": "学術研究・データ分析",
+        "ko": "학술 연구 & 데이터 분석",
+        "es": "Investigación y Datos"
+      },
+      "cues": [
+        "just because two charts move together doesn't mean one caused it",
+        "兩樣嘢一齊升唔代表係因果關係",
+        "how do I know this result isn't pure luck?",
+        "點知呢個結果唔係純粹好彩撞中？"
+      ],
+      "where": [
+        "Cochrane Glossary of Evidence (cochrane.org)",
+        "NIST Engineering Statistics Handbook (itl.nist.gov)",
+        "Purdue OWL Research Guide (owl.purdue.edu)"
+      ],
+      "terms": [
+        {
+          "id": "correlation-vs-causation",
+          "term": "Confounding Variable",
+          "local": "干擾變項／混淆因素",
+          "cue": "背後有第三樣嘢同時影響緊兩邊 / hidden factor causing both charts",
+          "prompt": "Critique this study for potential confounding variables and selection bias before accepting a causal claim from correlational data.",
+          "prompt_zh": "喺接受因果結論前，幫我搵出呢項研究可能忽略咗嘅干擾變項（Confounding Variable）同選擇偏誤。",
+          "why": "Catches misleading headlines and flawed dashboards where hidden factors explain the whole spike.",
+          "rarity": "EPIC"
+        },
+        {
+          "id": "effect-size",
+          "term": "Effect Size vs. Statistical Significance",
+          "local": "效應量 vs 統計顯著性",
+          "cue": "就算 p 值細，實際差嗰丁屎有冇用？ / tiny real-world difference despite low p",
+          "prompt": "Report both confidence intervals and practical effect size (e.g., Cohen's d) instead of relying solely on a p < 0.05 threshold.",
+          "prompt_zh": "除咗統計顯著性（p 值），請一併列出信賴區間同實際效應量（Effect Size），判斷差距喺現實入面有冇意義。",
+          "why": "Large samples make trivial differences look 'significant'; effect size reveals whether it actually matters.",
+          "rarity": "EPIC"
+        },
+        {
+          "id": "systematic-review",
+          "term": "Systematic Review",
+          "local": "系統性文獻回顧",
+          "cue": "一次過篩查晒所有可靠研究再總結 / unbiased summary of all studies",
+          "prompt": "Outline inclusion/exclusion criteria, search databases, and study-quality grading for a reproducible systematic literature review.",
+          "prompt_zh": "幫呢個題目設計可重現嘅系統性文獻回顧（Systematic Review）框架：納入／排除標準、資料庫同證據等級評分。",
+          "why": "Prevents cherry-picking one convenient paper that confirms what you already wanted to believe.",
+          "rarity": "RARE"
+        }
+      ]
+    },
+    {
+      "id": "health",
+      "group": "pro",
+      "icon": "🏃",
+      "name": {
+        "en": "Health, Nutrition & Sports Science",
+        "zh-HK": "健康、營養與運動科學",
+        "zh-CN": "健康、营养与运动科学",
+        "ja": "健康・栄養・運動科学",
+        "ko": "건강·영양 & 스포츠 과학",
+        "es": "Salud, Nutrición y Deporte"
+      },
+      "cues": [
+        "slowly lift a little heavier each week so muscles adapt",
+        "每個禮拜循序漸進加少少重量",
+        "easy steady cardio where you can still chat",
+        "跑得輕鬆仲可以傾到偈嘅有氧區"
+      ],
+      "where": [
+        "MedlinePlus Medical Encyclopedia (medlineplus.gov)",
+        "WHO Health Topics (who.int)",
+        "Examine Nutrition Evidence Summaries (examine.com)"
+      ],
+      "terms": [
+        {
+          "id": "progressive-overload",
+          "term": "Progressive Overload",
+          "local": "漸進式超負荷",
+          "cue": "每個星期微調加多啲刺激，身體先會進步 / gradually increase training stress",
+          "prompt": "Build a 6-week beginner strength plan using progressive overload (reps first, then small weight increments) with built-in deload criteria.",
+          "prompt_zh": "用漸進式超負荷（Progressive Overload）原則設計 6 星期訓練計劃：先加次數、達標先微加重量，並設減量週。",
+          "why": "The single reliable mechanism behind strength and fitness gains without chasing random exhausting workouts.",
+          "rarity": "RARE"
+        },
+        {
+          "id": "zone-2-cardio",
+          "term": "Zone 2 Aerobic Training",
+          "local": "第二區有氧訓練 (Zone 2)",
+          "cue": "輕鬆慢跑仲講到完整句子嘅心率 / conversational steady pace cardio",
+          "prompt": "Explain how to estimate Zone 2 heart rate via the talk test and schedule 150 weekly minutes alongside recovery days.",
+          "prompt_zh": "教我點用「講話測試」搵到第二區有氧心率（Zone 2），並合理安排每星期 150 分鐘配恢復日。",
+          "why": "Builds durable aerobic base and mitochondrial efficiency without burning out recovery capacity.",
+          "rarity": "RARE"
+        },
+        {
+          "id": "rpe-rate-perceived-exertion",
+          "term": "RPE (Rate of Perceived Exertion)",
+          "local": "自覺運動強度量表 (RPE)",
+          "cue": "用 1 到 10 分標明自己攰到咩程度 / 1-10 effort score for pacing",
+          "prompt": "Structure each working set around an RPE 7-8 target (leaving 2-3 clean reps in reserve) to autoregulate intensity on tired days.",
+          "prompt_zh": "用自覺運動強度（RPE 7–8，留 2–3 下餘力）去控制每組強度，令狀態唔好嗰日都可以安全調整唔會操傷。",
+          "why": "Autoregulates daily training safely when sleep, stress, or soreness fluctuate.",
+          "rarity": "EPIC"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "workbench": {
+      "command": "python",
+      "args": [
+        "-B",
+        "${PLUGIN_ROOT}/skills/speak-to-learn-prompt-skill/scripts/mcp_app_server.py"
+      ]
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "speak-to-learn-handshake": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python -B \"<PATH_TO_SKILL>/scripts/agent_hook.py\"",
+        "timeout": 5
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python -B \"<PATH_TO_SKILL>/scripts/agent_hook.py\"",
+        "timeout": 5
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python -B \"<PATH_TO_SKILL>/scripts/agent_hook.py\"",
+        "timeout": 5
+      }
+    ]
+  }
+}

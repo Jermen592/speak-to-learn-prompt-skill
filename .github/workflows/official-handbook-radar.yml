@@ -1,0 +1,109 @@
+# Cloud-Only Official Handbook Radar (Option A)
+#
+# PRIVACY GUARANTEE:
+# This workflow runs strictly on GitHub-hosted CI runners for repository maintainers.
+# End-user machines remain 100% offline: none of the runtime scripts
+# (scripts/log_vocab.py, scripts/serve_ui.py, scripts/desktop_sprite.py, ui/index.html)
+# ever invoke scripts/check_official_docs.py or make outbound network calls.
+
+name: Official Handbook Radar
+
+on:
+  schedule:
+    # Run once a month on the 1st at 04:17 UTC
+    - cron: '17 4 1 * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: official-handbook-radar
+  cancel-in-progress: false
+
+jobs:
+  check-official-docs:
+    name: Check official AI prompting handbooks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run official handbook radar
+        id: radar
+        continue-on-error: true
+        shell: bash
+        run: |
+          set +e
+          python3 -B scripts/check_official_docs.py --update-manifest --report-md radar_report.md
+          rc=$?
+          echo "exit_code=${rc}" >> "$GITHUB_OUTPUT"
+          if [ -f radar_report.md ]; then
+            cat radar_report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit "${rc}"
+
+      - name: Warn on transient fetch errors
+        if: steps.radar.outcome == 'failure'
+        shell: bash
+        env:
+          RADAR_RC: ${{ steps.radar.outputs.exit_code }}
+        run: |
+          echo "::warning::Official Handbook Radar exited with code ${RADAR_RC:-unknown} due to one or more transient fetch errors. Known-good baselines for errored sources were preserved; see the job summary for details."
+
+      - name: Check whether manifest changed
+        id: diff
+        shell: bash
+        run: |
+          if git diff --quiet -- references/official-radar-state.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create or update automated PR
+        if: steps.diff.outputs.changed == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BRANCH_NAME: chore/official-handbook-radar
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git checkout -B "${BRANCH_NAME}"
+          git add references/official-radar-state.json
+          git commit -m "chore(radar): update official handbook baseline snapshot"
+          git push --force-with-lease origin "${BRANCH_NAME}"
+
+          open_count="$(gh pr list --head "${BRANCH_NAME}" --state open --json number --jq 'length')"
+          if [ "${open_count}" = "0" ]; then
+            gh pr create \
+              --title "chore(radar): official AI prompting handbook updates detected" \
+              --body-file radar_report.md \
+              --head "${BRANCH_NAME}"
+          else
+            gh pr edit "${BRANCH_NAME}" --body-file radar_report.md
+          fi
+
+      - name: Report unchanged status
+        if: steps.diff.outputs.changed != 'true'
+        shell: bash
+        run: |
+          echo "No official handbook content changes detected; references/official-radar-state.json is unchanged."
+
+      - name: Clean up temporary report
+        if: always()
+        shell: bash
+        run: rm -f radar_report.md

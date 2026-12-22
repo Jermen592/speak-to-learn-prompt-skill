@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Personal learning data, prefs & Obsidian exports (never commit user logs)
+.speak-to-learn/
+vocab.json
+glossary.md
+sprite_prefs.json
+Speak-to-Learn MOC.md
+*.local.json
+
+# Logs, secrets & environment files
+*.log
+.env
+.env.*
+*.pem
+*.key
+
+# Local scratch (keep assets/sprites/*.png & examples/sample-vocab.json tracked)
+data/
+*.tmp
+*.bak
