@@ -2439,6 +2439,7 @@ const state = {
   langInitialized: false,
   prefsCheckedOnce: false,
   cadencePref: "smart",
+  lastRev: "",
   showOriginalIds: new Set(),
   openRecipePreviews: new Set(),
   coverOpen: true, // Default OPEN in side-pane for immediate zero-click coaching
@@ -2924,7 +2925,15 @@ async function refreshState({ includeRecipes = false, probePrefs = false, forceR
     if (!probePrefs || state.langSource === "explicit" || state.langSource === "prefs") {
       args.lang = state.lang;
     }
+    if (!includeRecipes && !probePrefs && !forceRender && state.lastRev) {
+      args.since_rev = state.lastRev;
+    }
     let sc = await callServer("app_get_state", args);
+    if (sc && sc.unchanged === true) {
+      if (sc.rev) state.lastRev = String(sc.rev);
+      return;
+    }
+    if (sc && sc.rev) state.lastRev = String(sc.rev);
     mergePayload(sc);
     state.prefsCheckedOnce = true;
     // If server returned fallback default ("en") while host/browser locale detected another lang, re-fetch in state.lang
@@ -2933,6 +2942,7 @@ async function refreshState({ includeRecipes = false, probePrefs = false, forceR
         lang: state.lang,
         include_recipes: includeRecipes,
       });
+      if (sc && sc.rev) state.lastRev = String(sc.rev);
       mergePayload(sc);
     }
     if (forceRender || includeRecipes || probePrefs || !prevSig || prevSig !== state.lastSig) {
@@ -6471,6 +6481,11 @@ async function boot() {
     if (state.activeTab === "atlas") {
       await loadAtlas(state.atlasQuery, state.atlasGroup);
     }
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        refreshState({ includeRecipes: false });
+      }
+    });
     setInterval(() => {
       if (document.visibilityState !== "hidden") {
         refreshState({ includeRecipes: false });

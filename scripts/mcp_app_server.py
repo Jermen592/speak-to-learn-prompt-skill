@@ -16,6 +16,7 @@ Protocol:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -58,6 +59,26 @@ def _resolve_html_path(explicit: str | Path | None = None) -> Path:
     if env_override:
         return Path(env_override).expanduser()
     return DEFAULT_MCP_APP_HTML
+
+
+def _compute_state_rev(paths: log_vocab.StoragePaths, lang: str | None = None) -> str:
+    """Fast stat()-only revision signature so idle 2.5s MCP polls skip JSON parsing & DNA recompute."""
+    targets = (
+        paths.json_path,
+        log_vocab.combos_file(paths),
+        log_vocab.custom_recipes_file(paths),
+        log_vocab.session_file(paths),
+        paths.data_dir / MCP_UI_PREFS_FILENAME,
+        log_vocab.obsidian_prefs_file(paths),
+    )
+    parts: list[str] = [str(lang or "")]
+    for p in targets:
+        try:
+            st = p.stat()
+            parts.append(f"{st.st_mtime_ns}:{st.st_size}")
+        except OSError:
+            parts.append("0:0")
+    return hashlib.sha1("|".join(parts).encode("utf-8")).hexdigest()[:16]
 
 
 def _load_ui_prefs(paths: log_vocab.StoragePaths) -> dict[str, Any]:
@@ -1113,6 +1134,7 @@ def _tool_definitions() -> list[dict[str, Any]]:
                 "properties": {
                     "lang": {"type": "string"},
                     "include_recipes": {"type": "boolean"},
+                    "since_rev": {"type": "string"},
                 },
                 "additionalProperties": False,
             },
@@ -1446,12 +1468,13 @@ def handle_tool_call(
         }
         if effective_lang in {"zh-HK", "zh-CN"} and payload["term_local"]:
             payload["term_zh"] = payload["term_local"]
-        store = log_vocab.load_store(paths.json_path)
-        try:
-            entry, action, _ = log_vocab.upsert_entry(store, payload)
-        except ValueError as exc:
-            return _tool_result(str(exc), {"ok": False, "error": "invalid_entry"}, is_error=True)
-        log_vocab.sync_outputs(paths, store)
+        with log_vocab.storage_file_lock(paths.data_dir):
+            store = log_vocab.load_store(paths.json_path)
+            try:
+                entry, action, _ = log_vocab.upsert_entry(store, payload)
+            except ValueError as exc:
+                return _tool_result(str(exc), {"ok": False, "error": "invalid_entry"}, is_error=True)
+            log_vocab.sync_outputs(paths, store)
         agent_name = str(args.get("agent") or "").strip()
         model_name = str(args.get("model") or "").strip()
         mode_name = str(args.get("mode") or "").strip().lower()
@@ -1486,7 +1509,12 @@ def handle_tool_call(
         lang_arg = args.get("lang")
         lang = str(lang_arg).strip() if isinstance(lang_arg, str) and lang_arg.strip() in VALID_LANGS else None
         include_recipes = args.get("include_recipes", True) is not False
+        since_rev = str(args.get("since_rev") or "").strip()
+        rev = _compute_state_rev(paths, lang)
+        if since_rev and not include_recipes and since_rev == rev:
+            return _tool_result("Unchanged.", {"unchanged": True, "rev": rev})
         state = _build_full_state(paths, lang=lang, include_recipes=include_recipes)
+        state["rev"] = rev
         return _tool_result("State refreshed.", state)
 
     if name == "app_toggle_mastered":

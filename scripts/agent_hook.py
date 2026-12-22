@@ -106,9 +106,35 @@ def _detect_voice_mode(explicit_mode: str | None, payload: dict[str, Any]) -> tu
     return "chat", ""
 
 
+def _read_active_cadence(paths: log_vocab.StoragePaths | None) -> str:
+    if paths is None:
+        return "smart"
+    pref_file = paths.data_dir / "mcp_ui_prefs.json"
+    if not pref_file.is_file():
+        return "smart"
+    try:
+        parsed_prefs = json.loads(pref_file.read_text(encoding="utf-8-sig"))
+        cadence = str((parsed_prefs if isinstance(parsed_prefs, dict) else {}).get("cadence") or "smart").strip().lower()
+        if cadence in {"smart", "every", "quiet"}:
+            return cadence
+    except Exception:
+        pass
+    return "smart"
+
+
+def _cadence_directive(cadence: str) -> str:
+    if cadence == "quiet":
+        return "Coaching cadence: quiet (log silently via log_prompt_term; omit inline coaching box unless user asks)."
+    if cadence == "every":
+        return "Coaching cadence: every (append concise coaching note on every substantive turn)."
+    return "Coaching cadence: smart (skip inline box during repetitive routine debug turns; coach genuinely new concepts)."
+
+
 def _build_session_start_system_message(
     status: dict[str, Any],
     paths: log_vocab.StoragePaths | None = None,
+    *,
+    cadence: str | None = None,
 ) -> str:
     host = status.get("agent") or "Antigravity"
     raw_model = status.get("model") or ""
@@ -122,20 +148,9 @@ def _build_session_start_system_message(
         "(or voice when <talker_agent_context> is active). When the user asks which agent/model they are "
         "speaking to or on the first Voice Mode coaching turn, state your host + model identity clearly."
     )
-    if paths is not None:
-        pref_file = paths.data_dir / "mcp_ui_prefs.json"
-        if pref_file.is_file():
-            try:
-                parsed_prefs = json.loads(pref_file.read_text(encoding="utf-8-sig"))
-                cadence = str((parsed_prefs if isinstance(parsed_prefs, dict) else {}).get("cadence") or "smart").strip().lower()
-                if cadence == "quiet":
-                    msg += " Coaching cadence: quiet (log silently via log_prompt_term; omit inline coaching box unless user asks)."
-                elif cadence == "smart":
-                    msg += " Coaching cadence: smart (skip inline box during repetitive routine debug turns; coach genuinely new concepts)."
-                elif cadence == "every":
-                    msg += " Coaching cadence: every (append concise coaching note on every substantive turn)."
-            except Exception:
-                pass
+    active_cadence = cadence if cadence in {"smart", "every", "quiet"} else _read_active_cadence(paths)
+    if paths is not None and ((paths.data_dir / "mcp_ui_prefs.json").is_file() or cadence is not None):
+        msg += " " + _cadence_directive(active_cadence)
     if paths is not None and paths.json_path.is_file():
         try:
             store = log_vocab.load_store(paths.json_path)
@@ -203,10 +218,20 @@ def handle_hook_payload(
     raw_sid = payload.get("conversationId") if is_antigravity else payload.get("session_id")
     session_id = str(raw_sid).strip() if isinstance(raw_sid, str) else ""
 
+    existing = log_vocab.load_session_status(paths)
+    active_cadence = _read_active_cadence(paths)
+    prev_injected_cadence = str(existing.get("last_injected_cadence") or "").strip().lower()
+    cadence_changed_mid_session = (
+        is_antigravity
+        and event_name == "PreInvocation"
+        and (paths.data_dir / "mcp_ui_prefs.json").is_file()
+        and bool(prev_injected_cadence)
+        and active_cadence != prev_injected_cadence
+    )
+
     mode, voice_channel = _detect_voice_mode(mode_override, payload)
     # Preserve voice mode within the same live session when Stop fires without lastUserInput tag
     if event_name == "Stop" and mode == "chat" and mode_override is None:
-        existing = log_vocab.load_session_status(paths)
         norm_sid = log_vocab._normalize_session_id(session_id)
         if (
             existing.get("state") in {"live", "idle"}
@@ -216,6 +241,10 @@ def handle_hook_payload(
         ):
             mode = "voice"
             voice_channel = str(existing.get("voice_channel") or "")
+
+    injected_cadence_to_store: str | None = None
+    if is_antigravity and (event_name == "SessionStart" or cadence_changed_mid_session):
+        injected_cadence_to_store = active_cadence
 
     status = log_vocab.write_session_heartbeat(
         paths,
@@ -227,6 +256,7 @@ def handle_hook_payload(
         source="hook",
         event=event_name,
         skill_verified=True,
+        last_injected_cadence=injected_cadence_to_store,
     )
 
     if is_antigravity and event_name == "SessionStart":
@@ -234,7 +264,17 @@ def handle_hook_payload(
             "injectSteps": [
                 {
                     "systemMessage": {
-                        "systemMessage": _build_session_start_system_message(status, paths=paths),
+                        "systemMessage": _build_session_start_system_message(status, paths=paths, cadence=active_cadence),
+                    }
+                }
+            ]
+        }
+    if cadence_changed_mid_session:
+        return {
+            "injectSteps": [
+                {
+                    "systemMessage": {
+                        "systemMessage": f"[Speak-to-Learn Cadence Updated] {_cadence_directive(active_cadence)}",
                     }
                 }
             ]

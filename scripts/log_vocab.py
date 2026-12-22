@@ -5,8 +5,10 @@ for speak-to-learn-prompt-skill."""
 from __future__ import annotations
 
 import argparse
+import contextlib
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
+import errno
 import hashlib
 import json
 import math
@@ -15,8 +17,9 @@ from pathlib import Path
 import re
 import sys
 import tempfile
+import threading
 import time
-from typing import Any
+from typing import Any, Iterator
 import urllib.parse
 
 SCHEMA_VERSION = 1
@@ -457,6 +460,93 @@ def load_store(json_path: Path) -> dict[str, Any]:
     return data
 
 
+_THREAD_STORE_LOCK = threading.RLock()
+_LOCK_STATE = threading.local()
+_ATOMIC_REPLACE_DELAYS = (0.015, 0.03, 0.06, 0.12, 0.24, 0.48)
+
+
+_LOCK_STALE_SEC = 30.0
+
+
+@contextlib.contextmanager
+def storage_file_lock(data_dir: Path, timeout: float = 5.0) -> Iterator[None]:
+    """Serialize read-modify-write storage mutations across threads and local processes via O_CREAT|O_EXCL."""
+    lock_dir = Path(data_dir)
+    lock_dir.mkdir(parents=True, exist_ok=True)
+    lock_file = lock_dir / ".vocab.lock"
+    key = str(lock_file.resolve())
+    with _THREAD_STORE_LOCK:
+        depths: dict[str, int] = getattr(_LOCK_STATE, "depths", None)  # type: ignore[assignment]
+        if depths is None:
+            depths = {}
+            _LOCK_STATE.depths = depths
+        depth = depths.get(key, 0)
+        depths[key] = depth + 1
+        acquired_file = False
+        try:
+            if depth == 0:
+                deadline = time.monotonic() + max(0.2, float(timeout))
+                while True:
+                    try:
+                        fd = os.open(str(lock_file), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+                        try:
+                            os.write(fd, f"{os.getpid()}\n".encode("ascii"))
+                        finally:
+                            os.close(fd)
+                        acquired_file = True
+                        break
+                    except FileExistsError:
+                        try:
+                            age = time.time() - lock_file.stat().st_mtime
+                            if age > _LOCK_STALE_SEC:
+                                lock_file.unlink()
+                                continue
+                        except OSError:
+                            pass
+                        if time.monotonic() >= deadline:
+                            raise TimeoutError(f"Timed out waiting for storage lock: {lock_file}")
+                        time.sleep(0.015)
+                    except OSError as exc:
+                        err = getattr(exc, "errno", None)
+                        if err in {
+                            getattr(errno, "EACCES", -1),
+                            getattr(errno, "EPERM", -1),
+                            getattr(errno, "EROFS", -1),
+                        }:
+                            break
+                        if time.monotonic() >= deadline:
+                            raise TimeoutError(f"Timed out waiting for storage lock: {lock_file}") from exc
+                        time.sleep(0.015)
+            yield
+        finally:
+            if depth == 0 and acquired_file:
+                try:
+                    lock_file.unlink()
+                except OSError:
+                    pass
+            remaining = depths.get(key, 1) - 1
+            if remaining <= 0:
+                depths.pop(key, None)
+            else:
+                depths[key] = remaining
+
+
+def _replace_with_retry(src: Path, dst: Path) -> None:
+    """Atomically replace dst with src, retrying transient Windows file-sharing errors."""
+    for idx, delay in enumerate(_ATOMIC_REPLACE_DELAYS):
+        try:
+            os.replace(src, dst)
+            return
+        except OSError as exc:
+            winerr = getattr(exc, "winerror", None)
+            is_transient = isinstance(exc, PermissionError) or (
+                getattr(exc, "errno", None) in {errno.EACCES, errno.EPERM}
+            ) or (winerr in {5, 32})
+            if not is_transient or idx == len(_ATOMIC_REPLACE_DELAYS) - 1:
+                raise
+            time.sleep(delay)
+
+
 def atomic_write_text(path: Path, content: str) -> None:
     """Write UTF-8 text atomically via a temporary file in the destination directory."""
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -474,7 +564,7 @@ def atomic_write_text(path: Path, content: str) -> None:
             handle.write(content)
             handle.flush()
             tmp_path = Path(handle.name)
-        os.replace(tmp_path, path)
+        _replace_with_retry(tmp_path, path)
     except Exception:
         if tmp_path is not None and tmp_path.exists():
             try:
@@ -1039,17 +1129,19 @@ def set_pinned(store: dict[str, Any], entry_id: str, pinned: bool | None = None)
 
 def toggle_mastered(paths: StoragePaths, entry_id: str, mastered: bool | None = None) -> dict[str, Any]:
     """Load store, set or toggle mastered on entry_id, sync outputs, and return the updated entry."""
-    store = load_store(paths.json_path)
-    entry = set_mastered(store, entry_id, mastered)
-    sync_outputs(paths, store)
+    with storage_file_lock(paths.data_dir):
+        store = load_store(paths.json_path)
+        entry = set_mastered(store, entry_id, mastered)
+        sync_outputs(paths, store)
     return entry
 
 
 def toggle_pinned(paths: StoragePaths, entry_id: str, pinned: bool | None = None) -> dict[str, Any]:
     """Load store, set or toggle pinned on entry_id, sync outputs, and return the updated entry."""
-    store = load_store(paths.json_path)
-    entry = set_pinned(store, entry_id, pinned)
-    sync_outputs(paths, store)
+    with storage_file_lock(paths.data_dir):
+        store = load_store(paths.json_path)
+        entry = set_pinned(store, entry_id, pinned)
+        sync_outputs(paths, store)
     return entry
 
 
@@ -1743,62 +1835,63 @@ def review_entry_srs(
     q = str(quality or "").strip().lower()
     if q not in VALID_SRS_QUALITIES:
         raise ValueError(f"Invalid SRS quality {quality!r}; expected one of {VALID_SRS_QUALITIES}.")
-    store = load_store(paths.json_path)
-    target_id = str(entry_id or "").strip()
-    entry = next((item for item in store.get("entries", []) if item.get("id") == target_id), None)
-    if entry is None:
-        return None, store
+    with storage_file_lock(paths.data_dir):
+        store = load_store(paths.json_path)
+        target_id = str(entry_id or "").strip()
+        entry = next((item for item in store.get("entries", []) if item.get("id") == target_id), None)
+        if entry is None:
+            return None, store
 
-    srs = _normalize_srs(entry.get("srs"))
-    prev_interval = float(srs["interval_days"])
-    ease = float(srs["ease"])
-    reps = int(srs["reps"])
-    lapses = int(srs["lapses"])
+        srs = _normalize_srs(entry.get("srs"))
+        prev_interval = float(srs["interval_days"])
+        ease = float(srs["ease"])
+        reps = int(srs["reps"])
+        lapses = int(srs["lapses"])
 
-    if q == "again":
-        reps = 0
-        lapses += 1
-        interval_days = 0.25
-        ease = round(max(1.3, ease - 0.2), 2)
-        entry["mastered"] = False
-        gold_foil = False
-    elif q == "good":
-        reps += 1
-        if reps == 1:
-            interval_days = 1.0
-        elif reps == 2:
-            interval_days = 3.0
-        else:
-            interval_days = round(max(1.0, prev_interval) * ease, 2)
-        ease = round(min(2.8, ease + 0.05), 2)
-        entry["mastered"] = bool(reps >= 2 or entry.get("mastered", False))
-        gold_foil = bool(reps >= 3)
-    else:  # "easy"
-        reps += 1
-        if reps == 1:
-            interval_days = 3.0
-        elif reps == 2:
-            interval_days = 7.0
-        else:
-            interval_days = round(max(3.0, prev_interval) * ease * 1.3, 2)
-        ease = round(min(3.0, ease + 0.15), 2)
-        entry["mastered"] = True
-        gold_foil = bool(reps >= 2)
+        if q == "again":
+            reps = 0
+            lapses += 1
+            interval_days = 0.25
+            ease = round(max(1.3, ease - 0.2), 2)
+            entry["mastered"] = False
+            gold_foil = False
+        elif q == "good":
+            reps += 1
+            if reps == 1:
+                interval_days = 1.0
+            elif reps == 2:
+                interval_days = 3.0
+            else:
+                interval_days = round(max(1.0, prev_interval) * ease, 2)
+            ease = round(min(2.8, ease + 0.05), 2)
+            entry["mastered"] = bool(reps >= 2 or entry.get("mastered", False))
+            gold_foil = bool(reps >= 3)
+        else:  # "easy"
+            reps += 1
+            if reps == 1:
+                interval_days = 3.0
+            elif reps == 2:
+                interval_days = 7.0
+            else:
+                interval_days = round(max(3.0, prev_interval) * ease * 1.3, 2)
+            ease = round(min(3.0, ease + 0.15), 2)
+            entry["mastered"] = True
+            gold_foil = bool(reps >= 2)
 
-    interval_days = min(36500.0, max(0.0, interval_days))
-    now_dt = _now_utc_dt(now_iso)
-    due_dt = now_dt + timedelta(days=interval_days)
-    entry["srs"] = {
-        "reps": reps,
-        "interval_days": interval_days,
-        "ease": ease,
-        "lapses": lapses,
-        "due_at": _format_utc_iso(due_dt),
-        "last_review": _format_utc_iso(now_dt),
-        "gold_foil": gold_foil,
-    }
-    store["updated_at"] = now_local_iso()
-    sync_outputs(paths, store)
+        interval_days = min(36500.0, max(0.0, interval_days))
+        now_dt = _now_utc_dt(now_iso)
+        due_dt = now_dt + timedelta(days=interval_days)
+        entry["srs"] = {
+            "reps": reps,
+            "interval_days": interval_days,
+            "ease": ease,
+            "lapses": lapses,
+            "due_at": _format_utc_iso(due_dt),
+            "last_review": _format_utc_iso(now_dt),
+            "gold_foil": gold_foil,
+        }
+        store["updated_at"] = now_local_iso()
+        sync_outputs(paths, store)
     return entry, store
 
 
@@ -5809,6 +5902,8 @@ def load_session_status(
     connected_at = _sanitize_session_field(data.get("connected_at"), max_len=64)
     last_seen_at = _sanitize_session_field(data.get("last_seen_at"), max_len=64)
     last_event = _sanitize_session_field(data.get("last_event"), max_len=48)
+    raw_cadence = str(data.get("last_injected_cadence") or "").strip().lower()
+    last_injected_cadence = raw_cadence if raw_cadence in {"smart", "every", "quiet"} else ""
     raw_turns = data.get("turn_count", 0)
     try:
         turn_count = max(0, int(raw_turns)) if not isinstance(raw_turns, bool) else 0
@@ -5844,6 +5939,7 @@ def load_session_status(
         "connected_at": connected_at,
         "last_seen_at": last_seen_at,
         "last_event": last_event,
+        "last_injected_cadence": last_injected_cadence,
         "turn_count": turn_count,
         "age_seconds": age_seconds,
     }
@@ -5860,6 +5956,7 @@ def write_session_heartbeat(
     source: str = "cli",
     event: str = "ping",
     skill_verified: bool = True,
+    last_injected_cadence: str | None = None,
 ) -> dict[str, Any]:
     """Atomically write sanitized agent metadata heartbeat into session.json (zero raw user text)."""
     clean_agent = _sanitize_session_field(agent, max_len=64)
@@ -5872,42 +5969,52 @@ def write_session_heartbeat(
     clean_source = _sanitize_session_field(source, max_len=32) or "cli"
     clean_event = _sanitize_session_field(event, max_len=48) or "ping"
 
-    now_dt = datetime.now().astimezone().replace(microsecond=0)
-    now_iso = now_dt.isoformat()
-    existing = load_session_status(paths, now=now_dt)
+    with storage_file_lock(paths.data_dir):
+        now_dt = datetime.now().astimezone().replace(microsecond=0)
+        now_iso = now_dt.isoformat()
+        existing = load_session_status(paths, now=now_dt)
 
-    same_identity = (
-        existing.get("agent") == clean_agent
-        and existing.get("model") == clean_model
-        and existing.get("session_id") == clean_session_id
-    )
-    existing_age = existing.get("age_seconds")
-    not_expired = isinstance(existing_age, int) and 0 <= existing_age <= DEFAULT_SESSION_IDLE_TTL_SEC
+        same_identity = (
+            existing.get("agent") == clean_agent
+            and existing.get("model") == clean_model
+            and existing.get("session_id") == clean_session_id
+        )
+        existing_age = existing.get("age_seconds")
+        not_expired = isinstance(existing_age, int) and 0 <= existing_age <= DEFAULT_SESSION_IDLE_TTL_SEC
 
-    if same_identity and not_expired and existing.get("connected_at"):
-        connected_at = str(existing["connected_at"])
-        turn_count = max(1, int(existing.get("turn_count") or 0) + 1)
-    else:
-        connected_at = now_iso
-        turn_count = 1
+        if same_identity and not_expired and existing.get("connected_at"):
+            connected_at = str(existing["connected_at"])
+            turn_count = max(1, int(existing.get("turn_count") or 0) + 1)
+        else:
+            connected_at = now_iso
+            turn_count = 1
 
-    record: dict[str, Any] = {
-        "schema_version": SCHEMA_VERSION,
-        "agent": clean_agent,
-        "model": clean_model,
-        "mode": clean_mode,
-        "voice_channel": clean_voice_channel,
-        "session_id": clean_session_id,
-        "skill_verified": bool(skill_verified),
-        "source": clean_source,
-        "connected_at": connected_at,
-        "last_seen_at": now_iso,
-        "last_event": clean_event,
-        "turn_count": turn_count,
-    }
-    target = session_file(paths)
-    atomic_write_text(target, json.dumps(record, ensure_ascii=False, indent=2) + "\n")
-    return load_session_status(paths, now=now_dt)
+        if last_injected_cadence is not None:
+            clean_cadence = str(last_injected_cadence).strip().lower()
+            stored_cadence = clean_cadence if clean_cadence in {"smart", "every", "quiet"} else ""
+        elif same_identity and not_expired:
+            stored_cadence = str(existing.get("last_injected_cadence") or "")
+        else:
+            stored_cadence = ""
+
+        record: dict[str, Any] = {
+            "schema_version": SCHEMA_VERSION,
+            "agent": clean_agent,
+            "model": clean_model,
+            "mode": clean_mode,
+            "voice_channel": clean_voice_channel,
+            "session_id": clean_session_id,
+            "skill_verified": bool(skill_verified),
+            "source": clean_source,
+            "connected_at": connected_at,
+            "last_seen_at": now_iso,
+            "last_event": clean_event,
+            "last_injected_cadence": stored_cadence,
+            "turn_count": turn_count,
+        }
+        target = session_file(paths)
+        atomic_write_text(target, json.dumps(record, ensure_ascii=False, indent=2) + "\n")
+        return load_session_status(paths, now=now_dt)
 
 
 def clear_session_status(paths: StoragePaths) -> bool:
@@ -6787,7 +6894,6 @@ def _maybe_heartbeat_from_cli(args: argparse.Namespace, paths: StoragePaths) -> 
 
 
 def _cmd_add(args: argparse.Namespace, paths: StoragePaths) -> int:
-    store = load_store(paths.json_path)
     payload = {
         "term": args.term,
         "term_zh": args.term_zh,
@@ -6805,8 +6911,10 @@ def _cmd_add(args: argparse.Namespace, paths: StoragePaths) -> int:
         "tags": args.tags,
         "context": args.context,
     }
-    entry, action, was_fallback = upsert_entry(store, payload)
-    sync_outputs(paths, store)
+    with storage_file_lock(paths.data_dir):
+        store = load_store(paths.json_path)
+        entry, action, was_fallback = upsert_entry(store, payload)
+        sync_outputs(paths, store)
     _maybe_heartbeat_from_cli(args, paths)
     maybe_auto_sync_obsidian(paths, store, entry_id=entry["id"])
     if was_fallback and args.demo_type:
@@ -6846,28 +6954,29 @@ def _cmd_batch(args: argparse.Namespace, paths: StoragePaths) -> int:
     if not items:
         raise ValueError("Batch input contains no entries.")
 
-    store = load_store(paths.json_path)
-    results: list[dict[str, Any]] = []
-    for item in items:
-        entry, action, was_fallback = upsert_entry(store, item)
-        if was_fallback and isinstance(item, dict) and item.get("demo_type"):
-            print(
-                f"Warning: unknown demo_type '{item.get('demo_type')}' for '{entry['term']}'; "
-                f"fell back to '{DEFAULT_DEMO_TYPE}'.",
-                file=sys.stderr,
+    with storage_file_lock(paths.data_dir):
+        store = load_store(paths.json_path)
+        results: list[dict[str, Any]] = []
+        for item in items:
+            entry, action, was_fallback = upsert_entry(store, item)
+            if was_fallback and isinstance(item, dict) and item.get("demo_type"):
+                print(
+                    f"Warning: unknown demo_type '{item.get('demo_type')}' for '{entry['term']}'; "
+                    f"fell back to '{DEFAULT_DEMO_TYPE}'.",
+                    file=sys.stderr,
+                )
+            results.append(
+                {
+                    "status": action,
+                    "id": entry["id"],
+                    "term": entry["term"],
+                    "kind": entry["kind"],
+                    "demo_type": entry["demo_type"],
+                    "count": entry["count"],
+                    "win_count": entry["win_count"],
+                }
             )
-        results.append(
-            {
-                "status": action,
-                "id": entry["id"],
-                "term": entry["term"],
-                "kind": entry["kind"],
-                "demo_type": entry["demo_type"],
-                "count": entry["count"],
-                "win_count": entry["win_count"],
-            }
-        )
-    sync_outputs(paths, store)
+        sync_outputs(paths, store)
     _maybe_heartbeat_from_cli(args, paths)
     maybe_auto_sync_obsidian(paths, store)
     if not args.quiet:
@@ -6950,9 +7059,10 @@ def _cmd_list(args: argparse.Namespace, paths: StoragePaths) -> int:
 
 
 def _cmd_toggle_mastered(args: argparse.Namespace, paths: StoragePaths) -> int:
-    store = load_store(paths.json_path)
-    entry = set_mastered(store, args.id, args.value)
-    sync_outputs(paths, store)
+    with storage_file_lock(paths.data_dir):
+        store = load_store(paths.json_path)
+        entry = set_mastered(store, args.id, args.value)
+        sync_outputs(paths, store)
     maybe_auto_sync_obsidian(paths, store, entry_id=entry["id"])
     print(
         json.dumps(
@@ -6969,12 +7079,13 @@ def _cmd_toggle_mastered(args: argparse.Namespace, paths: StoragePaths) -> int:
 
 
 def _cmd_delete(args: argparse.Namespace, paths: StoragePaths) -> int:
-    store = load_store(paths.json_path)
-    removed = delete_entry(store, args.id)
-    if not removed:
-        print(json.dumps({"error": f"Vocabulary entry '{args.id}' not found."}, ensure_ascii=False), file=sys.stderr)
-        return 1
-    sync_outputs(paths, store)
+    with storage_file_lock(paths.data_dir):
+        store = load_store(paths.json_path)
+        removed = delete_entry(store, args.id)
+        if not removed:
+            print(json.dumps({"error": f"Vocabulary entry '{args.id}' not found."}, ensure_ascii=False), file=sys.stderr)
+            return 1
+        sync_outputs(paths, store)
     _maybe_heartbeat_from_cli(args, paths)
     maybe_auto_sync_obsidian(paths, store)
     print(json.dumps({"deleted": True, "id": args.id.strip(), "updated_at": store["updated_at"]}, ensure_ascii=False))

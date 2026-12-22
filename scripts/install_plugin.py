@@ -94,15 +94,18 @@ def _is_relative_to(path: Path, other: Path) -> bool:
 
 
 def _default_python_cmd() -> str:
+    exe = str(sys.executable or "").strip()
+    if exe and Path(exe).is_file():
+        return exe
     if os.name == "nt":
         if shutil.which("python"):
             return "python"
-        return sys.executable or "python"
+        return "python"
     if shutil.which("python3"):
         return "python3"
     if shutil.which("python"):
         return "python"
-    return sys.executable or "python3"
+    return "python3"
 
 
 def _format_cmd_exe(py_cmd: str) -> str:

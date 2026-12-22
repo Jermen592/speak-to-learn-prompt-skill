@@ -1556,7 +1556,7 @@ class TestQAStdlibPurity(unittest.TestCase):
     """QA audit: Python 3.9+ syntax and standard-library-only imports."""
 
     STDLIB_ALLOWED = {
-        "__future__", "argparse", "ast", "atexit", "ctypes", "dataclasses", "datetime", "errno", "hashlib", "html",
+        "__future__", "argparse", "ast", "atexit", "contextlib", "ctypes", "dataclasses", "datetime", "errno", "hashlib", "html",
         "http", "io", "ipaddress", "json", "locale", "math", "os", "pathlib", "queue", "random", "re", "shutil",
         "socket", "ssl", "stat", "struct", "subprocess", "sys", "tempfile", "threading", "time", "tkinter",
         "traceback", "typing", "unittest", "urllib", "webbrowser", "zlib", "agent_hook", "check_official_docs",
@@ -9073,6 +9073,114 @@ class TestV92RedTeamHardening(unittest.TestCase):
             self.assertNotIn("<installed-skill-dir>", installed_rule)
             self.assertIn("log_prompt_term", installed_rule)
             self.assertIn("skills/speak-to-learn-prompt-skill/scripts/log_vocab.py", installed_rule)
+
+    def test_v92_round2_lock_retry_ci_webui_cadence_and_mcp_rev(self) -> None:
+        import agent_hook
+        import install_plugin
+        import mcp_app_server
+        import serve_ui
+        from unittest import mock
+        import urllib.request
+
+        # 1. Cross-process lock reentrancy + transient PermissionError retry in atomic_write_text
+        with tempfile.TemporaryDirectory(prefix="stl-v92-r2-") as td:
+            td_path = Path(td)
+            data_dir = td_path / "data"
+            paths = log_vocab.resolve_paths(data_dir=data_dir)
+            with log_vocab.storage_file_lock(data_dir):
+                with log_vocab.storage_file_lock(data_dir):
+                    self.assertTrue((data_dir / ".vocab.lock").is_file())
+
+            real_replace = os.replace
+            attempts = {"n": 0}
+
+            def flaky_replace(src: Any, dst: Any) -> None:
+                attempts["n"] += 1
+                if attempts["n"] <= 2:
+                    raise PermissionError("Simulated Windows reader lock")
+                real_replace(src, dst)
+
+            target_file = data_dir / "retry_test.txt"
+            with mock.patch("log_vocab.os.replace", side_effect=flaky_replace), mock.patch("log_vocab.time.sleep"):
+                log_vocab.atomic_write_text(target_file, "ok-after-retry\n")
+            self.assertEqual(attempts["n"], 3)
+            self.assertEqual(target_file.read_text(encoding="utf-8"), "ok-after-retry\n")
+
+            # 2. Cross-OS GitHub Actions CI workflow contract
+            ci_yml = (REPO_ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+            for marker in ("ubuntu-latest", "macos-latest", "windows-latest", "3.9", "verify-mcp-app-src-build"):
+                self.assertIn(marker, ci_yml)
+
+            # 3. Web UI parity: no stale V8.0/V9.0 badges, has cadence-select & custom-orig-chip + /api/ui-prefs
+            web_html = (REPO_ROOT / "ui" / "index.html").read_text(encoding="utf-8")
+            self.assertIn("cadence-select", web_html)
+            self.assertIn("custom-orig-chip", web_html)
+            self.assertNotIn("V8.0 · 12-INDUSTRY ATLAS", web_html)
+            self.assertNotIn("V9.0 · SPELL COMPOSER", web_html)
+            self.assertNotIn("V9.0 · PROMPT DNA", web_html)
+
+            srv = serve_ui.VocabHTTPServer(("127.0.0.1", 0), serve_ui.VocabRequestHandler, paths, UI_PATH, quiet=True)
+            t = threading.Thread(target=srv.serve_forever, daemon=True)
+            t.start()
+            try:
+                base = f"http://127.0.0.1:{srv.server_address[1]}"
+                req = urllib.request.Request(
+                    f"{base}/api/ui-prefs",
+                    data=json.dumps({"cadence": "quiet"}).encode("utf-8"),
+                    headers={"Content-Type": "application/json", "Origin": base},
+                    method="POST",
+                )
+                with urllib.request.urlopen(req, timeout=5) as resp:
+                    saved_prefs = json.loads(resp.read().decode("utf-8"))
+                self.assertEqual(saved_prefs["cadence"], "quiet")
+                with urllib.request.urlopen(f"{base}/api/vocab", timeout=5) as resp:
+                    vbody = json.loads(resp.read().decode("utf-8"))
+                self.assertEqual(vbody["meta"]["cadence"], "quiet")
+                self.assertTrue(vbody["meta"]["ui_prefs_api"])
+            finally:
+                srv.shutdown()
+                srv.server_close()
+
+            # 4. Mid-session PreInvocation cadence hook fires ONLY when cadence changes
+            start_out = agent_hook.handle_hook_payload(
+                {"hookEventName": "SessionStart", "modelName": "Gemini", "conversationId": "conv-mid"},
+                paths=paths,
+            )
+            self.assertIn("Coaching cadence: quiet", start_out["injectSteps"][0]["systemMessage"]["systemMessage"])
+            same_out = agent_hook.handle_hook_payload(
+                {"hookEventName": "PreInvocation", "invocationNum": 0, "modelName": "Gemini", "conversationId": "conv-mid"},
+                paths=paths,
+            )
+            self.assertEqual(same_out, {})
+            mcp_app_server.handle_tool_call("app_save_ui_prefs", {"cadence": "every"}, paths=paths)
+            changed_out = agent_hook.handle_hook_payload(
+                {"hookEventName": "PreInvocation", "invocationNum": 0, "modelName": "Gemini", "conversationId": "conv-mid"},
+                paths=paths,
+            )
+            self.assertIn("[Speak-to-Learn Cadence Updated]", changed_out["injectSteps"][0]["systemMessage"]["systemMessage"])
+            self.assertIn("Coaching cadence: every", changed_out["injectSteps"][0]["systemMessage"]["systemMessage"])
+            again_out = agent_hook.handle_hook_payload(
+                {"hookEventName": "PreInvocation", "invocationNum": 0, "modelName": "Gemini", "conversationId": "conv-mid"},
+                paths=paths,
+            )
+            self.assertEqual(again_out, {})
+
+            # 5. MCP app_get_state since_rev short-circuit + install_plugin sys.executable
+            s1 = mcp_app_server.handle_tool_call("app_get_state", {"lang": "en", "include_recipes": False}, paths=paths)
+            rev1 = s1["structuredContent"]["rev"]
+            self.assertTrue(rev1)
+            s2 = mcp_app_server.handle_tool_call(
+                "app_get_state", {"lang": "en", "include_recipes": False, "since_rev": rev1}, paths=paths
+            )
+            self.assertTrue(s2["structuredContent"].get("unchanged"))
+            self.assertEqual(s2["structuredContent"]["rev"], rev1)
+            mcp_app_server.handle_tool_call("app_save_ui_prefs", {"cadence": "smart"}, paths=paths)
+            s3 = mcp_app_server.handle_tool_call(
+                "app_get_state", {"lang": "en", "include_recipes": False, "since_rev": rev1}, paths=paths
+            )
+            self.assertFalse(s3["structuredContent"].get("unchanged", False))
+            self.assertEqual(s3["structuredContent"]["ui_prefs"]["cadence"], "smart")
+            self.assertEqual(install_plugin._default_python_cmd(), sys.executable)
 
 
 if __name__ == "__main__":

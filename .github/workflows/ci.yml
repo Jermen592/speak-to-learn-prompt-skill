@@ -1,0 +1,90 @@
+name: Cross-Platform Test & Hygiene CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-python-stdlib:
+    name: Test (${{ matrix.os }} / Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python-version: "3.9"
+          - os: ubuntu-latest
+            python-version: "3.11"
+          - os: macos-latest
+            python-version: "3.11"
+          - os: windows-latest
+            python-version: "3.11"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run full offline stdlib test suite
+        run: python -B -m unittest discover -s tests -v
+
+      - name: Verify repository privacy, encoding, and zero-dependency hygiene
+        run: |
+          python -B -c "
+          import pathlib, re, sys
+          root = pathlib.Path('.')
+          assert not (root / 'mcp-app-src' / 'node_modules').exists(), 'node_modules must never be committed'
+          assert not list(root.rglob('__pycache__')), '__pycache__ tracked'
+          assert not list(root.rglob('*.pyc')), '.pyc tracked'
+          skill_lines = len((root / 'SKILL.md').read_text(encoding='utf-8').splitlines())
+          assert skill_lines < 280, f'SKILL.md too long: {skill_lines}'
+          for rel in ('ui/index.html', 'references/field-atlas-directory.json', 'references/sprite-i18n.json', 'references/starter-recipes-i18n.json'):
+              raw = (root / rel).read_bytes()
+              assert not raw.startswith(b'\xef\xbb\xbf'), f'BOM in {rel}'
+              assert not re.search(r'https?://', raw.decode('utf-8'), re.I), f'External URL in {rel}'
+          wpf = (root / 'scripts/desktop_companion_wpf.ps1').read_bytes()
+          assert not wpf.startswith(b'\xef\xbb\xbf'), 'BOM in WPF script'
+          assert all(b <= 0x7F for b in wpf), 'Non-ASCII byte in WPF script'
+          print(f'CI hygiene OK: SKILL.md={skill_lines} lines')
+          "
+
+  verify-mcp-app-src-build:
+    name: Verify mcp-app-src Clean Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Rebuild ui/mcp_app.html from mcp-app-src in clean environment
+        run: |
+          cd mcp-app-src
+          npm install --no-audit --no-fund
+          npm run build
+
+      - name: Validate offline single-file MCP App bundle
+        run: |
+          python3 -B -c "
+          import pathlib
+          raw = pathlib.Path('ui/mcp_app.html').read_bytes()
+          assert not raw.startswith(b'\xef\xbb\xbf'), 'BOM in built ui/mcp_app.html'
+          assert 100_000 < len(raw) < 750_000, f'Unexpected bundle size: {len(raw)}'
+          txt = raw.decode('utf-8').lower()
+          assert '<script src=' not in txt, 'External script tag leaked'
+          assert '<link rel=\"stylesheet\" href=' not in txt, 'External stylesheet leaked'
+          print(f'Clean MCP App build OK: {len(raw)} bytes')
+          "

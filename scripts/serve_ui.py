@@ -228,6 +228,74 @@ def _is_allowed_host(host: str | None) -> bool:
     return True
 
 
+class _CrossProcessStoreLock:
+    """Thread-safe, reentrant context manager serializing store mutations across threads and processes."""
+
+    def __init__(self, data_dir: Path) -> None:
+        self._data_dir = data_dir
+        self._local = threading.local()
+
+    def __enter__(self) -> None:
+        stack: list[Any] | None = getattr(self._local, "stack", None)
+        if stack is None:
+            stack = []
+            self._local.stack = stack
+        cm = log_vocab.storage_file_lock(self._data_dir)
+        cm.__enter__()
+        stack.append(cm)
+
+    def __exit__(self, exc_type: Any, exc: Any, tb: Any) -> bool:
+        stack: list[Any] | None = getattr(self._local, "stack", None)
+        if stack:
+            cm = stack.pop()
+            return bool(cm.__exit__(exc_type, exc, tb))
+        return False
+
+
+_VALID_UI_CADENCES: frozenset[str] = frozenset({"smart", "every", "quiet"})
+_ALLOWED_UI_PREFS_KEYS: frozenset[str] = frozenset({"cadence", "lang", "theme"})
+
+
+def _ui_prefs_path(paths: log_vocab.StoragePaths) -> Path:
+    return paths.data_dir / "mcp_ui_prefs.json"
+
+
+def _load_ui_prefs_file(paths: log_vocab.StoragePaths) -> dict[str, str]:
+    default_prefs = {"lang": "", "theme": "auto", "cadence": "smart"}
+    p = _ui_prefs_path(paths)
+    if not p.is_file():
+        return default_prefs
+    try:
+        parsed = json.loads(p.read_text(encoding="utf-8-sig"))
+    except (OSError, ValueError):
+        return default_prefs
+    if not isinstance(parsed, dict):
+        return default_prefs
+    cadence = str(parsed.get("cadence") or "smart").strip().lower()
+    if cadence not in _VALID_UI_CADENCES:
+        cadence = "smart"
+    return {
+        "lang": str(parsed.get("lang") or "").strip(),
+        "theme": str(parsed.get("theme") or "auto").strip().lower() or "auto",
+        "cadence": cadence,
+    }
+
+
+def _save_ui_prefs_file(paths: log_vocab.StoragePaths, updates: dict[str, Any]) -> dict[str, str]:
+    current = _load_ui_prefs_file(paths)
+    if "cadence" in updates and updates["cadence"] is not None:
+        clean = str(updates["cadence"]).strip().lower()
+        if clean not in _VALID_UI_CADENCES:
+            raise ValueError(f"Invalid cadence {updates['cadence']!r}; expected 'smart', 'every', or 'quiet'.")
+        current["cadence"] = clean
+    if "lang" in updates and updates["lang"] is not None:
+        current["lang"] = str(updates["lang"]).strip()
+    if "theme" in updates and updates["theme"] is not None:
+        current["theme"] = str(updates["theme"]).strip().lower() or "auto"
+    log_vocab.atomic_write_text(_ui_prefs_path(paths), json.dumps(current, ensure_ascii=False, indent=2) + "\n")
+    return current
+
+
 class VocabHTTPServer(ThreadingHTTPServer):
     """Threaded HTTP server carrying resolved storage paths and serialization lock."""
 
@@ -256,7 +324,7 @@ class VocabHTTPServer(ThreadingHTTPServer):
         self.ui_path = ui_path
         self.quiet = quiet
         self.obsidian_config = obsidian_config
-        self.store_lock = threading.Lock()
+        self.store_lock = _CrossProcessStoreLock(paths.data_dir)
         self.change_seq = 0
         self.change_cond = threading.Condition()
         self.shutdown_event = threading.Event()
@@ -463,6 +531,7 @@ class VocabRequestHandler(BaseHTTPRequestHandler):
                 with self.server.store_lock:
                     store = log_vocab.load_store(self.server.paths.json_path)
                     custom_store = log_vocab.load_custom_recipes(recipes_path)
+                    ui_prefs = _load_ui_prefs_file(self.server.paths)
                 payload = dict(store)
                 payload["custom_recipes"] = custom_store.get("recipes", [])
                 payload["meta"] = {
@@ -473,6 +542,8 @@ class VocabRequestHandler(BaseHTTPRequestHandler):
                     "supported_demos": sorted(log_vocab.SUPPORTED_DEMO_TYPES),
                     "obsidian_api": True,
                     "obsidian_prefs_api": True,
+                    "ui_prefs_api": True,
+                    "cadence": ui_prefs["cadence"],
                     "custom_recipes_api": True,
                     "atlas_api": True,
                     "v9_bundle_a": True,
@@ -565,6 +636,12 @@ class VocabRequestHandler(BaseHTTPRequestHandler):
                 return
             with self.server.store_lock:
                 prefs = log_vocab.load_obsidian_prefs(log_vocab.obsidian_prefs_file(self.server.paths))
+            self._send_json(HTTPStatus.OK, prefs)
+            return
+
+        if path == "/api/ui-prefs":
+            with self.server.store_lock:
+                prefs = _load_ui_prefs_file(self.server.paths)
             self._send_json(HTTPStatus.OK, prefs)
             return
 
@@ -1084,10 +1161,38 @@ class VocabRequestHandler(BaseHTTPRequestHandler):
         except (OSError, ValueError) as exc:
             self._send_error_json(HTTPStatus.INTERNAL_SERVER_ERROR, f"Storage operation failed: {exc}")
 
+    def _handle_ui_prefs_post(self) -> None:
+        try:
+            payload = self._read_json_body(allow_empty=False)
+        except _PayloadTooLargeError as exc:
+            self._send_error_json(HTTPStatus.REQUEST_ENTITY_TOO_LARGE, str(exc))
+            return
+        except ValueError as exc:
+            self._send_error_json(HTTPStatus.BAD_REQUEST, str(exc))
+            return
+
+        unknown = sorted(set(payload.keys()) - _ALLOWED_UI_PREFS_KEYS)
+        if unknown:
+            joined = ", ".join(repr(k) for k in unknown)
+            self._send_error_json(HTTPStatus.BAD_REQUEST, f"Unknown field(s) in UI prefs payload: {joined}.")
+            return
+        try:
+            with self.server.store_lock:
+                saved = _save_ui_prefs_file(self.server.paths, payload)
+                self.server.notify_change()
+            self._send_json(HTTPStatus.OK, saved)
+        except ValueError as exc:
+            self._send_error_json(HTTPStatus.BAD_REQUEST, str(exc))
+        except OSError as exc:
+            self._send_error_json(HTTPStatus.INTERNAL_SERVER_ERROR, f"Storage write failed: {exc}")
+
     def do_POST(self) -> None:  # noqa: N802
         if not self._check_csrf_origin():
             return
         path = urlparse(self.path).path
+        if path == "/api/ui-prefs":
+            self._handle_ui_prefs_post()
+            return
         if path == "/api/obsidian/export":
             self._handle_obsidian_export()
             return

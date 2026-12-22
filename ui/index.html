@@ -4084,7 +4084,14 @@
             </span>
             <span id="privacy-pill" class="privacy-pill" role="status"></span>
           </div>
-          <a id="export-md-btn" class="btn btn-sm meta-export-btn" href="/api/export/markdown" download="glossary.md"></a>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <select id="cadence-select" class="lang-select" aria-label="Coaching Cadence" title="Coaching Cadence" style="font-size:12px;padding:4px 8px;">
+              <option value="smart">Coach: Smart</option>
+              <option value="every">Coach: Every Turn</option>
+              <option value="quiet">Coach: Quiet</option>
+            </select>
+            <a id="export-md-btn" class="btn btn-sm meta-export-btn" href="/api/export/markdown" download="glossary.md"></a>
+          </div>
         </div>
 
     <!-- Prominent "Why It Matters" Hero Impact Strip -->
@@ -4239,7 +4246,7 @@
       <div class="atlas-shell">
         <div class="atlas-header">
           <div>
-            <span id="atlas-badge" class="hero-badge">V8.0 · 12-INDUSTRY ATLAS</span>
+            <span id="atlas-badge" class="hero-badge">12-INDUSTRY ATLAS</span>
             <h2 id="atlas-title" class="atlas-title"></h2>
             <p id="atlas-subtitle" class="atlas-subtitle"></p>
           </div>
@@ -4267,7 +4274,7 @@
       <div class="atlas-shell">
         <div class="atlas-header">
           <div>
-            <span class="hero-badge">V9.0 · SPELL COMPOSER</span>
+            <span class="hero-badge">SPELL COMPOSER</span>
             <h2 id="composer-title" class="atlas-title"></h2>
             <p id="composer-subtitle" class="atlas-subtitle"></p>
           </div>
@@ -4284,7 +4291,7 @@
       <div class="atlas-shell">
         <div class="atlas-header">
           <div>
-            <span class="hero-badge">V9.0 · PROMPT DNA</span>
+            <span class="hero-badge">PROMPT DNA</span>
             <h2 id="dna-title" class="atlas-title"></h2>
             <p id="dna-subtitle" class="atlas-subtitle"></p>
           </div>
@@ -12393,6 +12400,7 @@
         agentStatusText: document.getElementById("agent-status-text"),
         privacyPill: document.getElementById("privacy-pill"),
         langSelect: document.getElementById("lang-select"),
+        cadenceSelect: document.getElementById("cadence-select"),
         openAddBtn: document.getElementById("open-add-btn"),
         openObsidianBtn: document.getElementById("open-obsidian-btn"),
         openObsidianLabel: document.getElementById("open-obsidian-label"),
@@ -15097,6 +15105,23 @@
         el.openObsidianBtn.title = obsClean;
         el.openObsidianBtn.setAttribute("aria-label", obsClean);
         el.exportMdBtn.textContent = tr.exportBtn;
+        if (el.cadenceSelect) {
+          const cMap = {
+            en: ["Coach: Smart", "Coach: Every Turn", "Coach: Quiet (Log Only)"],
+            "zh-HK": ["教練：智能節奏", "教練：每輪提示", "教練：靜默只記錄"],
+            "zh-CN": ["教练：智能节奏", "教练：每轮提示", "教练：静默仅记录"],
+            ja: ["コーチ：スマート", "コーチ：毎回表示", "コーチ：静かに記録"],
+            ko: ["코치: 스마트", "코치: 매 턴 표시", "코치: 조용히 기록"],
+            es: ["Coach: Inteligente", "Coach: Cada turno", "Coach: Silencioso"]
+          }[state.lang] || ["Coach: Smart", "Coach: Every Turn", "Coach: Quiet (Log Only)"];
+          const opts = el.cadenceSelect.options;
+          if (opts.length >= 3) {
+            opts[0].textContent = cMap[0];
+            opts[1].textContent = cMap[1];
+            opts[2].textContent = cMap[2];
+          }
+          if (state.cadencePref) el.cadenceSelect.value = state.cadencePref;
+        }
         const curTheme = document.documentElement.getAttribute("data-theme") || "dark";
         const themeLabelMap = {
           light: tr.themeDark,
@@ -16151,7 +16176,18 @@
                 <span class="loc-pill">${escapeHtml(localized ? tr.locFromFmt(srcTag) : tr.locShowingOrigFmt(srcTag))}</span>
                 <button class="loc-toggle-btn" data-role="toggle-original" type="button">${escapeHtml(localized ? tr.locShowOrigBtn : tr.locShowTransBtn)}</button>
               </div>
-            ` : ""}
+            ` : (srcTag && srcTag !== state.lang ? `
+              <div class="spoken-meta-row">
+                <span class="loc-pill custom-orig-chip">${escapeHtml(({
+                  en: `Custom offline (${srcTag})`,
+                  "zh-HK": `自訂詞條（離線原語言：${srcTag}）`,
+                  "zh-CN": `自定义词条（离线原语言：${srcTag}）`,
+                  ja: `カスタム用語（オフライン原語: ${srcTag}）`,
+                  ko: `커스텀 용어 (오프라인 원문: ${srcTag})`,
+                  es: `Término propio (offline ${srcTag})`
+                })[state.lang] || `Custom offline (${srcTag})`)}</span>
+              </div>
+            ` : "")}
           </div>
 
           <p class="plain-exp">${escapeHtml(eff.plain_explanation || "")}</p>
@@ -17736,6 +17772,10 @@
           const dataChanged = Boolean(forceRender || sigChanged || (modeChanged && !hadLiveBefore));
           state.mode = "live";
           state.hadLiveConnection = true;
+          if (data && data.meta && typeof data.meta.cadence === "string" && ["smart", "every", "quiet"].includes(data.meta.cadence)) {
+            state.cadencePref = data.meta.cadence;
+            if (el.cadenceSelect) el.cadenceSelect.value = state.cadencePref;
+          }
           if (dataChanged) {
             state.entries = entries;
             state.lastSignature = sig;
@@ -19101,6 +19141,21 @@
         renderKPIs();
 
         el.langSelect.addEventListener("change", () => setLanguage(el.langSelect.value));
+        if (el.cadenceSelect) {
+          el.cadenceSelect.addEventListener("change", async () => {
+            const nextCadence = el.cadenceSelect.value;
+            state.cadencePref = nextCadence;
+            if (state.mode === "live") {
+              try {
+                await fetch("/api/ui-prefs", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ cadence: nextCadence })
+                });
+              } catch (_e) {}
+            }
+          });
+        }
         el.themeToggleBtn.addEventListener("click", toggleTheme);
         el.heroToggleBtn.addEventListener("click", toggleHero);
 
