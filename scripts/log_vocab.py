@@ -1190,7 +1190,7 @@ def _format_entry_block(entry: dict[str, Any]) -> str:
     wins = _safe_win_count(entry)
     win_stat = f" · **好句高光**：{wins}" if wins > 0 else ""
     phrases = entry.get("spoken_phrases") or ([entry["spoken_phrase"]] if entry.get("spoken_phrase") else [])
-    spoken_line = " ／ ".join(f"「{re.sub(r'[\r\n]+', ' ', str(p)).strip()}」" for p in phrases if p)
+    spoken_line = " ／ ".join("「" + _flatten_single_line(p) + "」" for p in phrases if p)
 
     lines = [
         heading,
@@ -4609,7 +4609,7 @@ def render_obsidian_note(
     raw_pitfalls = pb.get("pitfalls") if isinstance(pb.get("pitfalls"), list) else []
     pitfalls = [str(item).strip() for item in raw_pitfalls if isinstance(item, str) and str(item).strip()]
     if pitfalls:
-        pitfall_lines = [f"- {_md_text(re.sub(r'[\r\n]+', ' ', p))}" for p in pitfalls]
+        pitfall_lines = ["- " + _md_text(_flatten_single_line(p)) for p in pitfalls]
         body += _callout("warning", ui["pitfalls_title"], pitfall_lines, fold="+")
         body.append("")
 

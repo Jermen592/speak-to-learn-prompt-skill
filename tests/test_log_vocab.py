@@ -1581,6 +1581,17 @@ class TestQAStdlibPurity(unittest.TestCase):
                 source = path.read_text(encoding="utf-8")
                 tree = ast.parse(source, filename=str(path), feature_version=(3, 9))
                 self.assertIn("from __future__ import annotations", source)
+                bs = chr(92)
+                for jnode in ast.walk(tree):
+                    if isinstance(jnode, ast.JoinedStr):
+                        for fval in jnode.values:
+                            if isinstance(fval, ast.FormattedValue):
+                                seg = ast.get_source_segment(source, fval.value) or ""
+                                self.assertNotIn(
+                                    bs,
+                                    seg,
+                                    f"Pre-3.12 SyntaxError (backslash in f-string expr) at {path.name}:{fval.lineno}",
+                                )
                 roots: set[str] = set()
                 for node in ast.walk(tree):
                     if isinstance(node, ast.Import):
@@ -9108,7 +9119,7 @@ class TestV92RedTeamHardening(unittest.TestCase):
 
             # 2. Cross-OS GitHub Actions CI workflow contract
             ci_yml = (REPO_ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
-            for marker in ("ubuntu-latest", "macos-latest", "windows-latest", "3.9", "verify-mcp-app-src-build"):
+            for marker in ("ubuntu-latest", "macos-latest", "windows-latest", "3.10", "3.11", "verify-mcp-app-src-build"):
                 self.assertIn(marker, ci_yml)
 
             # 3. Web UI parity: no stale V8.0/V9.0 badges, has cadence-select & custom-orig-chip + /api/ui-prefs
