@@ -123,9 +123,17 @@ $OutputEncoding = [System.Text.UTF8Encoding]::new($false)
 python scripts/log_vocab.py add --agent "Antigravity" --model "Gemini" --mode voice --term "Chain-of-Thought" --term-local "思維鏈" --lang "zh-HK" --category "Prompting" --spoken "先逐條列出優惠條件再計最終價錢" --explanation "Asked for explicit step-by-step calculation before the final total." --prompt-upgrade "用 chain-of-thought 逐條列出步驟計數先俾最終答案。" --demo-type "chain-of-thought" --good-prompt --quiet
 ```
 
+**Brand-new concepts outside the 31 canonical `demo_type` IDs (`--demo-config` `visual_spec`):**
+Pass `--demo-type "before-after"` plus a declarative `--demo-config '{"visual_spec":{...}}'` so the Antigravity Plugin Side-Pane and Web Workbench immediately render a live interactive UI mockup or schematic for that brand-new prompt:
+- `ui-card`: `{"visual_spec":{"kind":"ui-card","style":"neubrutalism"|"glass"|"editorial"|"minimal"|"cyber"|"storybook","title":"...","subtitle":"...","badge":"...","cta":"...","accent":"#FF5C00","metrics":[{"label":"...","value":"..."}],"before_title":"...","before_subtitle":"..."}}`
+- `layout-grid`: `{"visual_spec":{"kind":"layout-grid","blocks":[{"label":"Hero","span":4,"tone":"accent"},{"label":"Card","span":2,"tone":"default"}]}}` (`span`: `1..4`; `tone`: `default|accent|ok|warn|danger`)
+- `flow-diagram`: `{"visual_spec":{"kind":"flow-diagram","nodes":[{"label":"Input","sub":"Raw","tone":"default"},{"label":"Guard","sub":"Checked","tone":"ok"}]}}`
+- `slider-lab`: `{"visual_spec":{"kind":"slider-lab","prop":"radius"|"blur"|"gap"|"shadow"|"opacity","param_label":"Radius","min":0,"max":32,"value":16,"unit":"px","title":"Preview"}}`
+- `metric-compare`: `{"visual_spec":{"kind":"metric-compare","bars":[{"label":"DOM Nodes","before_pct":95,"after_pct":12}]}}`
+
 **Privacy & reliability rules:**
 - **Never log sensitive data**: Strip API keys, passwords, tokens, private URLs, PII (names, emails, phones), and proprietary client details from `spoken_phrase`, `prompt_upgrade`, and `context`.
-- **Use only the 31 canonical `demo_type` IDs**: Pick from the table below, or omit `--demo-type` / pass `before-after` (optionally with `--demo-config '{"before_text":"...","after_text":"...","steps":[...]}'`).
+- **Use only the 31 canonical `demo_type` IDs**: Pick from the table below, or pass `before-after` with `--demo-config '{"visual_spec":{...}}'` (also supports `"before_text"`, `"after_text"`, `"steps":[...]`) for any brand-new concept. Also avoid appending duplicate `(English)` inside `--term-local` (e.g. pass `"毛玻璃擬態"`, not `"毛玻璃擬態 (Glassmorphism)"`).
 - **Graceful fallback**: If shell execution or filesystem writes are blocked, skip logging silently without breaking your main answer, and still render Step 4.
 
 ### Step 4: Append the `🎯 Next Time Say This` Inline Prompt Upgrade Box
@@ -250,7 +258,7 @@ See [`references/domain-jargon.md`](references/domain-jargon.md) for 119 multili
 | `Engineering & Perf` | `caching` | Caching | Cache hit vs miss latency & compute comparison |
 | `Engineering & Perf` | `rate-limiting` | Rate Limiting | Burst request tester showing token-bucket throttling |
 | `Engineering & Perf` | `virtual-list` | Virtual List (Windowing) | 10,000-row naive DOM vs windowed visible-row scroll |
-| Universal Fallback | `before-after` | Any Other Term | Interactive Before / Split / After prompt upgrade |
+| Universal Fallback | `before-after` | Any Brand-New Term | Dynamic `visual_spec` interactive UI/diagram + Before/After upgrade |
 
 ---
 

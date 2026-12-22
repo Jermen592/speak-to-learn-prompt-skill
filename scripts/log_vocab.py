@@ -526,20 +526,288 @@ def _normalize_tags(raw_tags: Any) -> list[str]:
     return result
 
 
+VALID_VISUAL_SPEC_KINDS: frozenset[str] = frozenset(
+    {"ui-card", "layout-grid", "flow-diagram", "slider-lab", "metric-compare"}
+)
+VALID_VISUAL_SPEC_STYLES: frozenset[str] = frozenset(
+    {"neubrutalism", "glass", "editorial", "minimal", "cyber", "storybook"}
+)
+VALID_VISUAL_SPEC_TONES: frozenset[str] = frozenset(
+    {"default", "accent", "ok", "warn", "danger"}
+)
+VALID_VISUAL_SPEC_PROPS: frozenset[str] = frozenset(
+    {"radius", "blur", "gap", "shadow", "opacity"}
+)
+_VISUAL_SPEC_STYLE_ALIASES: dict[str, str] = {
+    "neobrutalism": "neubrutalism",
+    "neo-brutalism": "neubrutalism",
+    "neu-brutalism": "neubrutalism",
+}
+_VISUAL_SPEC_HEX_COLOR_RE = re.compile(r"^#[0-9a-fA-F]{3,8}$")
+MAX_VISUAL_SPEC_LIST_ITEMS = 8
+MAX_VISUAL_SPEC_STR_LEN = 240
+
+
+def _to_finite_float(val: Any) -> float | None:
+    if val is None or isinstance(val, bool):
+        return None
+    if not isinstance(val, (int, float, str)):
+        return None
+    try:
+        num = float(val)
+    except (TypeError, ValueError):
+        return None
+    return num if math.isfinite(num) else None
+
+
+def _clean_vs_str(val: Any, max_len: int = MAX_VISUAL_SPEC_STR_LEN) -> str:
+    if val is None or isinstance(val, bool):
+        return ""
+    if isinstance(val, float):
+        if not math.isfinite(val):
+            return ""
+        text = str(int(val)) if val == int(val) else str(val)
+    elif isinstance(val, (str, int)):
+        text = str(val)
+    else:
+        return ""
+    cleaned = re.sub(r"[\x00-\x1f\x7f]+", " ", text).strip()
+    return cleaned[:max_len]
+
+
+def _clamp_vs_int(val: Any, lo: int, hi: int, default: int) -> int:
+    num = _to_finite_float(val)
+    if num is None:
+        return default
+    return max(lo, min(hi, int(round(num))))
+
+
+def _clamp_vs_num(val: Any, lo: float, hi: float, default: float) -> int | float:
+    num = _to_finite_float(val)
+    target = default if num is None else num
+    clamped = max(lo, min(hi, target))
+    rounded = round(clamped, 4)
+    return int(rounded) if rounded == int(rounded) else rounded
+
+
+def _sanitize_vs_tone(val: Any, default: str = "default") -> str:
+    if isinstance(val, str):
+        cand = val.strip().lower()
+        if cand in VALID_VISUAL_SPEC_TONES:
+            return cand
+    return default
+
+
+def _sanitize_visual_spec(raw: Any) -> dict[str, Any] | None:
+    """Validate and sanitize a declarative `demo_config.visual_spec` dictionary.
+
+    Returns a clean allowlisted dict when `kind` is valid, or None if invalid/unknown.
+    Never raises on malformed nested values so `log_vocab.py add` calls remain resilient.
+    """
+    if not isinstance(raw, dict):
+        return None
+    raw_kind = raw.get("kind")
+    if not isinstance(raw_kind, str):
+        return None
+    kind = raw_kind.strip().lower()
+    if kind not in VALID_VISUAL_SPEC_KINDS:
+        return None
+
+    clean: dict[str, Any] = {"kind": kind}
+
+    raw_style = raw.get("style")
+    if isinstance(raw_style, str):
+        norm_style = _VISUAL_SPEC_STYLE_ALIASES.get(raw_style.strip().lower(), raw_style.strip().lower())
+        if norm_style in VALID_VISUAL_SPEC_STYLES:
+            clean["style"] = norm_style
+
+    raw_accent = raw.get("accent")
+    if isinstance(raw_accent, str):
+        acc = raw_accent.strip()
+        if _VISUAL_SPEC_HEX_COLOR_RE.match(acc):
+            clean["accent"] = acc
+
+    raw_tone = raw.get("tone")
+    if isinstance(raw_tone, str) and raw_tone.strip().lower() in VALID_VISUAL_SPEC_TONES:
+        clean["tone"] = raw_tone.strip().lower()
+
+    for text_key in (
+        "title",
+        "subtitle",
+        "badge",
+        "cta",
+        "before_title",
+        "before_subtitle",
+        "before_label",
+        "after_label",
+        "caption",
+    ):
+        val = _clean_vs_str(raw.get(text_key), MAX_VISUAL_SPEC_STR_LEN)
+        if val:
+            clean[text_key] = val
+
+    if isinstance(raw.get("metrics"), list):
+        clean_metrics: list[dict[str, Any]] = []
+        for item in raw["metrics"][:32]:
+            if not isinstance(item, dict):
+                continue
+            m_label = _clean_vs_str(item.get("label"), MAX_VISUAL_SPEC_STR_LEN)
+            m_val = _clean_vs_str(item.get("value"), MAX_VISUAL_SPEC_STR_LEN)
+            if not (m_label or m_val):
+                continue
+            m_obj: dict[str, Any] = {"label": m_label, "value": m_val}
+            if isinstance(item.get("tone"), str) and item["tone"].strip().lower() in VALID_VISUAL_SPEC_TONES:
+                m_obj["tone"] = item["tone"].strip().lower()
+            clean_metrics.append(m_obj)
+            if len(clean_metrics) >= MAX_VISUAL_SPEC_LIST_ITEMS:
+                break
+        clean["metrics"] = clean_metrics
+
+    if kind == "layout-grid" or isinstance(raw.get("blocks"), list):
+        raw_blocks = raw.get("blocks") if isinstance(raw.get("blocks"), list) else []
+        clean_blocks: list[dict[str, Any]] = []
+        for item in raw_blocks[:32]:
+            if isinstance(item, dict):
+                b_label = _clean_vs_str(
+                    item.get("label") if "label" in item else item.get("title"),
+                    MAX_VISUAL_SPEC_STR_LEN,
+                )
+                if not b_label:
+                    continue
+                b_obj: dict[str, Any] = {
+                    "label": b_label,
+                    "span": _clamp_vs_int(item.get("span"), 1, 4, default=1),
+                    "tone": _sanitize_vs_tone(item.get("tone"), default="default"),
+                }
+                b_sub = _clean_vs_str(
+                    item.get("sub") if "sub" in item else item.get("subtitle"),
+                    MAX_VISUAL_SPEC_STR_LEN,
+                )
+                if b_sub:
+                    b_obj["sub"] = b_sub
+                clean_blocks.append(b_obj)
+            elif isinstance(item, str):
+                b_label = _clean_vs_str(item, MAX_VISUAL_SPEC_STR_LEN)
+                if not b_label:
+                    continue
+                clean_blocks.append({"label": b_label, "span": 1, "tone": "default"})
+            if len(clean_blocks) >= MAX_VISUAL_SPEC_LIST_ITEMS:
+                break
+        if kind == "layout-grid" or clean_blocks:
+            clean["blocks"] = clean_blocks
+
+    if kind == "flow-diagram" or isinstance(raw.get("nodes"), list):
+        raw_nodes = raw.get("nodes") if isinstance(raw.get("nodes"), list) else []
+        clean_nodes: list[dict[str, Any]] = []
+        for item in raw_nodes[:32]:
+            if isinstance(item, dict):
+                n_label = _clean_vs_str(
+                    item.get("label") if "label" in item else item.get("title"),
+                    MAX_VISUAL_SPEC_STR_LEN,
+                )
+                if not n_label:
+                    continue
+                n_sub = _clean_vs_str(
+                    item.get("sub") if "sub" in item else item.get("subtitle"),
+                    MAX_VISUAL_SPEC_STR_LEN,
+                )
+                n_tone = _sanitize_vs_tone(item.get("tone"), default="default")
+                clean_nodes.append({"label": n_label, "sub": n_sub, "tone": n_tone})
+            elif isinstance(item, str):
+                n_label = _clean_vs_str(item, MAX_VISUAL_SPEC_STR_LEN)
+                if not n_label:
+                    continue
+                clean_nodes.append({"label": n_label, "sub": "", "tone": "default"})
+            if len(clean_nodes) >= MAX_VISUAL_SPEC_LIST_ITEMS:
+                break
+        if kind == "flow-diagram" or clean_nodes:
+            clean["nodes"] = clean_nodes
+
+    if kind == "slider-lab":
+        raw_prop = raw.get("prop")
+        prop_cand = raw_prop.strip().lower() if isinstance(raw_prop, str) else ""
+        prop_name = prop_cand if prop_cand in VALID_VISUAL_SPEC_PROPS else "radius"
+        clean["prop"] = prop_name
+
+        default_max = 100.0 if prop_name == "opacity" else 32.0
+        default_unit = "%" if prop_name == "opacity" else "px"
+        min_num = _clamp_vs_num(raw.get("min"), 0.0, 500.0, default=0.0)
+        max_num = _clamp_vs_num(raw.get("max"), 0.0, 500.0, default=default_max)
+        if min_num > max_num:
+            min_num, max_num = max_num, min_num
+        default_val = (float(min_num) + float(max_num)) / 2.0
+        val_num = _clamp_vs_num(raw.get("value"), float(min_num), float(max_num), default=default_val)
+
+        param_lbl = (
+            _clean_vs_str(
+                raw.get("param_label") if "param_label" in raw else raw.get("label"),
+                MAX_VISUAL_SPEC_STR_LEN,
+            )
+            or prop_name.capitalize()
+        )
+        unit_str = _clean_vs_str(raw.get("unit"), 24) if "unit" in raw else default_unit
+        clean["param_label"] = param_lbl
+        clean["min"] = min_num
+        clean["max"] = max_num
+        clean["value"] = val_num
+        clean["unit"] = unit_str
+        if "step" in raw:
+            span_range = max(1.0, float(max_num) - float(min_num))
+            clean["step"] = _clamp_vs_num(raw.get("step"), 0.01, span_range, default=1.0)
+    elif isinstance(raw.get("prop"), str) and raw["prop"].strip().lower() in VALID_VISUAL_SPEC_PROPS:
+        clean["prop"] = raw["prop"].strip().lower()
+
+    if kind == "metric-compare" or isinstance(raw.get("bars"), list):
+        raw_bars = raw.get("bars") if isinstance(raw.get("bars"), list) else []
+        clean_bars: list[dict[str, Any]] = []
+        for item in raw_bars[:32]:
+            if not isinstance(item, dict):
+                continue
+            bar_label = _clean_vs_str(
+                item.get("label") if "label" in item else item.get("name"),
+                MAX_VISUAL_SPEC_STR_LEN,
+            )
+            if not bar_label:
+                continue
+            bar_obj: dict[str, Any] = {
+                "label": bar_label,
+                "before_pct": _clamp_vs_num(item.get("before_pct"), 0.0, 100.0, default=0.0),
+                "after_pct": _clamp_vs_num(item.get("after_pct"), 0.0, 100.0, default=0.0),
+            }
+            if isinstance(item.get("tone"), str) and item["tone"].strip().lower() in VALID_VISUAL_SPEC_TONES:
+                bar_obj["tone"] = item["tone"].strip().lower()
+            clean_bars.append(bar_obj)
+            if len(clean_bars) >= MAX_VISUAL_SPEC_LIST_ITEMS:
+                break
+        if kind == "metric-compare" or clean_bars:
+            clean["bars"] = clean_bars
+
+    return clean
+
+
 def _parse_demo_config(raw_config: Any) -> dict[str, Any]:
     if raw_config is None or raw_config == "":
         return {}
     if isinstance(raw_config, dict):
-        return dict(raw_config)
-    if isinstance(raw_config, str):
+        parsed = dict(raw_config)
+    elif isinstance(raw_config, str):
         try:
-            parsed = json.loads(raw_config)
+            decoded = json.loads(raw_config)
         except json.JSONDecodeError as exc:
             raise ValueError(f"'demo_config' contains invalid JSON: {exc}") from exc
-        if not isinstance(parsed, dict):
+        if not isinstance(decoded, dict):
             raise ValueError("'demo_config' JSON must decode to an object.")
-        return parsed
-    raise ValueError("'demo_config' must be a JSON object or JSON object string.")
+        parsed = dict(decoded)
+    else:
+        raise ValueError("'demo_config' must be a JSON object or JSON object string.")
+
+    if "visual_spec" in parsed:
+        sanitized_vs = _sanitize_visual_spec(parsed.get("visual_spec"))
+        if sanitized_vs is not None:
+            parsed["visual_spec"] = sanitized_vs
+        else:
+            parsed.pop("visual_spec", None)
+    return parsed
 
 
 def normalize_entry_kind(raw_kind: Any = None, good_prompt: Any = False) -> str:
@@ -719,6 +987,12 @@ def upsert_entry(
 
     existing_config = existing.get("demo_config")
     merged_config = dict(existing_config) if isinstance(existing_config, dict) else {}
+    if "visual_spec" in merged_config:
+        existing_vs = _sanitize_visual_spec(merged_config.get("visual_spec"))
+        if existing_vs is not None:
+            merged_config["visual_spec"] = existing_vs
+        else:
+            merged_config.pop("visual_spec", None)
     if demo_config:
         merged_config.update(demo_config)
     existing["demo_config"] = merged_config

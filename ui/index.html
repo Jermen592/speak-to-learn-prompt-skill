@@ -3812,6 +3812,170 @@
       gap: 8px;
       cursor: pointer;
     }
+
+    /* V9.2 Dynamic Declarative visual_spec Interactive UI Engine */
+    .v92-source-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 800;
+      border: 1px solid var(--amber-border);
+      background: var(--amber-bg);
+      color: var(--amber-ink);
+      white-space: nowrap;
+    }
+    .v92-uicard-stage { position: relative; padding: 10px; border-radius: var(--radius-sm); overflow: hidden; }
+    .v92-uicard-stage.stage-plain { background: #E5E7EB; color: #1F2937; border: 1px dashed #9CA3AF; }
+    .v92-uicard-plain {
+      background: #F9FAFB;
+      color: #374151;
+      border: 1px solid #D1D5DB;
+      padding: 9px 11px;
+      font-family: system-ui, sans-serif;
+      font-size: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .v92-plain-tag { font-family: var(--font-mono); font-size: 0.68rem; color: #6B7280; }
+    .v92-plain-title { font-size: 0.88rem; font-weight: 650; color: #111827; }
+    .v92-plain-sub { font-size: 0.78rem; color: #4B5563; }
+    .v92-plain-metrics { font-size: 0.74rem; color: #4B5563; }
+    .v92-plain-btn { display: inline-block; padding: 2px 8px; background: #E5E7EB; border: 1px solid #9CA3AF; color: #111827; font-size: 0.76rem; }
+
+    .v92-uicard { padding: 11px 13px; display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+    .v92-uicard-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .v92-uicard-badge { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 800; padding: 2px 7px; letter-spacing: 0.03em; }
+    .v92-uicard-preset { font-family: var(--font-mono); font-size: 0.68rem; opacity: 0.76; text-transform: uppercase; }
+    .v92-uicard-title { font-size: 0.96rem; font-weight: 800; line-height: 1.25; word-break: break-word; }
+    .v92-uicard-sub { font-size: 0.8rem; line-height: 1.4; word-break: break-word; }
+    .v92-uicard-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 6px; }
+    .v92-uicard-metric { padding: 5px 7px; font-size: 0.74rem; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .v92-uicard-metric span { opacity: 0.8; font-size: 0.68rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .v92-uicard-metric strong { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 800; }
+    .v92-uicard-foot { display: flex; align-items: center; padding-top: 2px; }
+    .v92-uicard-cta { display: inline-flex; align-items: center; padding: 4px 11px; font-size: 0.76rem; font-weight: 800; }
+
+    .v92-uicard-stage.stage-neubrutalism {
+      --vs-accent: #FF6B35;
+      background-color: #EFE9DC;
+      background-image: radial-gradient(#111111 0.85px, transparent 0.85px);
+      background-size: 10px 10px;
+      padding: 11px 15px 15px 11px;
+    }
+    .v92-uicard.vs-style-neubrutalism { background: #FFFDF7; color: #111111; border: 3px solid #111111; box-shadow: 5px 5px 0 #111111; border-radius: 0; }
+    .vs-style-neubrutalism .v92-uicard-badge { background: var(--vs-accent); color: #111111; border: 2px solid #111111; box-shadow: 2px 2px 0 #111111; font-weight: 900; text-transform: uppercase; }
+    .vs-style-neubrutalism .v92-uicard-preset { color: #111111; font-weight: 800; }
+    .vs-style-neubrutalism .v92-uicard-title { color: #111111; font-weight: 900; }
+    .vs-style-neubrutalism .v92-uicard-sub { color: #27272A; font-weight: 600; }
+    .vs-style-neubrutalism .v92-uicard-metric { background: #F4F0E4; border: 2px solid #111111; color: #111111; }
+    .vs-style-neubrutalism .v92-uicard-cta { background: var(--vs-accent); color: #111111; border: 2px solid #111111; box-shadow: 3px 3px 0 #111111; border-radius: 0; font-weight: 900; }
+
+    .v92-uicard-stage.stage-glass { --vs-accent: #38BDF8; background: linear-gradient(135deg, #0F172A 0%, #1E1B4B 52%, #0F766E 100%); padding: 12px; }
+    .v92-orb { position: absolute; border-radius: 50%; filter: blur(8px); pointer-events: none; }
+    .v92-orb-1 { width: 70px; height: 70px; background: var(--vs-accent); top: -14px; left: 14px; opacity: 0.74; }
+    .v92-orb-2 { width: 66px; height: 66px; background: #F472B6; bottom: -16px; right: 16px; opacity: 0.66; }
+    .v92-uicard.vs-style-glass {
+      position: relative; z-index: 1; background: rgba(255, 255, 255, 0.17);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.44); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      border-radius: 12px; color: #FFFFFF;
+    }
+    .vs-style-glass .v92-uicard-badge { background: rgba(255, 255, 255, 0.22); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.45); border-radius: 999px; }
+    .vs-style-glass .v92-uicard-sub, .vs-style-glass .v92-uicard-preset { color: rgba(248, 250, 252, 0.88); }
+    .vs-style-glass .v92-uicard-metric { background: rgba(15, 23, 42, 0.36); border: 1px solid rgba(255, 255, 255, 0.26); color: #FFFFFF; border-radius: 8px; }
+    .vs-style-glass .v92-uicard-cta { background: rgba(255, 255, 255, 0.94); color: #0F172A; border-radius: 999px; font-weight: 800; }
+
+    .v92-uicard-stage.stage-editorial { --vs-accent: #B0431E; background: var(--surface-2); padding: 9px; }
+    .v92-uicard.vs-style-editorial { background: var(--surface-solid, var(--surface)); color: var(--ink); border-top: 3px solid var(--ink); border-bottom: 1px solid var(--border); border-left: 1px solid var(--border); border-right: 1px solid var(--border); border-radius: 0; }
+    .vs-style-editorial .v92-uicard-title { font-family: Georgia, Cambria, "Noto Serif TC", serif; font-size: 1.04rem; font-weight: 700; }
+    .vs-style-editorial .v92-uicard-sub { color: var(--muted); }
+    .vs-style-editorial .v92-uicard-badge { color: var(--vs-accent); background: transparent; border-bottom: 1.5px solid var(--vs-accent); padding: 0 2px; letter-spacing: 0.08em; }
+    .vs-style-editorial .v92-uicard-metric { border-top: 1px solid var(--border); }
+    .vs-style-editorial .v92-uicard-cta { background: var(--ink); color: var(--surface-solid, #FFFFFF); border-radius: 0; }
+
+    .v92-uicard-stage.stage-minimal { --vs-accent: var(--accent); background: var(--surface-2); padding: 9px; }
+    .v92-uicard.vs-style-minimal { background: var(--surface-solid, var(--surface)); color: var(--ink); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-sm); }
+    .vs-style-minimal .v92-uicard-sub { color: var(--muted); }
+    .vs-style-minimal .v92-uicard-badge { background: var(--surface-2); color: var(--vs-accent); border: 1px solid var(--border); border-radius: 6px; }
+    .vs-style-minimal .v92-uicard-metric { background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; }
+    .vs-style-minimal .v92-uicard-cta { background: var(--vs-accent); color: #FFFFFF; border-radius: 6px; }
+
+    .v92-uicard-stage.stage-cyber {
+      --vs-accent: #2DD4BF; background-color: #070B14;
+      background-image: linear-gradient(rgba(45, 212, 191, 0.09) 1px, transparent 1px), linear-gradient(90deg, rgba(45, 212, 191, 0.09) 1px, transparent 1px);
+      background-size: 14px 14px; padding: 10px;
+    }
+    .v92-uicard.vs-style-cyber { background: rgba(12, 19, 34, 0.94); color: #F1F5F9; border: 1.5px solid var(--vs-accent); box-shadow: 0 0 14px rgba(45, 212, 191, 0.22); border-radius: 4px; }
+    .vs-style-cyber .v92-uicard-title { font-family: var(--font-mono); color: #FFFFFF; }
+    .vs-style-cyber .v92-uicard-sub, .vs-style-cyber .v92-uicard-preset { color: #94A3B8; }
+    .vs-style-cyber .v92-uicard-badge { background: rgba(45, 212, 191, 0.15); color: var(--vs-accent); border: 1px solid var(--vs-accent); border-radius: 3px; }
+    .vs-style-cyber .v92-uicard-metric { background: #0B1324; border: 1px solid #1E293B; color: #E2E8F0; border-radius: 3px; }
+    .vs-style-cyber .v92-uicard-cta { background: var(--vs-accent); color: #041316; font-family: var(--font-mono); font-weight: 900; border-radius: 3px; }
+
+    .v92-uicard-stage.stage-storybook { --vs-accent: #DFB152; background: #5B3120; padding: 10px; }
+    .v92-uicard.vs-style-storybook { background: #FAF3E3; color: #221E1A; border: 2px solid var(--vs-accent); box-shadow: inset 0 0 0 2px #8A5B0B, 3px 3px 0 #2A150C; border-radius: 2px; }
+    .vs-style-storybook .v92-uicard-title { font-family: Georgia, Cambria, "Noto Serif TC", serif; color: #221E1A; }
+    .vs-style-storybook .v92-uicard-sub, .vs-style-storybook .v92-uicard-preset { color: #574D43; }
+    .vs-style-storybook .v92-uicard-badge { background: #FDF2CF; color: #7C4D06; border: 1px solid #9A670E; }
+    .vs-style-storybook .v92-uicard-metric { background: #F1E7D2; border: 1px solid #D0C0A2; color: #221E1A; }
+    .vs-style-storybook .v92-uicard-cta { background: var(--vs-accent); color: #261607; border: 1.5px solid #3B240B; font-weight: 800; }
+
+    .v92-lgrid-frame.is-mobile { max-width: 220px; margin: 0 auto; padding: 7px; border: 2px solid var(--border); border-radius: 12px; background: var(--surface-2); }
+    .v92-mobile-notch { display: flex; justify-content: center; margin-bottom: 5px; }
+    .v92-mobile-notch span { width: 36px; height: 4px; border-radius: 999px; background: var(--border); }
+    .v92-lgrid { display: grid; gap: 6px; }
+    .v92-lgrid.vs-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .v92-lgrid.vs-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .v92-lgrid.vs-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .v92-lgrid.is-mobile { grid-template-columns: 1fr; }
+    .v92-lblock { padding: 7px 9px; border: 1.5px solid var(--border); background: var(--surface); border-radius: var(--radius-sm); font-size: 0.78rem; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .v92-lblock strong { font-size: 0.8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .v92-lblock span { font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); }
+    .v92-span-1 { grid-column: span 1; }
+    .v92-span-2 { grid-column: span 2; }
+    .v92-span-3 { grid-column: span 3; }
+    .v92-span-4 { grid-column: span 4; }
+    .v92-lgrid.is-mobile .v92-lblock { grid-column: span 1; }
+
+    .v92-flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; }
+    .v92-flow-node { flex: 1 1 86px; padding: 7px 9px; border: 1.5px solid var(--border); background: var(--surface); border-radius: var(--radius-sm); display: flex; flex-direction: column; justify-content: center; gap: 2px; min-width: 0; }
+    .v92-flow-node strong { font-size: 0.78rem; line-height: 1.3; word-break: break-word; }
+    .v92-flow-node span { font-family: var(--font-mono); font-size: 0.66rem; color: var(--muted); }
+    .v92-flow-arrow { display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-weight: 900; font-size: 0.9rem; color: var(--accent-ink); padding: 0 2px; }
+
+    .v92-tone-accent { background: var(--accent-soft); border-color: var(--accent); }
+    .v92-tone-ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .v92-tone-warn { background: var(--amber-bg); border-color: var(--amber-border); }
+    .v92-tone-danger { background: var(--danger-soft); border-color: var(--danger); }
+
+    .v92-slider-stage { position: relative; min-height: 82px; padding: 11px; border-radius: var(--radius-sm); background: var(--surface-2); border: 1px dashed var(--border); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .v92-slider-stage.is-blur-stage { background: linear-gradient(135deg, #0EA5E9, #6366F1, #0F766E); border-style: solid; }
+    .v92-slider-stage.is-opacity-stage { background-color: var(--surface-2); background-image: repeating-conic-gradient(var(--border) 0% 25%, transparent 0% 50%); background-size: 14px 14px; }
+    .v92-slider-card { position: relative; z-index: 1; width: 100%; max-width: 280px; padding: 10px 12px; background: var(--surface-solid, var(--surface)); color: var(--ink); border: 2px solid var(--vs-accent, var(--accent)); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .v92-slider-token { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 800; padding: 2px 7px; background: var(--accent-soft); color: var(--ink); border: 1px solid var(--accent); white-space: nowrap; }
+    .v92-slider-tiles { position: relative; z-index: 1; width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--surface-solid, var(--surface)); border: 1.5px solid var(--vs-accent, var(--accent)); border-radius: var(--radius-sm); }
+    .v92-slider-tile { padding: 7px 6px; background: var(--accent-soft); border: 1px solid var(--accent); font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; text-align: center; }
+
+    .v92-mcomp { display: flex; flex-direction: column; gap: 8px; }
+    .v92-mcomp-row { display: flex; flex-direction: column; gap: 4px; }
+    .v92-mcomp-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; font-size: 0.78rem; }
+    .v92-mcomp-nums { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; }
+    .v92-mcomp-nums .is-before { color: var(--muted); }
+    .v92-mcomp-nums .is-after { color: var(--ok-ink); }
+    .v92-mcomp-bars { display: flex; flex-direction: column; gap: 3px; }
+    .v92-mcomp-track { height: 7px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+    .v92-mcomp-fill { height: 100%; border-radius: 999px; transition: width 0.2s ease-out; }
+    .v92-mcomp-fill.is-before { background: #D97706; opacity: 0.72; }
+    .v92-mcomp-fill.is-after { background: var(--ok-ink); }
+    .v92-mcomp-fill.is-after.tone-accent { background: var(--accent); }
+    .v92-mcomp-fill.is-after.tone-warn { background: #D97706; }
+    .v92-mcomp-fill.is-after.tone-danger { background: var(--danger); }
+    .v92-caption { font-size: 0.75rem; color: var(--muted); line-height: 1.4; margin-top: 5px; }
   </style>
   <script>(function(){try{var p=new URLSearchParams(location.search),t=(p.get("theme")||"").toLowerCase(),path=String(location.pathname||"").replace(/\/+$/,""),isEmb=/(?:^|\/)embed$/.test(path)||p.has("embed")||p.has("demo"),valid={"light":1,"dark":1,"storybook-day":1,"storybook-night":1},s=null;try{s=localStorage.getItem("speak-to-learn-theme");}catch(_s){}var th="";if(valid[t]){th=t;}else if(t==="auto"){th=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"storybook-night":"storybook-day";}else if(!isEmb){th=valid[s]?s:"dark";}else if(valid[s]){th=s;}if(th){document.documentElement.setAttribute("data-theme",th);document.documentElement.style.colorScheme=(th==="light"||th==="storybook-day")?"light":"dark";}}catch(_e){}})();</script>
 </head>
@@ -11972,6 +12136,38 @@
           .replace(/^-+|-+$/g, "");
       }
 
+      function cleanLocalTerm(local, term) {
+        let loc = String(local || "").trim();
+        const tm = String(term || "").trim();
+        if (!loc) return "";
+        if (!tm) return loc;
+        if (loc.toLowerCase() === tm.toLowerCase()) return "";
+        const candidates = [tm];
+        const baseTm = tm.replace(/\s*[\(（][^\)）]+[\)）]\s*$/, "").trim();
+        if (baseTm && baseTm !== tm) candidates.push(baseTm);
+        const acr = tm.match(/[\(（]([^\)）]+)[\)）]\s*$/);
+        if (acr && acr[1]) candidates.push(acr[1].trim());
+        for (let pass = 0; pass < 2; pass += 1) {
+          for (const cand of candidates) {
+            if (!cand) continue;
+            const escRe = cand.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            loc = loc
+              .replace(new RegExp(`\\s*[·•\\-—]\\s*${escRe}\\s*$`, "i"), "")
+              .replace(new RegExp(`\\s*[\\(（]\\s*${escRe}\\s*[\\)）]\\s*$`, "i"), "")
+              .trim();
+          }
+        }
+        if (!loc || loc.toLowerCase() === tm.toLowerCase()) return "";
+        return loc;
+      }
+
+      function formatBilingualTitle(local, term) {
+        const tm = String(term || "").trim();
+        const loc = cleanLocalTerm(local, tm);
+        if (loc && tm) return `${loc} · ${tm}`;
+        return loc || tm;
+      }
+
       function lookupKnownTranslationByKey(rawKey, targetLang) {
         const k = String(rawKey || "").trim().toLowerCase();
         if (!k) return null;
@@ -12105,7 +12301,7 @@
         nextCfg.after_text = localizedPrompt || rawUpgrade;
         if (Array.isArray(loc.steps) && loc.steps.length > 0) {
           nextCfg.steps = [...loc.steps];
-        } else {
+        } else if (!Array.isArray(baseCfg.steps) || baseCfg.steps.length === 0) {
           delete nextCfg.steps;
         }
         const nextUpgrade = localizedPrompt || rawUpgrade;
@@ -14433,10 +14629,423 @@
         "before-after": demoBeforeAfter
       };
 
+      const V92_VS_I18N = {
+        en: {
+          aiCustom: "AI Custom UI Preview",
+          beforePlain: "Before (Plain)",
+          afterStyled: "After (Styled)",
+          plainWire: "Unstyled Default",
+          desktop: "Desktop",
+          mobile: "Mobile",
+          before: "Before",
+          after: "After",
+          tile: "Tile",
+          newCardPrefix: "✨ New interactive UI card: "
+        },
+        "zh-HK": {
+          aiCustom: "AI 動態訂製 UI 預覽",
+          beforePlain: "升級前（素顏版）",
+          afterStyled: "升級後（設計版）",
+          plainWire: "未套用設計預設框",
+          desktop: "桌面版",
+          mobile: "手機版",
+          before: "升級前",
+          after: "升級後",
+          tile: "區塊",
+          newCardPrefix: "✨ 新互動 UI 卡片："
+        },
+        "zh-CN": {
+          aiCustom: "AI 动态定制 UI 预览",
+          beforePlain: "升级前（朴素版）",
+          afterStyled: "升级后（设计版）",
+          plainWire: "未套用设计默认框",
+          desktop: "桌面端",
+          mobile: "移动端",
+          before: "升级前",
+          after: "升级后",
+          tile: "区块",
+          newCardPrefix: "✨ 新互动 UI 卡片："
+        },
+        ja: {
+          aiCustom: "AI カスタム UI プレビュー",
+          beforePlain: "改善前（プレーン）",
+          afterStyled: "改善後（スタイル適用）",
+          plainWire: "未装飾デフォルト",
+          desktop: "PC表示",
+          mobile: "スマホ",
+          before: "改善前",
+          after: "改善後",
+          tile: "タイル",
+          newCardPrefix: "✨ 新しいインタラクティブ UI カード："
+        },
+        ko: {
+          aiCustom: "AI 맞춤 UI 프리뷰",
+          beforePlain: "적용 전 (기본)",
+          afterStyled: "적용 후 (스타일)",
+          plainWire: "기본 무스타일",
+          desktop: "데스크톱",
+          mobile: "모바일",
+          before: "개선 전",
+          after: "개선 후",
+          tile: "타일",
+          newCardPrefix: "✨ 새 인터랙티브 UI 카드: "
+        },
+        es: {
+          aiCustom: "Vista UI Personalizada IA",
+          beforePlain: "Antes (Plano)",
+          afterStyled: "Después (Estilizado)",
+          plainWire: "Sin estilo base",
+          desktop: "Escritorio",
+          mobile: "Móvil",
+          before: "Antes",
+          after: "Después",
+          tile: "Bloque",
+          newCardPrefix: "✨ Nueva tarjeta UI interactiva: "
+        }
+      };
+
+      const V92_VS_KINDS = new Set(["ui-card", "layout-grid", "flow-diagram", "slider-lab", "metric-compare"]);
+      const V92_VS_STYLES = new Set(["neubrutalism", "glass", "editorial", "minimal", "cyber", "storybook"]);
+      const V92_VS_TONES = new Set(["default", "accent", "ok", "warn", "danger"]);
+      const V92_VS_PROPS = new Set(["radius", "blur", "gap", "shadow", "opacity"]);
+      const V92_HEX_RE = /^#[0-9a-fA-F]{3,8}$/;
+
+      function v92Copy() {
+        return V92_VS_I18N[state.lang] || V92_VS_I18N.en;
+      }
+
+      function v92SafeHex(val) {
+        const s = String(val || "").trim();
+        return V92_HEX_RE.test(s) ? s : "";
+      }
+
+      function v92Clamp(val, min, max, fallback) {
+        const n = Number(val);
+        if (!Number.isFinite(n)) return fallback;
+        return Math.max(min, Math.min(max, n));
+      }
+
+      function v92SafeTone(val) {
+        const k = String(val || "").trim().toLowerCase();
+        return V92_VS_TONES.has(k) ? k : "default";
+      }
+
+      function v92Pad2(n) {
+        return n < 10 ? `0${n}` : String(n);
+      }
+
+      function v92NormalizeVisualSpec(rawSpec, fallbackTerm) {
+        if (!rawSpec || typeof rawSpec !== "object") return null;
+        const kind = String(rawSpec.kind || "").trim().toLowerCase();
+        if (!V92_VS_KINDS.has(kind)) return null;
+        const caption = String(rawSpec.caption || "").slice(0, 160);
+
+        if (kind === "ui-card") {
+          const rs = String(rawSpec.style || "minimal").trim().toLowerCase();
+          const normS = (rs === "neobrutalism" || rs === "neo-brutalism") ? "neubrutalism" : rs;
+          const style = V92_VS_STYLES.has(normS) ? normS : "minimal";
+          const title = String(rawSpec.title || fallbackTerm || "UI Component").slice(0, 90);
+          const subtitle = String(rawSpec.subtitle || "").slice(0, 150);
+          const badge = String(rawSpec.badge || style.toUpperCase()).slice(0, 32);
+          const cta = String(rawSpec.cta || "").slice(0, 40);
+          const accent = v92SafeHex(rawSpec.accent);
+          const metrics = (Array.isArray(rawSpec.metrics) ? rawSpec.metrics : [])
+            .slice(0, 4)
+            .filter((m) => m && typeof m === "object" && (m.label != null || m.value != null))
+            .map((m) => ({ label: String(m.label == null ? "" : m.label).slice(0, 36), value: String(m.value == null ? "" : m.value).slice(0, 32) }));
+          return {
+            kind, style, title, subtitle, badge, cta, accent, metrics,
+            before_title: String(rawSpec.before_title || title).slice(0, 90),
+            before_subtitle: String(rawSpec.before_subtitle || subtitle).slice(0, 150),
+            before_label: String(rawSpec.before_label || "").slice(0, 36),
+            after_label: String(rawSpec.after_label || "").slice(0, 36),
+            caption
+          };
+        }
+
+        if (kind === "layout-grid") {
+          const rawBlocks = Array.isArray(rawSpec.blocks) ? rawSpec.blocks : [];
+          const blocks = rawBlocks.length
+            ? rawBlocks.slice(0, 8).map((b, idx) => typeof b === "string"
+                ? { label: b.slice(0, 48), sub: "", span: 1, tone: idx === 0 ? "accent" : "default" }
+                : { label: String((b && b.label) || `Block ${idx + 1}`).slice(0, 48), sub: String((b && b.sub) || "").slice(0, 48), span: Math.round(v92Clamp(b && b.span, 1, 4, 1)), tone: v92SafeTone(b && b.tone) })
+            : [
+                { label: fallbackTerm || "Hero", sub: "", span: 4, tone: "accent" },
+                { label: "Primary", sub: "", span: 2, tone: "default" },
+                { label: "Detail", sub: "", span: 2, tone: "ok" }
+              ];
+          const maxSpan = blocks.reduce((mx, b) => Math.max(mx, b.span), 1);
+          const cols = Math.max(Math.round(v92Clamp(rawSpec.cols, 2, 4, 4)), Math.min(4, maxSpan));
+          return { kind, cols, blocks, caption };
+        }
+
+        if (kind === "flow-diagram") {
+          const rawNodes = Array.isArray(rawSpec.nodes) ? rawSpec.nodes : [];
+          const nodes = rawNodes.length
+            ? rawNodes.slice(0, 6).map((n, idx, arr) => typeof n === "string"
+                ? { label: n.slice(0, 60), sub: v92Pad2(idx + 1), tone: idx === arr.length - 1 ? "ok" : idx === 0 ? "accent" : "default" }
+                : { label: String((n && n.label) || `Step ${idx + 1}`).slice(0, 60), sub: String((n && n.sub != null) ? n.sub : "").slice(0, 48), tone: v92SafeTone(n && n.tone) })
+            : [
+                { label: "Input", sub: "01", tone: "accent" },
+                { label: fallbackTerm || "Transform", sub: "02", tone: "default" },
+                { label: "Output ✓", sub: "03", tone: "ok" }
+              ];
+          return { kind, nodes, caption };
+        }
+
+        if (kind === "slider-lab") {
+          const rp = String(rawSpec.prop || "radius").trim().toLowerCase();
+          const prop = V92_VS_PROPS.has(rp) ? rp : "radius";
+          const defs = {
+            radius: { min: 0, max: 28, value: 14, unit: "px", label: "Border Radius" },
+            blur: { min: 0, max: 24, value: 12, unit: "px", label: "Backdrop Blur" },
+            gap: { min: 2, max: 24, value: 12, unit: "px", label: "Grid Gap" },
+            shadow: { min: 0, max: 20, value: 8, unit: "px", label: "Shadow Offset" },
+            opacity: { min: 10, max: 100, value: 80, unit: "%", label: "Opacity" }
+          };
+          const def = defs[prop];
+          const min = v92Clamp(rawSpec.min, 0, 500, def.min);
+          let max = v92Clamp(rawSpec.max, 0, 500, def.max);
+          if (max <= min) max = min + (def.max - def.min || 10);
+          const defaultStep = (max - min) <= 2 ? 0.05 : 1;
+          const step = v92Clamp(rawSpec.step, 0.01, Math.max(1, max - min), defaultStep);
+          const value = v92Clamp(rawSpec.value, min, max, v92Clamp(def.value, min, max, min));
+          return {
+            kind, prop, min, max, step, value,
+            unit: String(rawSpec.unit != null ? rawSpec.unit : def.unit).slice(0, 8),
+            param_label: String(rawSpec.param_label || def.label).slice(0, 44),
+            title: String(rawSpec.title || fallbackTerm || def.label).slice(0, 68),
+            subtitle: String(rawSpec.subtitle || "").slice(0, 96),
+            accent: v92SafeHex(rawSpec.accent),
+            caption
+          };
+        }
+
+        if (kind === "metric-compare") {
+          const rawBars = Array.isArray(rawSpec.bars) ? rawSpec.bars : [];
+          const bars = rawBars.length
+            ? rawBars.slice(0, 5).map((b, idx) => ({
+                label: String((b && b.label) || `Metric ${idx + 1}`).slice(0, 52),
+                before_pct: Math.round(v92Clamp(b && b.before_pct, 0, 100, 34)),
+                after_pct: Math.round(v92Clamp(b && b.after_pct, 0, 100, 88)),
+                before_val: (b && b.before_val != null) ? String(b.before_val).slice(0, 20) : "",
+                after_val: (b && b.after_val != null) ? String(b.after_val).slice(0, 20) : "",
+                tone: v92SafeTone(b && b.tone)
+              }))
+            : [{ label: fallbackTerm || "Quality", before_pct: 32, after_pct: 90, before_val: "", after_val: "", tone: "ok" }];
+          return {
+            kind, bars,
+            before_label: String(rawSpec.before_label || "").slice(0, 24),
+            after_label: String(rawSpec.after_label || "").slice(0, 24),
+            caption
+          };
+        }
+        return null;
+      }
+
+      function demoVisualSpec(container, spec) {
+        const vc = v92Copy();
+        const captionHtml = spec.caption ? `<div class="v92-caption">${escapeHtml(spec.caption)}</div>` : "";
+        const headBadge = `<div class="demo-head"><span class="v92-source-pill">✦ ${escapeHtml(vc.aiCustom)}</span><span class="demo-type-tag">${escapeHtml(spec.kind)}</span></div>`;
+
+        if (spec.kind === "ui-card") {
+          let uiMode = "after";
+          const beforeLbl = spec.before_label || vc.beforePlain;
+          const afterLbl = spec.after_label || `${vc.afterStyled} · ${spec.style}`;
+          container.innerHTML = `
+            ${headBadge}
+            <div class="seg-group">
+              <button class="seg-btn" data-v="before" type="button">${escapeHtml(beforeLbl)}</button>
+              <button class="seg-btn active" data-v="after" type="button">${escapeHtml(afterLbl)}</button>
+            </div>
+            <div class="demo-box" data-role="stage"></div>
+          `;
+          const stage = container.querySelector('[data-role="stage"]');
+          const renderCard = () => {
+            container.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.v === uiMode));
+            if (uiMode === "before") {
+              stage.innerHTML = `
+                <div class="v92-uicard-stage stage-plain">
+                  <div class="v92-uicard-plain">
+                    <div class="v92-plain-tag">[${escapeHtml(vc.plainWire)}]</div>
+                    <div class="v92-plain-title">${escapeHtml(spec.before_title)}</div>
+                    ${spec.before_subtitle ? `<div class="v92-plain-sub">${escapeHtml(spec.before_subtitle)}</div>` : ""}
+                    ${spec.metrics.length ? `<div class="v92-plain-metrics">${spec.metrics.map((m) => `${escapeHtml(m.label)}: ${escapeHtml(m.value)}`).join(" | ")}</div>` : ""}
+                    ${spec.cta ? `<div><span class="v92-plain-btn">${escapeHtml(spec.cta)}</span></div>` : ""}
+                  </div>
+                </div>${captionHtml}`;
+            } else {
+              const accentAttr = spec.accent ? ` style="--vs-accent:${spec.accent}"` : "";
+              stage.innerHTML = `
+                <div class="v92-uicard-stage stage-${spec.style}"${accentAttr}>
+                  ${spec.style === "glass" ? `<span class="v92-orb v92-orb-1"></span><span class="v92-orb v92-orb-2"></span>` : ""}
+                  <div class="v92-uicard vs-style-${spec.style}">
+                    <div class="v92-uicard-top">
+                      <span class="v92-uicard-badge">${escapeHtml(spec.badge)}</span>
+                      <span class="v92-uicard-preset">${escapeHtml(spec.style)}</span>
+                    </div>
+                    <div class="v92-uicard-title">${escapeHtml(spec.title)}</div>
+                    ${spec.subtitle ? `<div class="v92-uicard-sub">${escapeHtml(spec.subtitle)}</div>` : ""}
+                    ${spec.metrics.length ? `<div class="v92-uicard-metrics">${spec.metrics.map((m) => `<div class="v92-uicard-metric"><span>${escapeHtml(m.label)}</span><strong>${escapeHtml(m.value)}</strong></div>`).join("")}</div>` : ""}
+                    ${spec.cta ? `<div class="v92-uicard-foot"><span class="v92-uicard-cta">${escapeHtml(spec.cta)}</span></div>` : ""}
+                  </div>
+                </div>${captionHtml}`;
+            }
+          };
+          container.querySelectorAll(".seg-btn").forEach((b) => {
+            b.addEventListener("click", () => { uiMode = b.dataset.v; renderCard(); });
+          });
+          renderCard();
+          return;
+        }
+
+        if (spec.kind === "layout-grid") {
+          let view = "desktop";
+          container.innerHTML = `
+            ${headBadge}
+            <div class="seg-group">
+              <button class="seg-btn active" data-v="desktop" type="button">${escapeHtml(vc.desktop)} (${spec.cols}-col)</button>
+              <button class="seg-btn" data-v="mobile" type="button">${escapeHtml(vc.mobile)} (1-col)</button>
+            </div>
+            <div class="demo-box" data-role="stage"></div>
+          `;
+          const stage = container.querySelector('[data-role="stage"]');
+          const renderGrid = () => {
+            container.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.v === view));
+            const isMob = view === "mobile";
+            stage.innerHTML = isMob
+              ? `<div class="v92-lgrid-frame is-mobile">
+                  <div class="v92-mobile-notch" aria-hidden="true"><span></span></div>
+                  <div class="v92-lgrid is-mobile">
+                    ${spec.blocks.map((b) => `<div class="v92-lblock v92-tone-${b.tone}"><strong>${escapeHtml(b.label)}</strong><span>${b.sub ? escapeHtml(b.sub) : "1fr"}</span></div>`).join("")}
+                  </div>
+                </div>${captionHtml}`
+              : `<div class="v92-lgrid-frame">
+                  <div class="v92-lgrid vs-cols-${spec.cols}">
+                    ${spec.blocks.map((b) => `<div class="v92-lblock v92-span-${Math.min(b.span, spec.cols)} v92-tone-${b.tone}"><strong>${escapeHtml(b.label)}</strong><span>${b.sub ? escapeHtml(b.sub) : `${b.span}/${spec.cols}`}</span></div>`).join("")}
+                  </div>
+                </div>${captionHtml}`;
+          };
+          container.querySelectorAll(".seg-btn").forEach((b) => {
+            b.addEventListener("click", () => { view = b.dataset.v; renderGrid(); });
+          });
+          renderGrid();
+          return;
+        }
+
+        if (spec.kind === "flow-diagram") {
+          container.innerHTML = `
+            ${headBadge}
+            <div class="demo-box">
+              <div class="v92-flow">
+                ${spec.nodes.map((n, idx) => `${idx > 0 ? `<span class="v92-flow-arrow" aria-hidden="true">&#8594;</span>` : ""}<div class="v92-flow-node v92-tone-${n.tone}"><strong>${escapeHtml(n.label)}</strong>${n.sub ? `<span>${escapeHtml(n.sub)}</span>` : ""}</div>`).join("")}
+              </div>
+              ${captionHtml}
+            </div>
+          `;
+          return;
+        }
+
+        if (spec.kind === "slider-lab") {
+          let curVal = spec.value;
+          const fmtVal = (v) => (spec.step < 1 ? Number(v).toFixed(2) : String(Math.round(Number(v))));
+          container.innerHTML = `
+            ${headBadge}
+            <div class="demo-box" data-role="stage"></div>
+            <label style="display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:0.78rem;color:var(--muted);">
+              <span>${escapeHtml(spec.param_label)}</span>
+              <strong data-role="readout" style="font-family:var(--font-mono);color:var(--ink);"></strong>
+              <input data-role="rng" type="range" min="${spec.min}" max="${spec.max}" step="${spec.step}" value="${curVal}" style="flex:1;accent-color:var(--accent);" />
+            </label>
+            ${captionHtml}
+          `;
+          const stage = container.querySelector('[data-role="stage"]');
+          const readout = container.querySelector('[data-role="readout"]');
+          const rng = container.querySelector('[data-role="rng"]');
+          const accentStyle = spec.accent ? `--vs-accent:${spec.accent};` : "";
+          const renderLab = () => {
+            const fmt = fmtVal(curVal);
+            const token = `${spec.prop}: ${fmt}${spec.unit}`;
+            readout.textContent = `${fmt}${spec.unit}`;
+            if (spec.prop === "gap") {
+              const g = Math.round(v92Clamp(curVal, 0, 40, 12));
+              stage.innerHTML = `<div class="v92-slider-stage" style="${accentStyle}"><div class="v92-slider-tiles" style="gap:${g}px;padding:${Math.max(5, Math.round(g * 0.6))}px"><div class="v92-slider-tile">${escapeHtml(vc.tile)} A</div><div class="v92-slider-tile">${escapeHtml(vc.tile)} B</div><div class="v92-slider-tile">${escapeHtml(fmt)}${escapeHtml(spec.unit)}</div></div></div>`;
+            } else if (spec.prop === "blur") {
+              const b = v92Clamp(curVal, 0, 40, 12);
+              stage.innerHTML = `<div class="v92-slider-stage is-blur-stage" style="${accentStyle}"><span class="v92-orb v92-orb-1"></span><span class="v92-orb v92-orb-2"></span><div class="v92-slider-card" style="backdrop-filter:blur(${b}px);-webkit-backdrop-filter:blur(${b}px);background:rgba(255,255,255,0.2);border-color:rgba(255,255,255,0.48);color:#FFFFFF;border-radius:10px"><div style="min-width:0"><strong>${escapeHtml(spec.title)}</strong>${spec.subtitle ? `<div style="font-size:0.72rem;opacity:0.86">${escapeHtml(spec.subtitle)}</div>` : ""}</div><span class="v92-slider-token">${escapeHtml(token)}</span></div></div>`;
+            } else if (spec.prop === "opacity") {
+              const a = v92Clamp(spec.max <= 1 ? curVal : curVal / 100, 0.06, 1, 0.8);
+              stage.innerHTML = `<div class="v92-slider-stage is-opacity-stage" style="${accentStyle}"><div class="v92-slider-card" style="opacity:${a.toFixed(2)};border-radius:8px"><div style="min-width:0"><strong>${escapeHtml(spec.title)}</strong>${spec.subtitle ? `<div style="font-size:0.72rem;color:var(--muted)">${escapeHtml(spec.subtitle)}</div>` : ""}</div><span class="v92-slider-token">${escapeHtml(token)}</span></div></div>`;
+            } else if (spec.prop === "shadow") {
+              const sh = Math.round(v92Clamp(curVal, 0, 36, 8));
+              const hard = Math.max(0, Math.round(sh * 0.45));
+              stage.innerHTML = `<div class="v92-slider-stage" style="${accentStyle}"><div class="v92-slider-card" style="box-shadow:${hard}px ${hard}px 0 var(--vs-accent,var(--accent)),0 ${sh}px ${Math.round(sh * 1.4)}px rgba(15,23,42,0.26);transform:translateY(-${Math.min(4, Math.round(sh * 0.2))}px)"><div style="min-width:0"><strong>${escapeHtml(spec.title)}</strong>${spec.subtitle ? `<div style="font-size:0.72rem;color:var(--muted)">${escapeHtml(spec.subtitle)}</div>` : ""}</div><span class="v92-slider-token">${escapeHtml(token)}</span></div></div>`;
+            } else {
+              const r = Math.round(v92Clamp(curVal, 0, 48, 14));
+              stage.innerHTML = `<div class="v92-slider-stage" style="${accentStyle}"><div class="v92-slider-card" style="border-radius:${r}px"><div style="min-width:0"><strong>${escapeHtml(spec.title)}</strong>${spec.subtitle ? `<div style="font-size:0.72rem;color:var(--muted)">${escapeHtml(spec.subtitle)}</div>` : ""}</div><span class="v92-slider-token" style="border-radius:${Math.min(999, Math.round(r * 0.7))}px">${escapeHtml(token)}</span></div></div>`;
+            }
+          };
+          rng.addEventListener("input", () => { curVal = Number(rng.value); renderLab(); });
+          renderLab();
+          return;
+        }
+
+        // metric-compare
+        const bLbl = spec.before_label || vc.before;
+        const aLbl = spec.after_label || vc.after;
+        container.innerHTML = `
+          ${headBadge}
+          <div class="demo-box">
+            <div class="v92-mcomp">
+              ${spec.bars.map((b) => `
+                <div class="v92-mcomp-row">
+                  <div class="v92-mcomp-head">
+                    <strong>${escapeHtml(b.label)}</strong>
+                    <span class="v92-mcomp-nums"><span class="is-before">${escapeHtml(bLbl)} ${escapeHtml(b.before_val || `${b.before_pct}%`)}</span> &#8594; <span class="is-after">${escapeHtml(aLbl)} ${escapeHtml(b.after_val || `${b.after_pct}%`)}</span></span>
+                  </div>
+                  <div class="v92-mcomp-bars">
+                    <div class="v92-mcomp-track"><div class="v92-mcomp-fill is-before" style="width:${b.before_pct}%"></div></div>
+                    <div class="v92-mcomp-track"><div class="v92-mcomp-fill is-after ${b.tone && b.tone !== "default" ? `tone-${b.tone}` : ""}" style="width:${b.after_pct}%"></div></div>
+                  </div>
+                </div>`).join("")}
+            </div>
+            ${captionHtml}
+          </div>
+        `;
+      }
+
       function mountDemo(container, entry, registerCleanup) {
+        const resolved = entry && entry._localized ? { effective: entry } : getEffectiveEntry(entry);
+        const eff = resolved.effective || entry || {};
+        const cfg = eff && eff.demo_config && typeof eff.demo_config === "object"
+          ? eff.demo_config
+          : (entry && entry.demo_config && typeof entry.demo_config === "object" ? entry.demo_config : {});
+        const rawSpec = cfg.visual_spec || (entry && entry.demo_config && entry.demo_config.visual_spec);
+        const normSpec = v92NormalizeVisualSpec(rawSpec, (eff && eff.term) || (entry && entry.term) || "");
+        if (normSpec) {
+          demoVisualSpec(container, normSpec);
+          return;
+        }
         const key = entry && entry.demo_type && Object.prototype.hasOwnProperty.call(DEMO_REGISTRY, entry.demo_type)
           ? entry.demo_type
           : "before-after";
+        if (key === "before-after" && Array.isArray(cfg.steps)) {
+          const cleanSteps = cfg.steps.map((s) => String(s == null ? "" : s).trim()).filter(Boolean).slice(0, 6);
+          if (cleanSteps.length >= 2) {
+            const stepSpec = v92NormalizeVisualSpec({
+              kind: "flow-diagram",
+              nodes: cleanSteps.map((stepStr, idx, arr) => ({
+                label: stepStr,
+                sub: idx === arr.length - 1 ? `${v92Pad2(idx + 1)} ✓` : v92Pad2(idx + 1),
+                tone: idx === arr.length - 1 ? "ok" : idx === 0 ? "accent" : "default"
+              }))
+            }, (eff && eff.term) || "");
+            if (stepSpec) {
+              demoVisualSpec(container, stepSpec);
+              return;
+            }
+          }
+        }
         DEMO_REGISTRY[key](container, registerCleanup, entry || {});
       }
 
@@ -15487,8 +16096,8 @@
         const extraPhrasesCount = localized && !promptOnly ? 0 : Math.max(0, phrases.length - 1);
         const isDetailsOpen = state.expandedDetails.has(entry.id);
         const isConfirmingDelete = state.pendingDeleteId === entry.id;
-        const localTerm = eff.term_local || eff.term_zh || "";
-        const showLocal = localTerm && localTerm.toLowerCase() !== String(eff.term || "").toLowerCase();
+        const localTerm = cleanLocalTerm(eff.term_local || eff.term_zh || "", eff.term || "");
+        const showLocal = Boolean(localTerm);
         const catDisplay = getDomainDisplayName(normalizeDomainName(eff.category || "General"));
         const srcTag = promptOnly ? "en" : (sourceLang || entry.lang || "original");
         const displayLangTag = localized ? state.lang : (entry.lang || sourceLang || "");
@@ -17097,6 +17706,26 @@
           if (state.mode === "preview") return;
 
           const entries = Array.isArray(data.entries) ? data.entries : [];
+          const topEntry = entries[0] || null;
+          const nextTopId = topEntry ? String(topEntry.id || "") : "";
+          const nextTopSeen = topEntry ? String(topEntry.last_seen || "") : "";
+          let v92NewArrivalToast = "";
+          if (!state.v92HasLoadedOnce) {
+            state.v92HasLoadedOnce = true;
+            state.v92KnownTopId = nextTopId;
+            state.v92KnownTopSeen = nextTopSeen;
+          } else if (topEntry && (nextTopId !== state.v92KnownTopId || nextTopSeen !== state.v92KnownTopSeen)) {
+            state.v92KnownTopId = nextTopId;
+            state.v92KnownTopSeen = nextTopSeen;
+            if (!forceRender) {
+              const effTop = getEffectiveEntry(topEntry).effective || topEntry;
+              const topTitle = formatBilingualTitle(effTop.term_local || effTop.term_zh || "", effTop.term || "");
+              v92NewArrivalToast = `${v92Copy().newCardPrefix}${topTitle}`;
+            }
+          } else {
+            state.v92KnownTopId = nextTopId;
+            state.v92KnownTopSeen = nextTopSeen;
+          }
           const sig = JSON.stringify(entries);
           const rawCustom = Array.isArray(data.custom_recipes) ? data.custom_recipes : [];
           const customSig = JSON.stringify(rawCustom);
@@ -17148,6 +17777,9 @@
               } else if (state.activeTab === "catalog") {
                 syncCatalogCollectButtons();
               }
+            }
+            if (v92NewArrivalToast) {
+              showToast(v92NewArrivalToast);
             }
           } else if (customChanged && !tabJustSwitched && state.activeTab === "directory") {
             renderReverseFinderResults();
@@ -18065,7 +18697,7 @@
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "v9-pick-btn" + (sel.has(entry.id) ? " selected" : "");
-          btn.textContent = (sel.has(entry.id) ? "✓ " : "+ ") + (entry.term || entry.id);
+          btn.textContent = (sel.has(entry.id) ? "✓ " : "+ ") + formatBilingualTitle(entry.term_local || entry.term_zh || "", entry.term || entry.id);
           btn.addEventListener("click", () => {
             if (sel.has(entry.id)) sel.delete(entry.id);
             else sel.add(entry.id);
@@ -18204,7 +18836,7 @@
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "v9-blind-card";
-          btn.innerHTML = `<span><strong>${escapeHtml(b.term_local ? b.term_local + " · " + b.term : b.term)}</strong><div style="font-size:0.8rem;color:var(--muted);">${escapeHtml(b.category || "")}</div></span><span class="chip">${escapeHtml(b.is_due ? (tr.dnaDueLabel || "DUE") : "→")}</span>`;
+          btn.innerHTML = `<span><strong>${escapeHtml(formatBilingualTitle(b.term_local, b.term))}</strong><div style="font-size:0.8rem;color:var(--muted);">${escapeHtml(b.category || "")}</div></span><span class="chip">${escapeHtml(b.is_due ? (tr.dnaDueLabel || "DUE") : "→")}</span>`;
           btn.addEventListener("click", () => {
             state.search = b.term || "";
             if (el.searchInput) el.searchInput.value = state.search;
@@ -18305,6 +18937,18 @@
             }
           };
         }
+        const liveHit = (Array.isArray(state.entries) ? state.entries : []).find((e) => e.id === slug || slugifyTerm(e.term) === slug);
+        if (liveHit) {
+          const effHit = getEffectiveEntry(liveHit).effective || liveHit;
+          return {
+            demoId: liveHit.id || slug,
+            term: effHit.term || liveHit.term || trimmed,
+            local: cleanLocalTerm(effHit.term_local || effHit.term_zh || "", effHit.term || ""),
+            domain: effHit.category || "Prompting",
+            prompt: effHit.prompt_upgrade || "",
+            mountEntry: effHit
+          };
+        }
         const fallbackTerm = trimmed && slug !== "before-after" ? trimmed : tr.embedFallbackTerm;
         const fallbackPrompt = trimmed && slug !== "before-after" ? trimmed : "";
         return {
@@ -18331,7 +18975,8 @@
         document.documentElement.lang = state.lang;
         runCleanups(state.embedCleanupFns);
         const info = resolveEmbedDemo(state.embedDemoId);
-        const showLocal = Boolean(info.local && info.local.toLowerCase() !== info.term.toLowerCase());
+        const cleanEmbedLocal = cleanLocalTerm(info.local, info.term);
+        const showLocal = Boolean(cleanEmbedLocal);
         const isDark = document.documentElement.getAttribute("data-theme") === "dark";
         const baseHref = isFileProtocol() ? (window.location.pathname || "index.html") : "/";
         const playgroundHref = `${baseHref}?demo=${encodeURIComponent(info.demoId)}`;
@@ -18349,7 +18994,7 @@
             <div class="embed-head">
               <div class="embed-title-wrap">
                 <span class="cat-pill">${escapeHtml(getDomainDisplayName(info.domain))}</span>
-                <h1 class="embed-title">${escapeHtml(info.term)}${showLocal ? ` <span class="term-zh">${escapeHtml(info.local)}</span>` : ""}</h1>
+                <h1 class="embed-title">${escapeHtml(info.term)}${showLocal ? ` <span class="term-zh">${escapeHtml(cleanEmbedLocal)}</span>` : ""}</h1>
               </div>
               <div class="embed-controls">
                 ${state.embedCompact

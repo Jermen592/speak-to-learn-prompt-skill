@@ -8599,5 +8599,374 @@ class TestV91PluginLangSyncAndVisualStudio(unittest.TestCase):
             self.assertIn(web_marker, web_text, f"Missing V9.1 Field Atlas marker {web_marker!r} in ui/index.html")
 
 
+class TestV92DynamicCustomVisualsAndLiveE2E(unittest.TestCase):
+    """V9.2 regression suite: declarative visual_spec sanitizer, term_local dedup, visual_source, and UI bundles."""
+
+    def test_sanitize_visual_spec_all_five_kinds_clamping_xss_and_upsert_preservation(self) -> None:
+        # 1. ui-card: style alias normalization, hex accent check, metrics cap (<=8), string truncation (<=240)
+        long_title = "A" * 300
+        ui_card = log_vocab._sanitize_visual_spec(
+            {
+                "kind": "UI-CARD",
+                "style": "Neo-Brutalism",
+                "accent": "#f59e0b",
+                "badge": "HOT",
+                "title": long_title,
+                "subtitle": "Thick ink border + hard offset shadow",
+                "cta": "Ship It ->",
+                "metrics": [{"label": f"M{i}", "value": f"{i}px", "tone": "ok" if i == 0 else "bogus"} for i in range(12)],
+            }
+        )
+        self.assertIsNotNone(ui_card)
+        assert ui_card is not None
+        self.assertEqual(ui_card["kind"], "ui-card")
+        self.assertEqual(ui_card["style"], "neubrutalism")
+        self.assertEqual(ui_card["accent"], "#f59e0b")
+        self.assertEqual(len(ui_card["title"]), 240)
+        self.assertEqual(len(ui_card["metrics"]), 8)
+        self.assertEqual(ui_card["metrics"][0].get("tone"), "ok")
+        self.assertNotIn("tone", ui_card["metrics"][1])
+
+        # 2. layout-grid: span clamped 1..4, invalid tone normalized to "default", string shorthand & cap <=8
+        layout_grid = log_vocab._sanitize_visual_spec(
+            {
+                "kind": "layout-grid",
+                "blocks": [
+                    {"label": "Hero", "span": 99, "tone": "accent", "sub": "4-col"},
+                    {"label": "Sidebar", "span": -3, "tone": "unknown-tone"},
+                    "Quick Tile",
+                    *[{"label": f"Extra {i}", "span": 2} for i in range(10)],
+                ],
+            }
+        )
+        self.assertIsNotNone(layout_grid)
+        assert layout_grid is not None
+        self.assertEqual(layout_grid["kind"], "layout-grid")
+        self.assertEqual(len(layout_grid["blocks"]), 8)
+        self.assertEqual(layout_grid["blocks"][0], {"label": "Hero", "span": 4, "tone": "accent", "sub": "4-col"})
+        self.assertEqual(layout_grid["blocks"][1], {"label": "Sidebar", "span": 1, "tone": "default"})
+        self.assertEqual(layout_grid["blocks"][2], {"label": "Quick Tile", "span": 1, "tone": "default"})
+
+        # 3. flow-diagram: 4 status tones preserved, invalid tone -> default, cap <=8
+        flow = log_vocab._sanitize_visual_spec(
+            {
+                "kind": "flow-diagram",
+                "nodes": [
+                    {"label": "Closed", "sub": "Normal RPC", "tone": "default"},
+                    {"label": "5x Timeout", "sub": "Threshold", "tone": "warn"},
+                    {"label": "Open Trip", "sub": "Fast-fail 503", "tone": "danger"},
+                    {"label": "Half-Open", "sub": "Probe OK", "tone": "ok"},
+                    {"label": "Bad Tone", "sub": "Fallback", "tone": "evil"},
+                ],
+            }
+        )
+        self.assertIsNotNone(flow)
+        assert flow is not None
+        self.assertEqual(flow["kind"], "flow-diagram")
+        self.assertEqual([n["tone"] for n in flow["nodes"]], ["default", "warn", "danger", "ok", "default"])
+
+        # 4. slider-lab: allowlisted prop, swapped min/max, clamped value
+        slider = log_vocab._sanitize_visual_spec(
+            {
+                "kind": "slider-lab",
+                "prop": "BLUR",
+                "param_label": "Backdrop Blur",
+                "min": 40,
+                "max": 8,
+                "value": 999,
+                "unit": "px",
+                "step": 2,
+            }
+        )
+        self.assertIsNotNone(slider)
+        assert slider is not None
+        self.assertEqual(slider["kind"], "slider-lab")
+        self.assertEqual(slider["prop"], "blur")
+        self.assertEqual(slider["min"], 8)
+        self.assertEqual(slider["max"], 40)
+        self.assertEqual(slider["value"], 40)
+        self.assertEqual(slider["step"], 2)
+
+        fallback_prop_slider = log_vocab._sanitize_visual_spec(
+            {"kind": "slider-lab", "prop": "javascript:alert(1)", "min": -50, "max": 900}
+        )
+        assert fallback_prop_slider is not None
+        self.assertEqual(fallback_prop_slider["prop"], "radius")
+        self.assertEqual(fallback_prop_slider["min"], 0)
+        self.assertEqual(fallback_prop_slider["max"], 500)
+
+        # 5. metric-compare: before_pct / after_pct clamped 0..100, cap <=8
+        mcomp = log_vocab._sanitize_visual_spec(
+            {
+                "kind": "metric-compare",
+                "before_label": "Raw",
+                "after_label": "Token Bucket",
+                "bars": [
+                    {"label": "Burst Survival", "before_pct": -15, "after_pct": 145, "tone": "ok"},
+                    {"label": "Drop Rate", "before_pct": 78, "after_pct": 6, "tone": "invalid"},
+                ],
+            }
+        )
+        self.assertIsNotNone(mcomp)
+        assert mcomp is not None
+        self.assertEqual(mcomp["kind"], "metric-compare")
+        self.assertEqual(mcomp["bars"][0], {"label": "Burst Survival", "before_pct": 0, "after_pct": 100, "tone": "ok"})
+        self.assertEqual(mcomp["bars"][1], {"label": "Drop Rate", "before_pct": 78, "after_pct": 6})
+
+        # 6. Malicious / unknown kinds dropped safely without crashing _parse_demo_config
+        for bad_spec in (
+            None,
+            "raw-string",
+            ["list"],
+            {"kind": "raw-html", "html": "<img src=x onerror=alert(1)>", "accent": "red;background:url(evil)"},
+            {"kind": "script", "title": "xss"},
+            {},
+        ):
+            self.assertIsNone(log_vocab._sanitize_visual_spec(bad_spec))
+            parsed_cfg = log_vocab._parse_demo_config(
+                {"before_text": "keep before", "after_text": "keep after", "steps": ["S1", "S2"], "visual_spec": bad_spec}
+            )
+            self.assertNotIn("visual_spec", parsed_cfg)
+            self.assertEqual(parsed_cfg["before_text"], "keep before")
+            self.assertEqual(parsed_cfg["steps"], ["S1", "S2"])
+
+        # CSS/HTML injection fields inside a valid kind have unsafe accent/style/unknown keys stripped
+        evil_card = log_vocab._sanitize_visual_spec(
+            {
+                "kind": "ui-card",
+                "title": "<img src=x onerror=alert(1)>",
+                "accent": "red;background:url(evil)",
+                "style": "expression(alert(1))",
+                "html": "<script>evil()</script>",
+            }
+        )
+        assert evil_card is not None
+        self.assertNotIn("accent", evil_card)
+        self.assertNotIn("style", evil_card)
+        self.assertNotIn("html", evil_card)
+
+        # 7. upsert_entry preservation across updates
+        store = log_vocab.empty_store()
+        created, action1, _ = log_vocab.upsert_entry(
+            store,
+            {
+                "term": "Neubrutalism",
+                "term_local": "新粗野主義",
+                "lang": "zh-HK",
+                "category": "UI / Visual",
+                "spoken_phrase": "粗黑邊框加實色硬陰影",
+                "plain_explanation": "高對比粗黑框與偏移硬陰影風格。",
+                "demo_type": "before-after",
+                "demo_config": {
+                    "before_text": "Plain box",
+                    "visual_spec": {
+                        "kind": "ui-card",
+                        "style": "neubrutalism",
+                        "accent": "#f59e0b",
+                        "title": "Launch Sprint",
+                    },
+                },
+            },
+        )
+        self.assertEqual(action1, "created")
+        self.assertEqual(created["demo_config"]["visual_spec"]["style"], "neubrutalism")
+
+        # Subsequent update omitting visual_spec must preserve existing sanitized visual_spec
+        updated, action2, _ = log_vocab.upsert_entry(
+            store,
+            {
+                "term": "Neubrutalism",
+                "spoken_phrase": "海報風粗黑框卡片",
+                "plain_explanation": "保留硬陰影與高飽和色塊。",
+                "demo_config": {"after_text": "Styled Neubrutalism box"},
+            },
+        )
+        self.assertEqual(action2, "updated")
+        self.assertEqual(updated["demo_config"]["before_text"], "Plain box")
+        self.assertEqual(updated["demo_config"]["after_text"], "Styled Neubrutalism box")
+        self.assertEqual(updated["demo_config"]["visual_spec"]["kind"], "ui-card")
+        self.assertEqual(updated["demo_config"]["visual_spec"]["accent"], "#f59e0b")
+
+    def test_strip_duplicate_term_suffix_and_localized_visual_source(self) -> None:
+        import mcp_app_server
+
+        # 1. Direct unit checks on _strip_duplicate_term_suffix
+        self.assertEqual(
+            mcp_app_server._strip_duplicate_term_suffix("毛玻璃擬態 (Glassmorphism)", "Glassmorphism"),
+            "毛玻璃擬態",
+        )
+        self.assertEqual(
+            mcp_app_server._strip_duplicate_term_suffix("毛玻璃擬態（glassmorphism）", "Glassmorphism"),
+            "毛玻璃擬態",
+        )
+        self.assertEqual(
+            mcp_app_server._strip_duplicate_term_suffix("先規劃後執行 (Plan-First)", "Plan-First & Inversion of Control"),
+            "先規劃後執行",
+        )
+        self.assertEqual(
+            mcp_app_server._strip_duplicate_term_suffix("思維鏈推理 (CoT)", "Chain-of-Thought (CoT)"),
+            "思維鏈推理",
+        )
+        # Non-duplicate meaningful parenthetical qualifier must stay intact
+        self.assertEqual(
+            mcp_app_server._strip_duplicate_term_suffix("空狀態 (零資料引導)", "Empty State"),
+            "空狀態 (零資料引導)",
+        )
+
+        # 2. Full state verification for localized.term_local dedup, dna.blind_spots dedup, and visual_source
+        with tempfile.TemporaryDirectory(prefix="stl-v92-mcp-") as td:
+            paths = log_vocab.resolve_paths(data_dir=Path(td) / "store")
+            paths.data_dir.mkdir(parents=True, exist_ok=True)
+            store = log_vocab.empty_store()
+
+            # (a) Built-in visual with duplicate (Glassmorphism) suffix
+            log_vocab.upsert_entry(
+                store,
+                {
+                    "term": "Glassmorphism",
+                    "term_local": "毛玻璃擬態 (Glassmorphism)",
+                    "lang": "zh-HK",
+                    "category": "UI / Visual",
+                    "spoken_phrase": "半透明磨砂玻璃卡",
+                    "plain_explanation": "半透明背景模糊效果。",
+                    "demo_type": "glassmorphism",
+                },
+            )
+            # (b) Custom visual via demo_config.visual_spec
+            log_vocab.upsert_entry(
+                store,
+                {
+                    "term": "Circuit Breaker",
+                    "term_local": "熔斷器模式 (Circuit Breaker)",
+                    "lang": "zh-HK",
+                    "category": "Engineering & Perf",
+                    "spoken_phrase": "下游超時即刻跳掣",
+                    "plain_explanation": "連續失敗時快速截斷請求。",
+                    "demo_type": "before-after",
+                    "demo_config": {
+                        "visual_spec": {
+                            "kind": "flow-diagram",
+                            "nodes": [
+                                {"label": "Closed", "tone": "default"},
+                                {"label": "Open", "tone": "danger"},
+                            ],
+                        }
+                    },
+                },
+            )
+            # (c) Custom visual via demo_config.steps (>= 2 steps, non-bespoke term)
+            log_vocab.upsert_entry(
+                store,
+                {
+                    "term": "Saga Choreography",
+                    "term_local": "長事務編排",
+                    "lang": "zh-HK",
+                    "category": "Engineering & Perf",
+                    "spoken_phrase": "跨服務失敗要自動補償回滾",
+                    "plain_explanation": "以補償事件維持跨服務最終一致性。",
+                    "demo_type": "before-after",
+                    "demo_config": {"steps": ["Reserve Inventory", "Charge Payment", "Compensate on Failure"]},
+                },
+            )
+            # (d) Fallback visual (brand-new term without visual_spec or >=2 steps)
+            log_vocab.upsert_entry(
+                store,
+                {
+                    "term": "Hexagonal Architecture",
+                    "term_local": "六邊形架構",
+                    "lang": "zh-HK",
+                    "category": "Engineering & Perf",
+                    "spoken_phrase": "核心邏輯同外部資料庫解耦",
+                    "plain_explanation": "透過 Ports & Adapters 隔離核心領域邏輯。",
+                    "demo_type": "before-after",
+                    "demo_config": {"before_text": "Tight DB coupling", "after_text": "Ports and Adapters"},
+                },
+            )
+            log_vocab.sync_outputs(paths, store)
+
+            state_hk = mcp_app_server._build_full_state(paths, lang="zh-HK", include_recipes=True)
+            by_id = {e["id"]: e for e in state_hk["entries"]}
+
+            # Raw term_local preserved untouched, localized.term_local deduped
+            self.assertEqual(by_id["glassmorphism"]["term_local"], "毛玻璃擬態 (Glassmorphism)")
+            self.assertEqual(by_id["glassmorphism"]["localized"]["term_local"], "毛玻璃擬態")
+            self.assertEqual(by_id["glassmorphism"]["localized"]["visual_source"], "builtin")
+            self.assertFalse(by_id["glassmorphism"]["localized"]["has_custom_visual"])
+
+            self.assertEqual(by_id["circuit-breaker"]["term_local"], "熔斷器模式 (Circuit Breaker)")
+            self.assertEqual(by_id["circuit-breaker"]["localized"]["term_local"], "熔斷器模式")
+            self.assertEqual(by_id["circuit-breaker"]["localized"]["visual_source"], "custom")
+            self.assertTrue(by_id["circuit-breaker"]["localized"]["has_custom_visual"])
+
+            self.assertEqual(by_id["saga-choreography"]["localized"]["visual_source"], "custom")
+            self.assertTrue(by_id["saga-choreography"]["localized"]["has_custom_visual"])
+
+            self.assertEqual(by_id["hexagonal-architecture"]["localized"]["visual_source"], "fallback")
+            self.assertFalse(by_id["hexagonal-architecture"]["localized"]["has_custom_visual"])
+
+            spots_by_id = {s["id"]: s for s in state_hk["dna"]["blind_spots"]}
+            if "glassmorphism" in spots_by_id:
+                self.assertEqual(spots_by_id["glassmorphism"]["term_local"], "毛玻璃擬態")
+            if "circuit-breaker" in spots_by_id:
+                self.assertEqual(spots_by_id["circuit-breaker"]["term_local"], "熔斷器模式")
+
+            for rec in state_hk["starter_recipes"]:
+                self.assertNotIn(f"({rec['term']})", rec["term_local"])
+
+    def test_v92_ui_bundles_declarative_visual_engine_autofocus_and_hygiene(self) -> None:
+        import re
+
+        mcp_html_path = REPO_ROOT / "ui" / "mcp_app.html"
+        raw_mcp = mcp_html_path.read_bytes()
+        self.assertFalse(raw_mcp.startswith(b"\xef\xbb\xbf"), "ui/mcp_app.html must not have UTF-8 BOM")
+        self.assertLess(len(raw_mcp), 700 * 1024, f"ui/mcp_app.html ({len(raw_mcp)} B) exceeded 700 KB budget")
+        mcp_text = raw_mcp.decode("utf-8")
+        self.assertNotIn("<script src=", mcp_text.lower())
+        self.assertNotIn('<link rel="stylesheet" href=', mcp_text.lower())
+
+        for marker in (
+            "ui-card",
+            "layout-grid",
+            "flow-diagram",
+            "slider-lab",
+            "metric-compare",
+            "neubrutalism",
+            "vs-uicard",
+            "vs-lgrid",
+            "vs-flow-node",
+            "vs-mcomp",
+            "vis-source-pill",
+            "data-vs-toggle",
+            "data-vs-range",
+            "AI Custom UI Preview",
+            "visModeAiCustom",
+            "toastNewCardPrefix",
+            "stamp-new",
+            "visual_source",
+        ):
+            self.assertIn(marker, mcp_text, f"Missing V9.2 marker {marker!r} in ui/mcp_app.html")
+
+        web_path = REPO_ROOT / "ui" / "index.html"
+        raw_web = web_path.read_bytes()
+        self.assertFalse(raw_web.startswith(b"\xef\xbb\xbf"), "ui/index.html must not have UTF-8 BOM")
+        web_text = raw_web.decode("utf-8")
+        self.assertIsNone(
+            re.search(r"https?://", web_text, re.IGNORECASE),
+            "ui/index.html must contain 0 http:// or https:// URLs",
+        )
+        for web_marker in (
+            "v92NormalizeVisualSpec",
+            "demoVisualSpec",
+            "visual_spec",
+            "ui-card",
+            "layout-grid",
+            "flow-diagram",
+            "slider-lab",
+            "metric-compare",
+            "neubrutalism",
+        ):
+            self.assertIn(web_marker, web_text, f"Missing V9.2 marker {web_marker!r} in ui/index.html")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

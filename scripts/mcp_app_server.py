@@ -19,6 +19,7 @@ import argparse
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import traceback
@@ -181,7 +182,9 @@ _SPECIAL_VISUAL_ID_MAP: dict[str, str] = {
     "blast-radius-scope-guard": "scope-guard",
     "anti-ai-slop": "anti-slop-style",
     "de-ai-ify-anti-slop-audit": "anti-slop-style",
-    "screenshot-to-design-tokens-json": "anti-slop-style",
+    "screenshot-to-design-tokens-json": "design-tokens",
+    "design-tokens": "design-tokens",
+    "dark-mode": "design-tokens",
     "anti-sycophancy-red-team": "anti-sycophancy",
     "visual-hierarchy": "hierarchy",
     "layout-shift": "layout-shift",
@@ -196,19 +199,69 @@ _SPECIAL_VISUAL_ID_MAP: dict[str, str] = {
     "responsive-grid": "responsive-grid",
     "virtual-scrolling": "virtual-list",
     "list-virtualization": "virtual-list",
+    "lazy-loading": "virtual-list",
+    "plan-first-inversion-of-control": "self-verification-gate",
+    "voice-to-spec-socratic-discovery": "self-verification-gate",
+    "autonomous-execution-multi-agent": "tool-calling",
+    "modular-patterns-read-before-edit": "tool-calling",
+    "prompt-chaining": "tool-calling",
+    "ptcf-framework": "system-prompt",
+    "persona-role-prompting": "system-prompt",
+    "negative-constraint": "system-prompt",
+    "meta-prompting": "system-prompt",
+    "zero-shot-prompting": "few-shot-prompting",
+    "idempotency": "idempotency",
+    "streaming-sse": "streaming-sse",
     "rim-lighting": "rim-lighting",
+    "golden-hour-rim-light": "golden-hour-rim-light",
+    "shallow-depth-of-field": "shallow-depth-of-field",
+    "bokeh": "shallow-depth-of-field",
+    "chiaroscuro-lighting": "chiaroscuro-lighting",
+    "rembrandt-lighting": "chiaroscuro-lighting",
     "rule-of-thirds": "rule-of-thirds",
     "biophilic-design": "biophilic-design",
+    "cantilever": "cantilever",
     "brutalism": "brutalism",
+    "fenestration-clerestory": "fenestration-clerestory",
+    "clerestory-window": "fenestration-clerestory",
+    "chamfer-vs-fillet": "chamfer-vs-fillet",
     "reverb-tail": "reverb-tail",
+    "sidechain-compression": "sidechain-compression",
+    "foley-sound-design": "foley-sound-design",
     "cel-shading": "cel-shading",
+    "coyote-time": "coyote-time",
+    "squash-and-stretch": "squash-and-stretch",
+    "unit-economics": "unit-economics",
+    "churn-rate": "churn-rate",
+    "mvp-vertical-slice": "mvp-vertical-slice",
+    "indemnification": "indemnification",
+    "limitation-of-liability": "limitation-of-liability",
+    "value-proposition": "value-proposition",
+    "pas-copywriting": "pas-copywriting",
+    "correlation-vs-causation": "correlation-vs-causation",
+    "confounding-variable": "correlation-vs-causation",
+    "effect-size": "effect-size",
+    "systematic-review": "systematic-review",
+    "progressive-overload": "progressive-overload",
+    "zone-2-cardio": "zone-2-cardio",
+    "rpe-rate-perceived-exertion": "rpe-rate-perceived-exertion",
     "pico": "pico",
     "permissive-vs-copyleft": "oss-license",
     "copyleft-vs-permissive": "oss-license",
+    "oss-license": "oss-license",
     "high-pass-filter": "eq-curve",
+    "eq-curve": "eq-curve",
     "hitstop-freeze-frame": "hitstop",
+    "hitstop": "hitstop",
     "ab-testing-cro": "conversion-funnel",
+    "conversion-funnel": "conversion-funnel",
 }
+
+_KNOWN_BUILTIN_VISUAL_IDS: frozenset[str] = (
+    (log_vocab.SUPPORTED_DEMO_TYPES - {log_vocab.DEFAULT_DEMO_TYPE})
+    | frozenset(_SPECIAL_VISUAL_ID_MAP.keys())
+    | frozenset(_SPECIAL_VISUAL_ID_MAP.values())
+) - {log_vocab.DEFAULT_DEMO_TYPE}
 
 _SPRITE_ALIAS_MAP: dict[str, str] = {
     "delimiter-xml-tags": "xml-tag-boundaries-delimiters",
@@ -1142,6 +1195,96 @@ def _localize_category(raw_category: Any, lang: str, atlas: dict[str, Any] | Non
     return cat
 
 
+def _strip_duplicate_term_suffix(local: str, term: str) -> str:
+    """Strip redundant trailing `(Term)` / `（Term）` (case-insensitive) from `local` when it repeats `term`."""
+    if not isinstance(local, str):
+        return ""
+    clean_local = local.strip()
+    if not clean_local:
+        return ""
+    clean_term = (term.strip() if isinstance(term, str) else "")
+    if not clean_term:
+        return clean_local
+
+    def _norm_token(val: str) -> str:
+        return re.sub(r"[\s\-_]+", " ", val).strip().lower()
+
+    norm_term = _norm_token(clean_term)
+    repeat_candidates: set[str] = {norm_term, re.sub(r"\s+", " ", clean_term).strip().lower()}
+
+    # If `term` itself carries a trailing `(Acronym)` (e.g. `Chain-of-Thought (CoT)`), match base or acronym too
+    if clean_term.endswith((")", "）")):
+        depth = 0
+        t_open = -1
+        for idx in range(len(clean_term) - 1, -1, -1):
+            ch = clean_term[idx]
+            if ch in (")", "）"):
+                depth += 1
+            elif ch in ("(", "（"):
+                depth -= 1
+                if depth == 0:
+                    t_open = idx
+                    break
+        if t_open > 0:
+            t_base = _norm_token(clean_term[:t_open])
+            t_abbr = _norm_token(clean_term[t_open + 1 : -1])
+            if t_base:
+                repeat_candidates.add(t_base)
+            if t_abbr:
+                repeat_candidates.add(t_abbr)
+
+    # Also match multi-part compound segments split by `&` or `/` (e.g. `Plan-First` in `Plan-First & Inversion of Control`)
+    for seg in re.split(r"\s*[&/]\s*", clean_term):
+        norm_seg = _norm_token(seg)
+        if len(norm_seg) >= 3:
+            repeat_candidates.add(norm_seg)
+
+    cur = clean_local
+    for _ in range(2):
+        if not cur.endswith((")", "）")):
+            break
+        depth = 0
+        open_idx = -1
+        for idx in range(len(cur) - 1, -1, -1):
+            ch = cur[idx]
+            if ch in (")", "）"):
+                depth += 1
+            elif ch in ("(", "（"):
+                depth -= 1
+                if depth == 0:
+                    open_idx = idx
+                    break
+        if open_idx <= 0:
+            break
+        prefix = cur[:open_idx].rstrip()
+        inner = cur[open_idx + 1 : -1].strip()
+        if not prefix or not inner:
+            break
+        if _norm_token(inner) in repeat_candidates or re.sub(r"\s+", " ", inner).strip().lower() in repeat_candidates:
+            cur = prefix
+        else:
+            break
+    return cur
+
+
+def _is_builtin_visual_id(
+    visual_id: str,
+    atlas_lookup: dict[str, dict[str, Any]] | None = None,
+) -> bool:
+    vid = str(visual_id or "").strip().lower()
+    if not vid or vid == log_vocab.DEFAULT_DEMO_TYPE:
+        return False
+    if vid in _KNOWN_BUILTIN_VISUAL_IDS:
+        return True
+    if atlas_lookup:
+        if vid in atlas_lookup:
+            return True
+        for t_obj in atlas_lookup.values():
+            if str(t_obj.get("visual_id") or "").strip().lower() == vid:
+                return True
+    return False
+
+
 def _resolve_visual_id(
     entry: dict[str, Any],
     atlas_lookup: dict[str, dict[str, Any]] | None = None,
@@ -1399,14 +1542,41 @@ def _localize_entry_for_lang(
             raw_when if log_vocab._is_text_script_compatible_for_lang(raw_when, effective_lang) else ""
         )
 
+    loc_term_local = _strip_duplicate_term_suffix(loc_term_local, raw_term)
+    raw_term_local_dedup = _strip_duplicate_term_suffix(raw_term_local, raw_term)
+
     is_localized = bool(
-        (raw_term_local and loc_term_local != raw_term_local)
+        (raw_term_local_dedup and loc_term_local != raw_term_local_dedup)
         or (raw_spoken and loc_spoken != raw_spoken)
         or (raw_explanation and loc_explanation != raw_explanation)
         or (raw_prompt and loc_prompt != raw_prompt)
         or (raw_when and loc_when != raw_when)
         or (orig_lang and orig_lang != effective_lang and bool(cat_local or cat_spoken or cat_explanation or cat_prompt))
     )
+
+    demo_cfg = entry.get("demo_config") if isinstance(entry.get("demo_config"), dict) else {}
+    has_visual_spec = log_vocab._sanitize_visual_spec(demo_cfg.get("visual_spec")) is not None
+    raw_steps = demo_cfg.get("steps")
+    steps_count = (
+        sum(
+            1
+            for item in raw_steps
+            if (isinstance(item, str) and item.strip())
+            or (isinstance(item, dict) and str(item.get("label") or item.get("text") or "").strip())
+        )
+        if isinstance(raw_steps, list)
+        else 0
+    )
+    has_steps_visual = steps_count >= 2
+    has_custom_visual = bool(has_visual_spec or has_steps_visual)
+    if has_visual_spec:
+        visual_source = "custom"
+    elif _is_builtin_visual_id(visual_id, atlas_lookup):
+        visual_source = "builtin"
+    elif has_steps_visual:
+        visual_source = "custom"
+    else:
+        visual_source = "fallback"
 
     out = dict(entry)
     out["localized"] = {
@@ -1418,6 +1588,8 @@ def _localize_entry_for_lang(
         "when_to_use": loc_when,
         "category_local": category_local,
         "visual_id": visual_id,
+        "has_custom_visual": has_custom_visual,
+        "visual_source": visual_source,
         "is_localized": is_localized,
         "orig_lang": orig_lang,
     }
@@ -1460,6 +1632,7 @@ def _starter_recipes_payload(lang: str) -> list[dict[str, Any]]:
             explanation = str((pb.get("tldr") if (has_pb and matches_pb) else "") or rec.get("why_it_matters") or "")
             when_to_use = str((pb.get("when_to_use") if (has_pb and matches_pb) else "") or rec.get("when_to_use") or "")
 
+        term_local = _strip_duplicate_term_suffix(term_local, term)
         visual_id = _resolve_visual_id({"id": cid, "term": term, "demo_type": demo_type}, atlas_lookup)
         items.append(
             {
@@ -1553,16 +1726,18 @@ def _build_full_state(
         sid = str(s_copy.get("id") or "")
         loc_entry = localized_by_id.get(sid)
         loc_meta = loc_entry.get("localized") if isinstance(loc_entry, dict) else None
+        spot_term = str(s_copy.get("term") or "")
         if isinstance(loc_meta, dict):
-            s_copy["term_local"] = str(loc_meta.get("term_local") or "")
+            s_copy["term_local"] = _strip_duplicate_term_suffix(str(loc_meta.get("term_local") or ""), spot_term)
             s_copy["category_local"] = str(loc_meta.get("category_local") or _localize_category(s_copy.get("category"), effective_lang, atlas))
             s_copy["visual_id"] = str(loc_meta.get("visual_id") or "")
         else:
-            s_copy["term_local"] = (
+            raw_spot_local = (
                 str(s_copy.get("term_local") or "")
-                if log_vocab._is_term_local_valid_for_lang(s_copy.get("term_local"), effective_lang, str(s_copy.get("term") or ""))
+                if log_vocab._is_term_local_valid_for_lang(s_copy.get("term_local"), effective_lang, spot_term)
                 else ""
             )
+            s_copy["term_local"] = _strip_duplicate_term_suffix(raw_spot_local, spot_term)
             s_copy["category_local"] = _localize_category(s_copy.get("category"), effective_lang, atlas)
         dna_blind_spots.append(s_copy)
 
