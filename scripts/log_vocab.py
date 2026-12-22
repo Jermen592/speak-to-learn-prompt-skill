@@ -958,7 +958,24 @@ _VALID_ATLAS_GROUPS: frozenset[str] = frozenset({"all", "tech", "creative", "pro
 
 def _normalize_atlas_lang(lang: str | None) -> str:
     raw = str(lang or "en").strip()
-    return _RECIPE_LOCALE_ALIASES.get(raw.lower(), "en")
+    if not raw:
+        return "en"
+    low = raw.lower().replace("_", "-")
+    if low in _RECIPE_LOCALE_ALIASES:
+        return _RECIPE_LOCALE_ALIASES[low]
+    if low in ("zh-tw", "zh-hant", "yue", "yue-hk") or low.startswith(("zh-hk-", "zh-tw-", "zh-hant-", "yue-")):
+        return "zh-HK"
+    if low in ("zh-sg", "zh-hans", "zh") or low.startswith(("zh-cn-", "zh-sg-", "zh-hans-")):
+        return "zh-CN"
+    if low.startswith("ja"):
+        return "ja"
+    if low.startswith("ko"):
+        return "ko"
+    if low.startswith("es"):
+        return "es"
+    if low.startswith("en"):
+        return "en"
+    return "en"
 
 
 def load_field_atlas(path: Path | None = None) -> dict[str, Any]:
@@ -1069,6 +1086,29 @@ def build_field_discovery_prompt(field_or_cue: str, lang: str = "en") -> str:
     return templates.get(norm_lang, templates["en"])
 
 
+_CANTONESE_MARKER_CHARS: frozenset[str] = frozenset("嘅唔啲喺咁咗佢咩畀諗撳碌嚿睇嗰嚟俾咪晒冇搵揀攞")
+
+
+def _has_cjk_kana_hangul_chars(text: Any) -> bool:
+    for ch in str(text or ""):
+        code = ord(ch)
+        if 0x3040 <= code <= 0x30FF or 0x3400 <= code <= 0x9FFF or 0xAC00 <= code <= 0xD7AF:
+            return True
+    return False
+
+
+def _has_kana_chars(text: Any) -> bool:
+    return any(0x3040 <= ord(ch) <= 0x30FF for ch in str(text or ""))
+
+
+def _has_hangul_chars(text: Any) -> bool:
+    return any(0xAC00 <= ord(ch) <= 0xD7AF for ch in str(text or ""))
+
+
+def _has_cjk_ideograph_chars(text: Any) -> bool:
+    return any(0x3400 <= ord(ch) <= 0x9FFF for ch in str(text or ""))
+
+
 def _field_matches_query(field: dict[str, Any], needle: str) -> bool:
     if not needle:
         return True
@@ -1082,13 +1122,117 @@ def _field_matches_query(field: dict[str, Any], needle: str) -> bool:
         seq = field.get(key)
         if isinstance(seq, list):
             haystack_parts.extend(str(item) for item in seq)
+    cues_i18n = field.get("cues_i18n")
+    if isinstance(cues_i18n, dict):
+        for seq in cues_i18n.values():
+            if isinstance(seq, list):
+                haystack_parts.extend(str(item) for item in seq)
     terms = field.get("terms")
     if isinstance(terms, list):
         for t in terms:
             if isinstance(t, dict):
-                for tk in ("id", "term", "local", "cue", "prompt", "prompt_zh", "why", "rarity"):
+                for tk in ("id", "visual_id", "term", "local", "cue", "prompt", "prompt_zh", "why", "rarity"):
                     haystack_parts.append(str(t.get(tk) or ""))
+                for mk in ("local_i18n", "cue_i18n", "prompt_i18n", "why_i18n"):
+                    mobj = t.get(mk)
+                    if isinstance(mobj, dict):
+                        haystack_parts.extend(str(v) for v in mobj.values())
     return needle in " ".join(haystack_parts).lower()
+
+
+def _localize_atlas_term(term_obj: dict[str, Any], norm_lang: str) -> dict[str, Any]:
+    out = dict(term_obj)
+    tid = str(out.get("id") or "").strip()
+    out["visual_id"] = str(out.get("visual_id") or tid or DEFAULT_DEMO_TYPE).strip()
+    term_en = str(out.get("term") or "").strip()
+
+    local_map = term_obj.get("local_i18n")
+    if isinstance(local_map, dict) and norm_lang in local_map:
+        out["local"] = str(local_map.get(norm_lang) or "").strip()
+    elif norm_lang in ("en", "es"):
+        raw_loc = str(out.get("local") or "").strip()
+        if _has_cjk_kana_hangul_chars(raw_loc) or raw_loc.lower() == term_en.lower():
+            out["local"] = ""
+
+    cue_map = term_obj.get("cue_i18n")
+    if isinstance(cue_map, dict):
+        out["cue"] = str(cue_map.get(norm_lang) or cue_map.get("en") or out.get("cue") or "").strip()
+
+    prompt_map = term_obj.get("prompt_i18n")
+    if isinstance(prompt_map, dict):
+        out["prompt"] = str(prompt_map.get(norm_lang) or prompt_map.get("en") or out.get("prompt") or "").strip()
+    elif norm_lang == "zh-HK" and out.get("prompt_zh"):
+        out["prompt"] = str(out["prompt_zh"]).strip()
+
+    why_map = term_obj.get("why_i18n")
+    if isinstance(why_map, dict):
+        out["why"] = str(why_map.get(norm_lang) or why_map.get("en") or out.get("why") or "").strip()
+
+    return out
+
+
+def _localize_atlas_field(field: dict[str, Any], norm_lang: str) -> dict[str, Any]:
+    out_field = dict(field)
+    cues_i18n = field.get("cues_i18n")
+    if isinstance(cues_i18n, dict):
+        lang_cues = cues_i18n.get(norm_lang)
+        if not isinstance(lang_cues, list) or not lang_cues:
+            lang_cues = cues_i18n.get("en")
+        if isinstance(lang_cues, list) and lang_cues:
+            out_field["cues"] = [str(item) for item in lang_cues]
+
+    raw_terms = field.get("terms")
+    if isinstance(raw_terms, list):
+        out_field["terms"] = [
+            _localize_atlas_term(t, norm_lang) if isinstance(t, dict) else t
+            for t in raw_terms
+        ]
+    return out_field
+
+
+def _localize_jargon_row(row: dict[str, str], norm_lang: str) -> dict[str, str]:
+    out = dict(row)
+    raw_term = str(out.get("term") or "").strip()
+    cands: list[str] = []
+    if raw_term:
+        try:
+            cands.append(slugify(raw_term))
+        except ValueError:
+            pass
+        if "(" in raw_term:
+            base_part = raw_term.split("(", 1)[0].strip()
+            if base_part:
+                try:
+                    cands.append(slugify(base_part))
+                except ValueError:
+                    pass
+    dt = str(out.get("demo_type") or "").strip()
+    if dt and dt != DEFAULT_DEMO_TYPE:
+        cands.append(dt)
+
+    resolved = _lookup_known_concept_i18n(cands, norm_lang)
+    if norm_lang == "en":
+        out["local"] = ""
+    elif resolved.get("local"):
+        out["local"] = resolved["local"]
+    elif norm_lang != "zh-HK":
+        out["local"] = ""
+
+    if resolved.get("cue"):
+        out["cue"] = resolved["cue"]
+    elif norm_lang != "zh-HK":
+        raw_cue = str(out.get("cue") or "")
+        if " / " in raw_cue:
+            parts = [p.strip().strip('"') for p in raw_cue.split(" / ") if p.strip()]
+            ascii_parts = [p for p in parts if not (_CANTONESE_MARKER_CHARS & set(p)) and not _has_cjk_kana_hangul_chars(p)]
+            if ascii_parts:
+                out["cue"] = ascii_parts[0]
+
+    if resolved.get("prompt"):
+        out["prompt"] = resolved["prompt"]
+    if resolved.get("why"):
+        out["why"] = resolved["why"]
+    return out
 
 
 def search_field_atlas(query: str = "", group: str = "all", lang: str = "en") -> dict[str, Any]:
@@ -1102,7 +1246,7 @@ def search_field_atlas(query: str = "", group: str = "all", lang: str = "en") ->
     atlas = load_field_atlas()
     all_fields = atlas.get("fields") if isinstance(atlas.get("fields"), list) else []
     filtered_fields = [
-        f
+        _localize_atlas_field(f, norm_lang)
         for f in all_fields
         if isinstance(f, dict)
         and (norm_group == "all" or str(f.get("group") or "").lower() == norm_group)
@@ -1114,7 +1258,7 @@ def search_field_atlas(query: str = "", group: str = "all", lang: str = "en") ->
         for row in _load_domain_jargon_rows():
             joined = " ".join(row.values()).lower()
             if needle in joined:
-                jargon_matches.append(row)
+                jargon_matches.append(_localize_jargon_row(row, norm_lang))
                 if len(jargon_matches) >= 24:
                     break
 
@@ -1614,7 +1758,285 @@ def delete_combo(store: dict[str, Any], combo_id: str) -> bool:
     return True
 
 
-def _build_composer_catalog(entries: list[dict[str, Any]]) -> dict[str, dict[str, str]]:
+_COMPOSER_EXTRA_I18N: dict[str, dict[str, dict[str, str]]] = {
+    "minimal-diff-surgical-edit": {
+        "en": {
+            "local": "",
+            "cue": "change only the broken lines with zero unrelated reformatting",
+            "prompt": "Apply a Minimal Diff / Surgical Edit: touch only the lines needed to fix the target behavior and preserve all surrounding formatting and exports.",
+            "why": "Keeps code reviews tight and eliminates accidental regressions in working modules.",
+            "visual_id": "minimal-diff",
+        },
+        "zh-HK": {
+            "local": "最小差異／外科手術式修改",
+            "cue": "淨係改壞咗嗰幾行，唔好順手重排其他正常代碼",
+            "prompt": "套用最小差異修改（Minimal Diff / Surgical Edit）：只改動修復目標問題所需嘅最少行數，保留周圍原有排版同匯出介面。",
+            "why": "令 Code Review 一目了然，杜絕順手改壞無關功能。",
+            "visual_id": "minimal-diff",
+        },
+        "zh-CN": {
+            "local": "最小差异／外科手术式修改",
+            "cue": "只改动出问题的那几行，不要顺手重排其他正常代码",
+            "prompt": "采用最小差异修改（Minimal Diff / Surgical Edit）：仅修改修复目标行为所需的最少代码行，保留周围原有格式与导出接口。",
+            "why": "让代码审查清晰聚焦，避免顺手改动引发无关回归问题。",
+            "visual_id": "minimal-diff",
+        },
+        "ja": {
+            "local": "最小差分・外科的修正",
+            "cue": "不具合のある行だけをピンポイントで直し、周辺の整形や別処理は触らない",
+            "prompt": "Minimal Diff / Surgical Edit を徹底し、対象箇所の修正に必要な最小限の行だけを変更して周囲のフォーマットや公開APIを維持してください。",
+            "why": "差分レビューを明快に保ち、既存コードへの思わぬ副作用を防ぎます。",
+            "visual_id": "minimal-diff",
+        },
+        "ko": {
+            "local": "최소 변경 · 외과수술식 수정",
+            "cue": "문제가 되는 줄만 정확히 고치고 주변 포맷이나 다른 코드는 건드리지 않기",
+            "prompt": "Minimal Diff / Surgical Edit 원칙에 따라 목표 동작 수정에 꼭 필요한 최소 줄만 변경하고 주변 포맷과 기존 인터페이스는 그대로 보존하세요.",
+            "why": "코드 리뷰 범위를 명확히 유지하고 멀쩡한 모듈이 깨지는 부작용을 막습니다.",
+            "visual_id": "minimal-diff",
+        },
+        "es": {
+            "local": "Parche mínimo quirúrgico",
+            "cue": "modificar únicamente las líneas necesarias sin reformatear código ajeno",
+            "prompt": "Aplica Minimal Diff / Surgical Edit: modifica solo las líneas estrictamente necesarias y conserva intacto el formato y las exportaciones existentes.",
+            "why": "Mantiene revisiones limpias y evita regresiones accidentales en módulos que ya funcionan.",
+            "visual_id": "minimal-diff",
+        },
+    },
+    "self-verification-gate": {
+        "en": {
+            "local": "",
+            "cue": "run the real test suite and show observed output before saying done",
+            "prompt": "Enforce a Self-Verification Gate: run the relevant test suite after your final edit and report the directly observed exit code and output before claiming completion.",
+            "why": "Catches syntax errors, broken imports, and failing edge cases before code reaches the user.",
+            "visual_id": "self-verification-gate",
+        },
+        "zh-HK": {
+            "local": "自我驗證閘門",
+            "cue": "改完之後自己跑一次真實測試，貼出通過結果先好話搞掂",
+            "prompt": "執行自我驗證閘門（Self-Verification Gate）：完成最後修改後必須實際跑一次相關單元測試，並貼出真實觀察到嘅結果先可報稱完成。",
+            "why": "喺交貨前即時捉出語法錯誤、漏 import 同邊界測試失敗。",
+            "visual_id": "self-verification-gate",
+        },
+        "zh-CN": {
+            "local": "自我验证闸门",
+            "cue": "改完后必须亲自跑一遍真实测试，看到通过输出再汇报完成",
+            "prompt": "严格执行自我验证闸门（Self-Verification Gate）：在最终修改后实际运行相关测试命令，并附上真实观察到的退出码与输出后再报告完成。",
+            "why": "在交付前提前拦截语法错误、导入缺失与边界回归故障。",
+            "visual_id": "self-verification-gate",
+        },
+        "ja": {
+            "local": "自己検証ゲート",
+            "cue": "編集後に実際のテストを実行し、成功出力を確認してから完了と報告する",
+            "prompt": "Self-Verification Gate を設け、最終編集後に関連テストを実際に実行し、観測された終了コードと出力を示してから完了と報告してください。",
+            "why": "構文エラーやインポート漏れ、境界ケースの失敗を報告前に確実に検出できます。",
+            "visual_id": "self-verification-gate",
+        },
+        "ko": {
+            "local": "자체 검증 게이트",
+            "cue": "수정 후 실제 테스트를 직접 실행해 통과 출력을 확인한 뒤 완료 보고하기",
+            "prompt": "Self-Verification Gate를 적용해 최종 수정 후 관련 테스트 스위트를 직접 실행하고, 실제 종료 코드와 출력을 확인한 뒤 완료를 보고하세요.",
+            "why": "구문 오류나 누락된 임포트, 엣지 케이스 실패를 사용자에게 전달하기 전에 미리 잡아냅니다.",
+            "visual_id": "self-verification-gate",
+        },
+        "es": {
+            "local": "Compuerta de autoverificación",
+            "cue": "ejecutar las pruebas reales y mostrar el resultado antes de darlo por terminado",
+            "prompt": "Aplica un Self-Verification Gate: ejecuta la suite de pruebas correspondiente tras la edición final y muestra el código de salida real antes de confirmar.",
+            "why": "Detecta errores de sintaxis, importaciones rotas y fallos límite antes de entregar el cambio.",
+            "visual_id": "self-verification-gate",
+        },
+    },
+}
+
+_COMPOSER_CONCEPT_ALIASES: dict[str, str] = {
+    "blast-radius-scope-guard": "scope-guard",
+    "surgical-minimal-diff-no-truncation": "scope-guard",
+    "minimal-diff": "minimal-diff-surgical-edit",
+    "surgical-edit": "minimal-diff-surgical-edit",
+    "anti-ai-slop": "anti-slop-style",
+    "de-ai-ify-anti-slop-audit": "anti-slop-style",
+    "anti-sycophancy-red-team": "anti-sycophancy",
+    "visual-hierarchy": "hierarchy",
+    "xml-tag-boundaries-delimiters": "xml-tag-boundaries",
+    "xml-isolation-prefill": "xml-tag-boundaries",
+    "delimiter-xml-tags": "xml-tag-boundaries",
+    "delimiter": "xml-tag-boundaries",
+    "delimiters": "xml-tag-boundaries",
+    "chain-of-thought-cot": "chain-of-thought",
+    "rag-retrieval-augmented-generation": "rag",
+    "retrieval-augmented-generation": "rag",
+    "list-virtualization": "virtual-list",
+    "list-virtualization-windowing": "virtual-list",
+    "virtual-scrolling": "virtual-list",
+    "cumulative-layout-shift": "masonry-vs-grid",
+    "cumulative-layout-shift-cls": "masonry-vs-grid",
+    "layout-shift": "masonry-vs-grid",
+}
+
+
+def _load_sprite_known_i18n_safe() -> dict[str, Any]:
+    try:
+        import desktop_sprite  # type: ignore[import-not-found]
+
+        known = getattr(desktop_sprite, "SPRITE_KNOWN_I18N", None)
+        return known if isinstance(known, dict) else {}
+    except Exception:
+        return {}
+
+
+def _is_text_script_compatible_for_lang(text: Any, norm_lang: str) -> bool:
+    val = str(text or "").strip()
+    if not val:
+        return False
+    if norm_lang != "zh-HK" and (_CANTONESE_MARKER_CHARS & set(val)):
+        return False
+    if norm_lang in ("en", "es"):
+        return not _has_cjk_kana_hangul_chars(val)
+    if norm_lang == "ko":
+        return _has_hangul_chars(val) and not _has_cjk_ideograph_chars(val) and not _has_kana_chars(val)
+    if norm_lang == "ja":
+        return not _has_hangul_chars(val)
+    if norm_lang in ("zh-HK", "zh-CN"):
+        return not _has_hangul_chars(val) and not _has_kana_chars(val)
+    return True
+
+
+def _is_term_local_valid_for_lang(local_val: Any, norm_lang: str, canonical_term: str = "") -> bool:
+    val = str(local_val or "").strip()
+    if not val:
+        return False
+    if canonical_term and val.lower() == canonical_term.strip().lower():
+        return False
+    return _is_text_script_compatible_for_lang(val, norm_lang)
+
+
+def _infer_entry_orig_lang(entry: dict[str, Any]) -> str:
+    raw_lang = str(entry.get("lang") or "").strip()
+    if raw_lang and _is_recognized_coach_lang(raw_lang):
+        return _normalize_coach_lang(raw_lang)
+    sample = " ".join(
+        str(entry.get(k) or "")
+        for k in ("term_local", "term_zh", "spoken_phrase", "plain_explanation", "prompt_upgrade")
+    ).strip()
+    if not sample:
+        return ""
+    if _CANTONESE_MARKER_CHARS & set(sample):
+        return "zh-HK"
+    if _has_hangul_chars(sample):
+        return "ko"
+    if _has_kana_chars(sample):
+        return "ja"
+    if _has_cjk_ideograph_chars(sample):
+        return "zh-CN"
+    return "en"
+
+
+def _lookup_known_concept_i18n(candidates: list[str], norm_lang: str) -> dict[str, str]:
+    expanded: list[str] = []
+    seen: set[str] = set()
+    for raw in candidates:
+        c = str(raw or "").strip().lower()
+        if not c:
+            continue
+        for variant in (c, _COMPOSER_CONCEPT_ALIASES.get(c, ""), DEMO_ALIASES.get(c, "")):
+            if variant and variant != DEFAULT_DEMO_TYPE and variant not in seen:
+                seen.add(variant)
+                expanded.append(variant)
+
+    if not expanded:
+        return {}
+
+    # 1. Field Atlas 36 terms (6 languages + visual_id)
+    atlas = load_field_atlas()
+    for field in atlas.get("fields", []):
+        if not isinstance(field, dict):
+            continue
+        for t in field.get("terms", []):
+            if not isinstance(t, dict):
+                continue
+            tid = str(t.get("id") or "").strip().lower()
+            tslug = ""
+            try:
+                tslug = slugify(str(t.get("term") or ""))
+            except ValueError:
+                tslug = ""
+            if tid in seen or (tslug and tslug in seen):
+                loc_t = _localize_atlas_term(t, norm_lang)
+                return {
+                    "local": "" if norm_lang == "en" else str(loc_t.get("local") or ""),
+                    "cue": str(loc_t.get("cue") or ""),
+                    "prompt": str(loc_t.get("prompt") or ""),
+                    "why": str(loc_t.get("why") or ""),
+                    "visual_id": str(loc_t.get("visual_id") or tid or DEFAULT_DEMO_TYPE),
+                }
+
+    # 2. Extra composer / starter-combo terms (6 languages)
+    for key in expanded:
+        if key in _COMPOSER_EXTRA_I18N:
+            pack = _COMPOSER_EXTRA_I18N[key].get(norm_lang) or _COMPOSER_EXTRA_I18N[key].get("en") or {}
+            return {
+                "local": "" if norm_lang == "en" else str(pack.get("local") or ""),
+                "cue": str(pack.get("cue") or ""),
+                "prompt": str(pack.get("prompt") or ""),
+                "why": str(pack.get("why") or ""),
+                "visual_id": str(pack.get("visual_id") or key),
+            }
+
+    # 3. desktop_sprite.SPRITE_KNOWN_I18N (41 concepts x 6 languages)
+    sprite_known = _load_sprite_known_i18n_safe()
+    sprite_key_map = {"xml-tag-boundaries": "xml-tag-boundaries-delimiters"}
+    for key in expanded:
+        sk = sprite_key_map.get(key, key)
+        if sk in sprite_known and isinstance(sprite_known[sk], dict):
+            sp = sprite_known[sk].get(norm_lang)
+            if isinstance(sp, dict):
+                raw_loc = "" if norm_lang == "en" else str(sp.get("term_local") or "").strip()
+                return {
+                    "local": raw_loc,
+                    "cue": str(sp.get("spoken_phrase") or "").strip(),
+                    "prompt": str(sp.get("prompt_upgrade") or "").strip(),
+                    "why": str(sp.get("plain_explanation") or "").strip(),
+                    "visual_id": key,
+                }
+
+    # 4. obsidian-playbooks.json (31 specific concepts x 6 languages)
+    try:
+        playbooks = load_obsidian_playbooks()
+    except Exception:
+        playbooks = {}
+    concepts = playbooks.get("concepts") if isinstance(playbooks.get("concepts"), dict) else {}
+    for key in expanded:
+        pb_key = _BUILTIN_PLAYBOOK_ALIASES.get(key, key)
+        if pb_key != DEFAULT_DEMO_TYPE and pb_key in concepts and isinstance(concepts[pb_key], dict):
+            pb_loc = concepts[pb_key].get(norm_lang)
+            if isinstance(pb_loc, dict):
+                raw_loc = "" if norm_lang == "en" else str(pb_loc.get("local_term") or "").strip()
+                return {
+                    "local": raw_loc,
+                    "cue": str(pb_loc.get("spoken_example") or "").strip(),
+                    "prompt": str(pb_loc.get("voice_prompt") or "").strip(),
+                    "why": str(pb_loc.get("tldr") or "").strip(),
+                    "visual_id": pb_key,
+                }
+
+    return {}
+
+
+def _localized_apply_fallback(term: str, norm_lang: str) -> str:
+    templates = {
+        "en": f"Apply {term}.",
+        "zh-HK": f"請套用 {term} 原則。",
+        "zh-CN": f"请应用 {term} 原则。",
+        "ja": f"{term} の原則を適用してください。",
+        "ko": f"{term} 원칙을 적용하세요.",
+        "es": f"Aplica {term}.",
+    }
+    return templates.get(norm_lang, templates["en"])
+
+
+def _build_composer_catalog(entries: list[dict[str, Any]], lang: str = "en") -> dict[str, dict[str, str]]:
+    norm_lang = _normalize_atlas_lang(lang)
     catalog: dict[str, dict[str, str]] = {}
 
     # 1. Domain jargon rows (lowest priority)
@@ -1624,16 +2046,7 @@ def _build_composer_catalog(entries: list[dict[str, Any]]) -> dict[str, dict[str
             rid = slugify(raw_term)
         except ValueError:
             continue
-        item_jargon = {
-            "id": rid,
-            "term": raw_term,
-            "local": str(row.get("local") or ""),
-            "prompt": str(row.get("prompt") or ""),
-            "prompt_zh": "",
-            "why": str(row.get("why") or ""),
-            "source": "jargon",
-        }
-        catalog[rid] = item_jargon
+        base_slug = ""
         if "(" in raw_term:
             base_part = raw_term.split("(", 1)[0].strip()
             if base_part:
@@ -1641,8 +2054,30 @@ def _build_composer_catalog(entries: list[dict[str, Any]]) -> dict[str, dict[str
                     base_slug = slugify(base_part)
                 except ValueError:
                     base_slug = ""
-                if base_slug and base_slug not in catalog:
-                    catalog[base_slug] = dict(item_jargon, id=base_slug)
+        dt = str(row.get("demo_type") or "").strip()
+        cands = [c for c in (rid, base_slug, dt if dt != DEFAULT_DEMO_TYPE else "") if c]
+        known = _lookup_known_concept_i18n(cands, norm_lang)
+        loc_name = ""
+        if norm_lang == "zh-HK":
+            loc_name = str(known.get("local") or row.get("local") or "").strip()
+        elif norm_lang != "en":
+            cand_loc = str(known.get("local") or "").strip()
+            if _is_term_local_valid_for_lang(cand_loc, norm_lang, raw_term):
+                loc_name = cand_loc
+
+        item_jargon = {
+            "id": rid,
+            "term": raw_term,
+            "local": loc_name,
+            "prompt": str(known.get("prompt") or row.get("prompt") or ""),
+            "prompt_zh": "",
+            "why": str(known.get("why") or row.get("why") or ""),
+            "visual_id": str(known.get("visual_id") or (dt if dt and dt != DEFAULT_DEMO_TYPE else rid)),
+            "source": "jargon",
+        }
+        catalog[rid] = item_jargon
+        if base_slug and base_slug not in catalog:
+            catalog[base_slug] = dict(item_jargon, id=base_slug)
 
     # 2. Field Atlas directory terms
     atlas = load_field_atlas()
@@ -1655,13 +2090,19 @@ def _build_composer_catalog(entries: list[dict[str, Any]]) -> dict[str, dict[str
             tid = str(t.get("id") or "").strip()
             if not tid:
                 continue
+            loc_t = _localize_atlas_term(t, norm_lang)
+            term_name = str(loc_t.get("term") or tid)
+            cand_loc = "" if norm_lang == "en" else str(loc_t.get("local") or "").strip()
+            if cand_loc and not _is_term_local_valid_for_lang(cand_loc, norm_lang, term_name):
+                cand_loc = ""
             catalog[tid] = {
                 "id": tid,
-                "term": str(t.get("term") or tid),
-                "local": str(t.get("local") or ""),
-                "prompt": str(t.get("prompt") or ""),
+                "term": term_name,
+                "local": cand_loc,
+                "prompt": str(loc_t.get("prompt") or ""),
                 "prompt_zh": str(t.get("prompt_zh") or ""),
-                "why": str(t.get("why") or ""),
+                "why": str(loc_t.get("why") or ""),
+                "visual_id": str(loc_t.get("visual_id") or tid),
                 "source": "atlas",
             }
 
@@ -1670,17 +2111,23 @@ def _build_composer_catalog(entries: list[dict[str, Any]]) -> dict[str, dict[str
         rid = str(rec.get("id") or "").strip()
         if not rid:
             continue
+        term_name = str(rec.get("term") or rid)
+        dt = str(rec.get("demo_type") or "").strip()
+        known = _lookup_known_concept_i18n([rid, dt if dt != DEFAULT_DEMO_TYPE else ""], norm_lang)
+        cand_loc = "" if norm_lang == "en" else str(known.get("local") or "").strip()
+        if cand_loc and not _is_term_local_valid_for_lang(cand_loc, norm_lang, term_name):
+            cand_loc = ""
         item = {
             "id": rid,
-            "term": str(rec.get("term") or rid),
-            "local": "",
-            "prompt": str(rec.get("prompt_upgrade") or ""),
+            "term": term_name,
+            "local": cand_loc,
+            "prompt": str(known.get("prompt") or rec.get("prompt_upgrade") or ""),
             "prompt_zh": "",
-            "why": str(rec.get("why_it_matters") or ""),
+            "why": str(known.get("why") or rec.get("why_it_matters") or ""),
+            "visual_id": str(known.get("visual_id") or (dt if dt and dt != DEFAULT_DEMO_TYPE else rid)),
             "source": "recipe",
         }
         catalog[rid] = item
-        dt = str(rec.get("demo_type") or "").strip()
         if dt and dt != DEFAULT_DEMO_TYPE and dt not in catalog:
             catalog[dt] = dict(item, id=dt)
 
@@ -1691,13 +2138,56 @@ def _build_composer_catalog(entries: list[dict[str, Any]]) -> dict[str, dict[str
         eid = str(e.get("id") or "").strip()
         if not eid:
             continue
+        term_name = str(e.get("term") or eid)
+        tslug = ""
+        try:
+            tslug = slugify(term_name)
+        except ValueError:
+            tslug = ""
+        dt = str(e.get("demo_type") or "").strip()
+        known = _lookup_known_concept_i18n([eid, tslug, dt if dt != DEFAULT_DEMO_TYPE else ""], norm_lang)
+        orig_lang = _infer_entry_orig_lang(e)
+
+        raw_entry_local = str(e.get("term_local") or e.get("term_zh") or "").strip()
+        resolved_local = ""
+        if orig_lang == norm_lang and _is_term_local_valid_for_lang(raw_entry_local, norm_lang, term_name):
+            resolved_local = raw_entry_local
+        elif norm_lang != "en":
+            cand_loc = str(known.get("local") or "").strip()
+            if _is_term_local_valid_for_lang(cand_loc, norm_lang, term_name):
+                resolved_local = cand_loc
+
+        raw_prompt = str(e.get("prompt_upgrade") or "").strip()
+        raw_why = str(e.get("plain_explanation") or "").strip()
+        resolved_prompt = ""
+        if orig_lang == norm_lang and raw_prompt and _is_text_script_compatible_for_lang(raw_prompt, norm_lang):
+            if norm_lang in ("zh-HK", "zh-CN", "ja", "ko") and not _has_cjk_kana_hangul_chars(raw_prompt) and known.get("prompt"):
+                resolved_prompt = known["prompt"]
+            else:
+                resolved_prompt = raw_prompt
+        elif known.get("prompt"):
+            resolved_prompt = known["prompt"]
+        elif orig_lang == norm_lang and raw_why and _is_text_script_compatible_for_lang(raw_why, norm_lang):
+            resolved_prompt = raw_why
+        elif raw_prompt and _is_text_script_compatible_for_lang(raw_prompt, norm_lang):
+            resolved_prompt = raw_prompt
+
+        resolved_why = ""
+        if orig_lang == norm_lang and raw_why and _is_text_script_compatible_for_lang(raw_why, norm_lang):
+            resolved_why = raw_why
+        elif known.get("why"):
+            resolved_why = known["why"]
+        elif raw_why and _is_text_script_compatible_for_lang(raw_why, norm_lang):
+            resolved_why = raw_why
+
         catalog[eid] = {
             "id": eid,
-            "term": str(e.get("term") or eid),
-            "local": str(e.get("term_local") or e.get("term_zh") or ""),
-            "prompt": str(e.get("prompt_upgrade") or ""),
-            "prompt_zh": str(e.get("prompt_upgrade") or "") if str(e.get("lang") or "").startswith("zh") else "",
-            "why": str(e.get("plain_explanation") or ""),
+            "term": term_name,
+            "local": resolved_local,
+            "prompt": resolved_prompt,
+            "prompt_zh": raw_prompt if orig_lang == "zh-HK" else "",
+            "why": resolved_why,
+            "visual_id": str(known.get("visual_id") or (dt if dt and dt != DEFAULT_DEMO_TYPE else eid)),
             "source": "vocab",
         }
     return catalog
@@ -1720,7 +2210,7 @@ def compose_spell_prompt(
         "es": "Completa esta tarea con alta precisión y claridad.",
     }
     clean_goal = str(goal or "").strip() or default_goals.get(norm_lang, default_goals["en"])
-    catalog = _build_composer_catalog(entries)
+    catalog = _build_composer_catalog(entries, lang=norm_lang)
     resolved: list[dict[str, str]] = []
     seen: set[str] = set()
     for raw_id in (term_ids or []):
@@ -1738,14 +2228,19 @@ def compose_spell_prompt(
             if slug in catalog:
                 resolved.append(catalog[slug])
             else:
+                known = _lookup_known_concept_i18n([tid, slug], norm_lang)
+                cand_loc = "" if norm_lang == "en" else str(known.get("local") or "").strip()
+                if cand_loc and not _is_term_local_valid_for_lang(cand_loc, norm_lang, tid):
+                    cand_loc = ""
                 resolved.append(
                     {
                         "id": slug,
                         "term": tid,
-                        "local": "",
-                        "prompt": f"Apply {tid}.",
+                        "local": cand_loc,
+                        "prompt": str(known.get("prompt") or _localized_apply_fallback(tid, norm_lang)),
                         "prompt_zh": "",
-                        "why": "",
+                        "why": str(known.get("why") or ""),
+                        "visual_id": str(known.get("visual_id") or slug),
                         "source": "custom",
                     }
                 )
@@ -1770,8 +2265,14 @@ def compose_spell_prompt(
     }
     lines: list[str] = [f"### {h_goal}", clean_goal, "", f"### {h_terms}"]
     for idx, item in enumerate(resolved, 1):
-        label = f"**{item['term']}**" + (f" ({item['local']})" if item.get("local") else "")
-        directive = (item.get("prompt_zh") if (is_cantonese and item.get("prompt_zh")) else item.get("prompt")) or item.get("why") or f"Apply {item['term']}."
+        loc_txt = str(item.get("local") or "").strip()
+        show_loc = _is_term_local_valid_for_lang(loc_txt, norm_lang, item["term"])
+        label = f"**{item['term']}**" + (f" ({loc_txt})" if show_loc else "")
+        directive = (
+            (item.get("prompt_zh") if (is_cantonese and item.get("prompt_zh")) else item.get("prompt"))
+            or item.get("why")
+            or _localized_apply_fallback(item["term"], norm_lang)
+        )
         directive_line = re.sub(r"[\r\n]+", " ", directive).strip()
         lines.append(f"{idx}. {label}: {directive_line}")
     lines.extend(["", f"### {h_check}", verify_lines.get(norm_lang, verify_lines["en"])])

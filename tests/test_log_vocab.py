@@ -8213,5 +8213,391 @@ class TestV90CarbonSecurityAndEdgeCaseAudit(unittest.TestCase):
                 self.assertIn("storybook-day", launched_min)
 
 
+class TestV91PluginLangSyncAndVisualStudio(unittest.TestCase):
+    """V9.1 regression suite: 6-language Field Atlas/Plugin sync & Visual Reference Studio invariants."""
+
+    EXPECTED_LANGS: tuple[str, ...] = ("en", "zh-HK", "zh-CN", "ja", "ko", "es")
+
+    def test_field_atlas_6lang_schema_visual_ids_and_url_hygiene(self) -> None:
+        import re
+
+        atlas_path = REPO_ROOT / "references" / "field-atlas-directory.json"
+        raw_bytes = atlas_path.read_bytes()
+        self.assertFalse(raw_bytes.startswith(b"\xef\xbb\xbf"), "field-atlas-directory.json must not have UTF-8 BOM")
+        raw_text = raw_bytes.decode("utf-8")
+        self.assertIsNone(
+            re.search(r"https?://", raw_text, re.IGNORECASE),
+            "field-atlas-directory.json must contain 0 http:// or https:// URLs",
+        )
+
+        atlas = json.loads(raw_text)
+        fields = atlas.get("fields", [])
+        self.assertEqual(len(fields), 12, "Expected 12 industries in Field Atlas")
+
+        canto_chars = set(TestV44NativePrompts.CANTONESE_ONLY_CHARS)
+        total_terms = 0
+        for field in fields:
+            fid = field.get("id")
+            name_map = field.get("name", {})
+            cues_map = field.get("cues_i18n", {})
+            self.assertIsInstance(cues_map, dict, f"Missing cues_i18n on field {fid!r}")
+            for lang_code in self.EXPECTED_LANGS:
+                self.assertTrue(str(name_map.get(lang_code) or "").strip(), f"Missing name[{lang_code!r}] on {fid!r}")
+                lang_cues = cues_map.get(lang_code)
+                self.assertIsInstance(lang_cues, list, f"cues_i18n[{lang_code!r}] must be a list on {fid!r}")
+                self.assertGreaterEqual(len(lang_cues), 3, f"Expected >=3 cues in cues_i18n[{lang_code!r}] on {fid!r}")
+                for cue_item in lang_cues:
+                    self.assertTrue(str(cue_item or "").strip(), f"Empty cue in cues_i18n[{lang_code!r}] on {fid!r}")
+                    if lang_code != "zh-HK":
+                        self.assertFalse(
+                            canto_chars & set(cue_item),
+                            f"Cantonese leaked into cues_i18n[{lang_code!r}] on {fid!r}: {cue_item!r}",
+                        )
+
+            terms = field.get("terms", [])
+            self.assertEqual(len(terms), 3, f"Expected 3 gateway terms on field {fid!r}")
+            for term_obj in terms:
+                total_terms += 1
+                tid = term_obj.get("id")
+                vid = str(term_obj.get("visual_id") or "").strip()
+                self.assertTrue(vid, f"Missing non-empty visual_id on term {tid!r}")
+
+                local_map = term_obj.get("local_i18n")
+                self.assertIsInstance(local_map, dict, f"Missing local_i18n on term {tid!r}")
+                self.assertEqual(local_map.get("en"), "", f"Expected local_i18n['en'] == '' on term {tid!r}")
+                for lang_code in ("zh-HK", "zh-CN", "ja", "ko", "es"):
+                    loc_val = str(local_map.get(lang_code) or "").strip()
+                    self.assertTrue(loc_val, f"Missing local_i18n[{lang_code!r}] on term {tid!r}")
+                    if lang_code != "zh-HK":
+                        self.assertFalse(
+                            canto_chars & set(loc_val),
+                            f"Cantonese leaked in local_i18n[{lang_code!r}] on {tid!r}: {loc_val!r}",
+                        )
+                    if lang_code == "es":
+                        self.assertFalse(
+                            log_vocab._has_cjk_kana_hangul_chars(loc_val),
+                            f"CJK/Kana/Hangul leaked in local_i18n['es'] on {tid!r}: {loc_val!r}",
+                        )
+
+                for map_key in ("cue_i18n", "prompt_i18n", "why_i18n"):
+                    mobj = term_obj.get(map_key)
+                    self.assertIsInstance(mobj, dict, f"Missing {map_key} on term {tid!r}")
+                    for lang_code in self.EXPECTED_LANGS:
+                        val = str(mobj.get(lang_code) or "").strip()
+                        self.assertTrue(val, f"Missing {map_key}[{lang_code!r}] on term {tid!r}")
+                        if lang_code != "zh-HK":
+                            self.assertFalse(
+                                canto_chars & set(val),
+                                f"Cantonese leaked in {map_key}[{lang_code!r}] on {tid!r}: {val!r}",
+                            )
+
+        self.assertEqual(total_terms, 36, "Expected 36 gateway terms across 12 industries")
+
+    def test_search_field_atlas_6lang_resolution_and_cross_lang_cue_queries(self) -> None:
+        canto_chars = set(TestV44NativePrompts.CANTONESE_ONLY_CHARS)
+        for lang_code in self.EXPECTED_LANGS:
+            res = log_vocab.search_field_atlas(query="", group="all", lang=lang_code)
+            self.assertEqual(res["lang"], lang_code)
+            self.assertEqual(len(res["fields"]), 12)
+            if lang_code != "zh-HK":
+                self.assertFalse(canto_chars & set(res["discovery_prompt"]))
+            for field in res["fields"]:
+                self.assertEqual(field["cues"], field["cues_i18n"][lang_code])
+                if lang_code != "zh-HK":
+                    self.assertFalse(canto_chars & set(" ".join(field["cues"])))
+                for term_obj in field["terms"]:
+                    self.assertTrue(str(term_obj.get("visual_id") or "").strip())
+                    self.assertEqual(term_obj["local"], term_obj["local_i18n"][lang_code])
+                    self.assertEqual(term_obj["cue"], term_obj["cue_i18n"][lang_code])
+                    self.assertEqual(term_obj["prompt"], term_obj["prompt_i18n"][lang_code])
+                    self.assertEqual(term_obj["why"], term_obj["why_i18n"][lang_code])
+                    if lang_code == "en":
+                        self.assertEqual(term_obj["local"], "")
+                    if lang_code != "zh-HK":
+                        joined = " ".join([term_obj["local"], term_obj["cue"], term_obj["prompt"], term_obj["why"]])
+                        self.assertFalse(
+                            canto_chars & set(joined),
+                            f"Cantonese leaked into search_field_atlas(lang={lang_code!r}) for {term_obj['id']!r}",
+                        )
+
+        # Cross-language cue search (e.g. searching a Japanese/Korean/Cantonese cue while UI lang is en/ja/es/zh-CN)
+        for query_cue, target_lang in (
+            ("見本を2〜3個", "en"),
+            ("입출력 예시", "es"),
+            ("擦我鞋", "zh-CN"),
+            ("擦我鞋", "ja"),
+            ("párrafos sueltos", "ko"),
+        ):
+            hit = log_vocab.search_field_atlas(query=query_cue, group="all", lang=target_lang)
+            self.assertGreaterEqual(hit["matched_fields"], 1, f"Expected cue {query_cue!r} to match in lang={target_lang!r}")
+            f0 = hit["fields"][0]
+            self.assertEqual(f0["cues"], f0["cues_i18n"][target_lang])
+            for tm in f0["terms"]:
+                self.assertEqual(tm["local"], tm["local_i18n"][target_lang])
+                self.assertEqual(tm["prompt"], tm["prompt_i18n"][target_lang])
+                joined = " ".join([tm["local"], tm["cue"], tm["prompt"], tm["why"]])
+                self.assertFalse(
+                    canto_chars & set(joined),
+                    f"Cantonese leaked when searching {query_cue!r} with lang={target_lang!r}",
+                )
+
+    def test_compose_spell_prompt_zero_cross_language_term_local_leakage(self) -> None:
+        canto_chars = set(TestV44NativePrompts.CANTONESE_ONLY_CHARS)
+        mixed_entries = [
+            {
+                "id": "idempotency",
+                "term": "Idempotency",
+                "term_local": "멱등성",
+                "spoken_phrase": "두 번 눌러도 한 번만 결제되게",
+                "prompt_upgrade": "멱등성 키를 적용해 중복 처리를 방지하세요.",
+                "plain_explanation": "중복 요청 방지",
+                "category": "Engineering & Perf",
+            },
+            {
+                "id": "bento-grid",
+                "term": "Bento Grid",
+                "term_local": "便當格佈局",
+                "spoken_phrase": "好似 Apple 發佈會嗰種一格格卡片",
+                "prompt_upgrade": "請用 Bento Grid 排成唔同大細嘅模組化卡片。",
+                "plain_explanation": "模組化卡片格",
+                "category": "Layout",
+            },
+        ]
+        term_ids = ["idempotency", "bento-grid", "anti-sycophancy", "blast-radius-scope-guard"]
+
+        for target_lang in ("en", "ja", "es"):
+            res = log_vocab.compose_spell_prompt(mixed_entries, term_ids, "", lang=target_lang)
+            self.assertEqual(res["lang"], target_lang)
+            self.assertEqual(len(res["terms"]), 4)
+            full_blob = res["goal"] + "\n" + res["prompt"]
+            self.assertFalse(canto_chars & set(full_blob), f"Cantonese leaked into compose_spell_prompt({target_lang!r})")
+            self.assertFalse(
+                log_vocab._has_hangul_chars(full_blob),
+                f"Korean Hangul leaked into compose_spell_prompt({target_lang!r}): {full_blob!r}",
+            )
+            for item in res["terms"]:
+                self.assertTrue(str(item.get("visual_id") or "").strip(), f"Missing visual_id on {item['id']!r}")
+                self.assertFalse(log_vocab._has_hangul_chars(item.get("local", "")))
+                self.assertFalse(canto_chars & set(item.get("local", "")))
+                if target_lang in ("en", "es"):
+                    self.assertFalse(
+                        log_vocab._has_cjk_kana_hangul_chars(item.get("local", "")),
+                        f"CJK/Kana/Hangul term_local leaked into {target_lang!r}: {item!r}",
+                    )
+            if target_lang in ("en", "es"):
+                self.assertFalse(
+                    log_vocab._has_cjk_kana_hangul_chars(full_blob),
+                    f"CJK/Kana/Hangul leaked into compose_spell_prompt({target_lang!r}): {full_blob!r}",
+                )
+            elif target_lang == "ja":
+                self.assertTrue(log_vocab._has_kana_chars(full_blob), "Expected Japanese Kana in lang='ja' prompt")
+
+    def test_mcp_build_full_state_lang_source_localized_entries_dna_and_recipes(self) -> None:
+        import mcp_app_server
+
+        canto_chars = set(TestV44NativePrompts.CANTONESE_ONLY_CHARS)
+        with tempfile.TemporaryDirectory(prefix="stl-v91-mcp-state-") as td:
+            paths = log_vocab.resolve_paths(data_dir=Path(td) / "store")
+            paths.data_dir.mkdir(parents=True, exist_ok=True)
+            store = log_vocab.load_store(paths.json_path)
+
+            raw_hk_entry, _, _ = log_vocab.upsert_entry(
+                store,
+                {
+                    "term": "Bento Grid",
+                    "term_local": "便當格佈局",
+                    "spoken_phrase": "好似 Apple 嗰種一格格卡片",
+                    "plain_explanation": "唔同大細嘅模組化卡片格",
+                    "prompt_upgrade": "請用 Bento Grid 排成唔同大細嘅卡片。",
+                    "category": "Layout",
+                    "mastered": False,
+                },
+            )
+            raw_ko_entry, _, _ = log_vocab.upsert_entry(
+                store,
+                {
+                    "term": "Debounce",
+                    "term_local": "디바운스",
+                    "spoken_phrase": "타이핑 멈추면 검색 실행",
+                    "plain_explanation": "연속 입력 이벤트를 하나로 묶음",
+                    "prompt_upgrade": "300ms 디바운스를 적용해 불필요한 API 호출을 막으세요.",
+                    "category": "Engineering & Perf",
+                    "mastered": False,
+                },
+            )
+            log_vocab.sync_outputs(paths, store)
+
+            # 1. lang_source transitions: default -> arg -> prefs -> arg override
+            st_default = mcp_app_server._build_full_state(paths, lang=None, include_recipes=True)
+            self.assertEqual(st_default["lang"], "en")
+            self.assertEqual(st_default["lang_source"], "default")
+
+            st_arg = mcp_app_server._build_full_state(paths, lang="ja", include_recipes=True)
+            self.assertEqual(st_arg["lang"], "ja")
+            self.assertEqual(st_arg["lang_source"], "arg")
+
+            mcp_app_server._save_ui_prefs(paths, lang="ko")
+            st_prefs = mcp_app_server._build_full_state(paths, lang=None, include_recipes=False)
+            self.assertEqual(st_prefs["lang"], "ko")
+            self.assertEqual(st_prefs["lang_source"], "prefs")
+
+            st_override = mcp_app_server._build_full_state(paths, lang="es", include_recipes=True)
+            self.assertEqual(st_override["lang"], "es")
+            self.assertEqual(st_override["lang_source"], "arg")
+
+            # 2. domain_i18n covers 7 canonical domains x 6 languages
+            dom_i18n = st_default.get("domain_i18n", {})
+            self.assertEqual(set(dom_i18n.keys()), set(log_vocab.CANONICAL_DOMAINS))
+            for dom_name in log_vocab.CANONICAL_DOMAINS:
+                for lang_code in self.EXPECTED_LANGS:
+                    pack = dom_i18n[dom_name][lang_code]
+                    self.assertTrue(str(pack.get("label") or "").strip())
+                    self.assertTrue(str(pack.get("short") or "").strip())
+                    if lang_code != "zh-HK":
+                        self.assertFalse(canto_chars & set(pack["label"] + pack["short"]))
+
+            # 3. Verify localized entries (preserving raw fields untouched), dna, and starter_recipes across 6 langs
+            for lang_code in self.EXPECTED_LANGS:
+                st = mcp_app_server._build_full_state(paths, lang=lang_code, include_recipes=True)
+                by_id = {e["id"]: e for e in st["entries"]}
+
+                # Raw original fields MUST remain untouched for [Show original]
+                hk_e = by_id[raw_hk_entry["id"]]
+                self.assertEqual(hk_e["term_local"], "便當格佈局")
+                self.assertEqual(hk_e["spoken_phrase"], "好似 Apple 嗰種一格格卡片")
+                self.assertEqual(hk_e["prompt_upgrade"], "請用 Bento Grid 排成唔同大細嘅卡片。")
+
+                ko_e = by_id[raw_ko_entry["id"]]
+                self.assertEqual(ko_e["term_local"], "디바운스")
+                self.assertEqual(ko_e["spoken_phrase"], "타이핑 멈추면 검색 실행")
+
+                for entry in st["entries"]:
+                    loc = entry.get("localized")
+                    self.assertIsInstance(loc, dict)
+                    self.assertEqual(loc["lang"], lang_code)
+                    self.assertTrue(str(loc.get("visual_id") or "").strip())
+                    self.assertTrue(str(loc.get("category_local") or "").strip())
+                    self.assertTrue(str(loc.get("spoken_phrase") or "").strip())
+                    self.assertTrue(str(loc.get("prompt_upgrade") or "").strip())
+                    if lang_code == "en":
+                        self.assertEqual(loc["term_local"], "")
+                        self.assertTrue(loc["is_localized"])
+                        self.assertFalse(log_vocab._has_cjk_kana_hangul_chars(loc["spoken_phrase"]))
+                        self.assertFalse(log_vocab._has_cjk_kana_hangul_chars(loc["prompt_upgrade"]))
+                    if lang_code != "zh-HK":
+                        self.assertFalse(
+                            canto_chars & set(loc["term_local"] + loc["spoken_phrase"] + loc["prompt_upgrade"]),
+                            f"Cantonese leaked into entry.localized for {entry['id']!r} in {lang_code!r}",
+                        )
+                    if lang_code != "ko":
+                        self.assertFalse(
+                            log_vocab._has_hangul_chars(loc["term_local"] + loc["spoken_phrase"] + loc["prompt_upgrade"]),
+                            f"Hangul leaked into entry.localized for {entry['id']!r} in {lang_code!r}",
+                        )
+
+                # DNA domains & blind_spots
+                dna = st["dna"]
+                self.assertEqual(len(dna["domains"]), 7)
+                for dom_row in dna["domains"]:
+                    expected_dom = dom_i18n[dom_row["domain"]][lang_code]
+                    self.assertEqual(dom_row["domain_local"], expected_dom["label"])
+                    self.assertEqual(dom_row["short_label"], expected_dom["short"])
+
+                self.assertGreaterEqual(len(dna["blind_spots"]), 2)
+                for spot in dna["blind_spots"]:
+                    self.assertTrue(str(spot.get("category_local") or "").strip())
+                    self.assertTrue(str(spot.get("visual_id") or "").strip())
+                    if lang_code == "en":
+                        self.assertEqual(spot["term_local"], "")
+                    if lang_code != "zh-HK":
+                        self.assertFalse(canto_chars & set(spot["term_local"] + spot["category_local"]))
+                    if lang_code != "ko":
+                        self.assertFalse(log_vocab._has_hangul_chars(spot["term_local"] + spot["category_local"]))
+
+                # Starter recipes (18 recipes x 6 languages)
+                recipes = st.get("starter_recipes", [])
+                self.assertEqual(len(recipes), len(log_vocab.STARTER_PROMPT_RECIPES))
+                for rec in recipes:
+                    self.assertTrue(str(rec.get("visual_id") or "").strip(), f"Missing visual_id on recipe {rec['id']!r}")
+                    self.assertTrue(str(rec.get("category_local") or "").strip())
+                    self.assertTrue(str(rec.get("spoken_phrase") or "").strip())
+                    self.assertTrue(str(rec.get("plain_explanation") or "").strip())
+                    self.assertTrue(str(rec.get("prompt_upgrade") or "").strip())
+                    self.assertTrue(str(rec.get("when_to_use") or "").strip())
+                    if lang_code == "en":
+                        self.assertEqual(rec["term_local"], "")
+                    if lang_code != "zh-HK":
+                        rec_blob = " ".join(
+                            [
+                                rec["term_local"],
+                                rec["category_local"],
+                                rec["spoken_phrase"],
+                                rec["plain_explanation"],
+                                rec["prompt_upgrade"],
+                                rec["when_to_use"],
+                            ]
+                        )
+                        self.assertFalse(
+                            canto_chars & set(rec_blob),
+                            f"Cantonese leaked into starter_recipe {rec['id']!r} in {lang_code!r}",
+                        )
+
+    def test_v91_ui_bundles_visual_studio_and_web_atlas_sync(self) -> None:
+        import re
+
+        # 1. ui/mcp_app.html bundle budget, offline self-containment, Visual Studio markers & all 36 visual_ids
+        mcp_html_path = REPO_ROOT / "ui" / "mcp_app.html"
+        raw_mcp = mcp_html_path.read_bytes()
+        self.assertFalse(raw_mcp.startswith(b"\xef\xbb\xbf"), "ui/mcp_app.html must not have UTF-8 BOM")
+        self.assertLess(len(raw_mcp), 700 * 1024, f"ui/mcp_app.html ({len(raw_mcp)} B) exceeded 700 KB budget")
+
+        mcp_text = raw_mcp.decode("utf-8")
+        mcp_lower = mcp_text.lower()
+        self.assertNotIn("<script src=", mcp_lower)
+        self.assertNotIn('<link rel="stylesheet" href=', mcp_lower)
+
+        for marker in (
+            "toggle-show-orig",
+            "toggle-recipe-preview",
+            "data-demo-set",
+            "data-demo-action",
+            "data-demo-range",
+            "showOriginalIds",
+            "openRecipePreviews",
+            "lang_source",
+            "domain_i18n",
+            "visual_id",
+        ):
+            self.assertIn(marker, mcp_text, f"Missing V9.1 marker {marker!r} in ui/mcp_app.html")
+
+        atlas = json.loads((REPO_ROOT / "references" / "field-atlas-directory.json").read_text(encoding="utf-8"))
+        visual_ids = [t["visual_id"] for f in atlas["fields"] for t in f["terms"]]
+        self.assertEqual(len(visual_ids), 36)
+        for vid in visual_ids:
+            self.assertIn(vid, mcp_text, f"Missing Field Atlas visual_id {vid!r} in ui/mcp_app.html")
+
+        # 2. ui/index.html 6-lang Field Atlas sync & 0 external URLs
+        web_path = REPO_ROOT / "ui" / "index.html"
+        raw_web = web_path.read_bytes()
+        self.assertFalse(raw_web.startswith(b"\xef\xbb\xbf"), "ui/index.html must not have UTF-8 BOM")
+        web_text = raw_web.decode("utf-8")
+        self.assertIsNone(
+            re.search(r"https?://", web_text, re.IGNORECASE),
+            "ui/index.html must contain 0 http:// or https:// URLs",
+        )
+        for web_marker in (
+            "pickAtlasCues",
+            "resolveAtlasTerm",
+            "cues_i18n",
+            "local_i18n",
+            "cue_i18n",
+            "prompt_i18n",
+            "why_i18n",
+            "visual_id",
+            "data-visual-id",
+        ):
+            self.assertIn(web_marker, web_text, f"Missing V9.1 Field Atlas marker {web_marker!r} in ui/index.html")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

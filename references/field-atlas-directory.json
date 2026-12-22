@@ -72,7 +72,40 @@
           "prompt": "Use few-shot prompting with 3 concise input/output pairs matching this exact tone and JSON structure.",
           "prompt_zh": "請用少樣本提示（Few-Shot Prompting），跟住以下 3 組輸入輸出範例嘅語氣同格式作答。",
           "why": "Anchoring 2–3 concrete examples locks formatting, register, and edge-case rules immediately without fine-tuning.",
-          "rarity": "RARE"
+          "rarity": "RARE",
+          "visual_id": "few-shot-prompting",
+          "local_i18n": {
+            "en": "",
+            "zh-HK": "少樣本提示",
+            "zh-CN": "少样本提示",
+            "ja": "フューショット・プロンプティング",
+            "ko": "퓨샷 프롬프팅",
+            "es": "Prompting con pocos ejemplos"
+          },
+          "cue_i18n": {
+            "en": "give it 2-3 input/output examples to copy",
+            "zh-HK": "俾兩三個輸入輸出例子佢跟住寫",
+            "zh-CN": "给它两三个输入输出例子照着格式写",
+            "ja": "入力と出力の見本を2〜3個渡して同じ形式で書かせる",
+            "ko": "입출력 예시 두세 개를 주고 똑같은 형식으로 따라 쓰게 하기",
+            "es": "darle 2 o 3 ejemplos de entrada y salida para que copie el formato"
+          },
+          "prompt_i18n": {
+            "en": "Use Few-Shot Prompting with 3 concise input/output pairs matching this exact tone and JSON structure.",
+            "zh-HK": "請用少樣本提示（Few-Shot Prompting），跟足以下 3 組輸入輸出範例嘅語氣同 JSON 格式作答。",
+            "zh-CN": "请使用少样本提示（Few-Shot Prompting），严格照着以下 3 组输入输出示例的语气和 JSON 结构作答。",
+            "ja": "Few-Shot Prompting を使い、以下の3組の入出力サンプルとまったく同じトーン・JSON構造で出力してください。",
+            "ko": "Few-Shot Prompting을 사용해 아래 3개의 입출력 예시와 동일한 톤과 JSON 구조로 답변해 주세요.",
+            "es": "Usa Few-Shot Prompting con 3 pares breves de entrada/salida que sigan exactamente este tono y estructura JSON."
+          },
+          "why_i18n": {
+            "en": "Anchoring 2–3 concrete examples locks formatting, register, and edge-case rules immediately without fine-tuning.",
+            "zh-HK": "直接附上 2 至 3 組具體範例，唔使微調都可以即刻鎖定輸出格式、語氣同邊界規則。",
+            "zh-CN": "提供 2–3 组具体示例即可直接锁定格式、语调和边界规则，无需微调模型。",
+            "ja": "2〜3個の具体例を示すだけで、ファインチューニングなしに出力形式・文体・例外ルールを即座に固定できます。",
+            "ko": "2~3개의 구체적인 예시를 보여주면 별도 파인튜닝 없이도 출력 형식과 톤, 예외 규칙을 즉시 고정할 수 있습니다.",
+            "es": "Anclar 2 o 3 ejemplos concretos fija al instante el formato, el tono y los casos límite sin ajustar el modelo."
+          }
         },
         {
           "id": "anti-sycophancy",
@@ -82,7 +115,40 @@
           "prompt": "Skip praise and agreement; act as a skeptical senior reviewer and list 3 concrete failure modes in this plan.",
           "prompt_zh": "唔好客套同讚美，用反諂媚（Anti-Sycophancy）視角做紅隊批判，直接列出呢個方案 3 個最致命風險。",
           "why": "Counters default yes-man RLHF bias so you get honest stress-testing before investing time or money.",
-          "rarity": "EPIC"
+          "rarity": "EPIC",
+          "visual_id": "anti-sycophancy",
+          "local_i18n": {
+            "en": "",
+            "zh-HK": "反諂媚／紅隊批判",
+            "zh-CN": "反迎合／红队批判",
+            "ja": "迎合防止・レッドチーム批評",
+            "ko": "아첨 방지 · 레드팀 비평",
+            "es": "Anti-complacencia / Crítica Red-Team"
+          },
+          "cue_i18n": {
+            "en": "stop agreeing with everything I say and point out flaws",
+            "zh-HK": "咪再擦我鞋，直接講出呢個方案邊度會出事",
+            "zh-CN": "别光顺着我夸，直接指出这个方案哪里会翻车",
+            "ja": "何でも褒めて肯定するのはやめて、計画の穴を率直に突いて",
+            "ko": "무조건 맞장구만 치지 말고 이 계획의 허점을 솔직하게 짚어 줘",
+            "es": "deja de darme la razón en todo y dime dónde puede fallar esto"
+          },
+          "prompt_i18n": {
+            "en": "Apply Anti-Sycophancy: skip praise and agreement, act as a skeptical senior reviewer, and list 3 concrete failure modes in this plan.",
+            "zh-HK": "唔好客套同讚美，用反諂媚（Anti-Sycophancy）視角做紅隊批判，直接列出呢個方案 3 個最致命失敗風險。",
+            "zh-CN": "不要客套和夸奖，请用反迎合（Anti-Sycophancy）视角扮演挑剔的资深评审，直接列出该方案的 3 个具体失败风险。",
+            "ja": "Anti-Sycophancy を徹底し、お世辞や同意を省いて懐疑的なシニアレビュアーとしてこの計画の具体的な失敗モードを3つ挙げてください。",
+            "ko": "Anti-Sycophancy 원칙을 적용해 칭찬과 동조는 빼고, 깐깐한 시니어 리뷰어로서 이 계획의 구체적인 실패 시나리오 3가지를 짚어 주세요.",
+            "es": "Aplica Anti-Sycophancy: omite elogios, actúa como revisor senior escéptico y enumera 3 modos de fallo concretos en este plan."
+          },
+          "why_i18n": {
+            "en": "Counters default yes-man RLHF bias so you get honest stress-testing before investing time or money.",
+            "zh-HK": "抵消模型預設討好附和嘅傾向，喺投入時間同金錢前先做誠實壓力測試。",
+            "zh-CN": "抵消模型默认的讨好顺从倾向，在投入时间与成本前获得诚实的压力测试。",
+            "ja": "AI特有のイエスマン傾向を打ち消し、時間や資金を投じる前に本音のストレステストが得られます。",
+            "ko": "AI의 기본적인 무조건 동조 성향을 억제해 시간과 비용을 쓰기 전에 솔직한 스트레스 테스트를 받을 수 있습니다.",
+            "es": "Contrarresta el sesgo complaciente por defecto para obtener una prueba de estrés honesta antes de invertir recursos."
+          }
         },
         {
           "id": "structured-output",
@@ -92,9 +158,80 @@
           "prompt": "Return structured output strictly conforming to the schema below with zero markdown preamble or commentary.",
           "prompt_zh": "請用結構化輸出（Structured Output），嚴格依照以下 JSON Schema 回傳，唔好加任何前言廢話。",
           "why": "Machine-ready schemas let code, spreadsheets, and workflows parse AI responses deterministically.",
-          "rarity": "RARE"
+          "rarity": "RARE",
+          "visual_id": "structured-output",
+          "local_i18n": {
+            "en": "",
+            "zh-HK": "結構化輸出",
+            "zh-CN": "结构化输出",
+            "ja": "構造化出力",
+            "ko": "구조화 출력",
+            "es": "Salida estructurada"
+          },
+          "cue_i18n": {
+            "en": "give me clean JSON or a strict table, not a wall of text",
+            "zh-HK": "唔好出成段字，整齊用純 JSON 或表格回傳",
+            "zh-CN": "不要一大段文字，整整齐齐按 JSON 或表格返回",
+            "ja": "長い文章ではなくプログラムで扱える純粋なJSONで返して",
+            "ko": "긴 줄글 말고 코드에서 바로 파싱할 수 있게 깔끔한 JSON으로만 줘",
+            "es": "dame un JSON limpio o tabla estricta, no párrafos sueltos"
+          },
+          "prompt_i18n": {
+            "en": "Return Structured Output strictly conforming to the JSON schema below with zero markdown preamble or commentary.",
+            "zh-HK": "請用結構化輸出（Structured Output），嚴格依照以下 JSON Schema 回傳，唔好加任何前言廢話或 Markdown 包裝。",
+            "zh-CN": "请返回结构化输出（Structured Output），严格遵循下方 JSON Schema，不要添加任何寒暄前言或额外说明。",
+            "ja": "以下の JSON Schema に厳密に準拠した Structured Output のみを返し、前置きや解説文は一切含めないでください。",
+            "ko": "아래 JSON Schema를 엄격히 따르는 Structured Output만 반환하고, 인사말이나 추가 설명은 일절 넣지 마세요.",
+            "es": "Devuelve Structured Output que cumpla estrictamente el siguiente esquema JSON, sin preámbulos ni comentarios adicionales."
+          },
+          "why_i18n": {
+            "en": "Machine-ready schemas let code, spreadsheets, and workflows parse AI responses deterministically.",
+            "zh-HK": "機器可讀嘅嚴格格式令程式碼、試算表同自動化流程可以穩定解析 AI 回應而唔會報錯。",
+            "zh-CN": "机器可读的严格模式让代码、表格和自动化工作流能够稳定确定地解析 AI 输出。",
+            "ja": "機械可読なスキーマを強制することで、コードやスプレッドシート、自動ワークフローが確実に応答をパースできます。",
+            "ko": "기계가 바로 읽을 수 있는 스키마를 강제하면 코드, 스프레드시트, 자동화 파이프라인에서 오류 없이 파싱할 수 있습니다.",
+            "es": "Los esquemas listos para máquina permiten que el código y los flujos automatizados procesen respuestas sin errores."
+          }
         }
-      ]
+      ],
+      "cues_i18n": {
+        "en": [
+          "give it 2-3 examples to copy my format",
+          "think step by step before answering",
+          "stop agreeing with everything I say and find flaws",
+          "return clean JSON, not a wall of text"
+        ],
+        "zh-HK": [
+          "俾兩三個例子佢跟住寫",
+          "一步一步諗清楚先好答",
+          "唔好擦我鞋，直接搵我錯處",
+          "唔好出一段字，整齊用 JSON 回傳"
+        ],
+        "zh-CN": [
+          "给它两三个例子照着格式写",
+          "一步一步想清楚再回答",
+          "别顺着我夸，直接挑出方案漏洞",
+          "不要一大段话，按 JSON 格式整齐返回"
+        ],
+        "ja": [
+          "見本を2〜3個渡して同じ形式で書かせたい",
+          "飛び答えせず順番に考えてから答えてほしい",
+          "お世辞抜きで設計の弱点を正直に指摘してほしい",
+          "長文ではなくプログラムで読めるきれいなJSONで返して"
+        ],
+        "ko": [
+          "예시 두세 개를 주고 똑같은 형식으로 쓰게 하고 싶어",
+          "성급하게 답하지 말고 단계별로 차근차근 생각해 줘",
+          "무조건 칭찬만 하지 말고 허점을 솔직하게 짚어 줘",
+          "긴 줄글 말고 코드에서 바로 쓸 수 있는 깔끔한 JSON으로 줘"
+        ],
+        "es": [
+          "dale 2 o 3 ejemplos para que copie mi formato",
+          "piensa paso a paso antes de responder",
+          "deja de darme la razón en todo y señala los fallos",
+          "devuélveme un JSON limpio, no un muro de texto"
+        ]
+      }
     },
     {
       "id": "uiux",
@@ -128,7 +265,40 @@
           "prompt": "Establish clear visual hierarchy using display weight, muted secondary metadata, generous spacing, and one primary CTA.",
           "prompt_zh": "建立清晰視覺層級（Visual Hierarchy）：主標題加重、次要資訊減淡、留足間距，每屏只保留一個主按鈕。",
           "why": "Guides the eye to the most important decision first without adding decorative clutter.",
-          "rarity": "RARE"
+          "rarity": "RARE",
+          "visual_id": "hierarchy",
+          "local_i18n": {
+            "en": "",
+            "zh-HK": "視覺層級",
+            "zh-CN": "视觉层级",
+            "ja": "視覚的階層",
+            "ko": "시각적 계층",
+            "es": "Jerarquía visual"
+          },
+          "cue_i18n": {
+            "en": "all text looks the same size so nothing stands out first",
+            "zh-HK": "所有字大細一樣，一眼睇唔出邊句最緊要",
+            "zh-CN": "所有字大小都一样，一眼看不出哪句最重要",
+            "ja": "文字が全部同じ大きさで、どこを最初に見ればいいかわからない",
+            "ko": "글자 크기가 다 똑같아서 무엇이 제일 중요한지 한눈에 안 들어와",
+            "es": "todo el texto se ve igual y no se distingue qué es lo principal"
+          },
+          "prompt_i18n": {
+            "en": "Establish clear Visual Hierarchy using display weight, muted secondary metadata, generous spacing, and one primary CTA.",
+            "zh-HK": "建立清晰視覺層級（Visual Hierarchy）：主標題加重、次要資訊減淡、留足間距，每屏只保留一個主 CTA 按鈕。",
+            "zh-CN": "建立清晰的视觉层级（Visual Hierarchy）：强化主标题字重、弱化次要元数据、留足间距，并只保留一个主 CTA 按钮。",
+            "ja": "見出しのウェイト強調、補足情報の減光、十分な余白、そして主役CTAを1つに絞ることで明確な Visual Hierarchy を作ってください。",
+            "ko": "제목 굵기 대비, 보조 메타데이터 톤 다운, 넉넉한 여백, 단일 핵심 CTA 버튼으로 명확한 Visual Hierarchy를 잡아 주세요.",
+            "es": "Establece una Visual Hierarchy clara usando peso tipográfico en titulares, metadatos atenuados, buen espaciado y un solo CTA principal."
+          },
+          "why_i18n": {
+            "en": "Guides the eye to the most important decision first without adding decorative clutter.",
+            "zh-HK": "唔使靠花巧裝飾，直接引導視線第一時間落喺最重要嘅資訊同決定上面。",
+            "zh-CN": "无需堆砌装饰，就能自然引导视线第一时间聚焦在最重要的信息与操作上。",
+            "ja": "余計な装飾を増やさずに、最も重要な情報とアクションへ自然に視線を誘導できます。",
+            "ko": "불필요한 장식을 더하지 않고도 사용자의 시선을 가장 중요한 정보와 행동으로 즉시 안내합니다.",
+            "es": "Guía la vista hacia la decisión más importante al instante sin añadir ruido decorativo."
+          }
         },
         {
           "id": "bento-grid",
@@ -138,7 +308,40 @@
           "prompt": "Arrange the overview cards in an asymmetric Bento Grid with 2x1 hero tiles, uniform 16px gutters, and mobile single-column fallback.",
           "prompt_zh": "將總覽卡排成便當盒網格（Bento Grid），重點卡用 2x1 大格，統一 16px 間距，手機自動轉單欄。",
           "why": "Mixes primary hero proof and compact secondary stats cleanly inside one balanced viewport.",
-          "rarity": "RARE"
+          "rarity": "RARE",
+          "visual_id": "bento-grid",
+          "local_i18n": {
+            "en": "",
+            "zh-HK": "便當盒網格排版",
+            "zh-CN": "便当盒网格排版",
+            "ja": "ベントーグリッド",
+            "ko": "벤토 그리드",
+            "es": "Cuadrícula Bento"
+          },
+          "cue_i18n": {
+            "en": "pack big hero tiles and small stat boxes cleanly like a lunchbox",
+            "zh-HK": "好似日本便當盒咁將大細方格整齊拼埋一齊",
+            "zh-CN": "像日本便当盒那样把大小方格整齐拼在一起",
+            "ja": "お弁当箱みたいに大小の四角いカードをバランスよく敷き詰める",
+            "ko": "일본 도시락처럼 크고 작은 네모 카드를 균형 있게 배치하기",
+            "es": "combinar tarjetas grandes y pequeñas ordenadas como una caja bento"
+          },
+          "prompt_i18n": {
+            "en": "Arrange the overview cards in an asymmetric Bento Grid with 2x1 hero tiles, uniform 16px gutters, and mobile single-column fallback.",
+            "zh-HK": "將總覽卡排成唔對稱便當盒網格（Bento Grid），重點卡用 2x1 大格、統一 16px 間距，手機自動轉單欄。",
+            "zh-CN": "将总览卡片排成不对称便当盒网格（Bento Grid），核心卡片采用 2x1 大格，统一 16px 间距，移动端自动回退为单列。",
+            "ja": "概要カードを非対称の Bento Grid で配置し、主役タイルは2x1、余白は16px均一、モバイルでは1カラムに折り返してください。",
+            "ko": "개요 카드를 비대칭 Bento Grid로 배치하고, 핵심 타일은 2x1 크기와 16px 균일 간격으로 맞추되 모바일에서는 1열로 전환해 주세요.",
+            "es": "Organiza las tarjetas en un Bento Grid asimétrico con bloques principales 2x1, separación uniforme de 16px y 1 columna en móvil."
+          },
+          "why_i18n": {
+            "en": "Mixes primary hero proof and compact secondary stats cleanly inside one balanced viewport.",
+            "zh-HK": "喺同一個平衡畫面入面，同時容納主打亮點大卡同精簡數據細卡而唔會雜亂。",
+            "zh-CN": "在一个视觉平衡的视口内，把核心主推亮点与紧凑的辅助数据干净地组合在一起。",
+            "ja": "主役の機能紹介とコンパクトな数値指標を、1つの整った画面内に気持ちよく同居させられます。",
+            "ko": "핵심 하이라이트 카드와 간결한 보조 지표를 하나의 균형 잡힌 화면 안에 깔끔하게 담아냅니다.",
+            "es": "Combina bloques destacados y métricas compactas con orden dentro de una sola vista equilibrada."
+          }
         },
         {
           "id": "anti-ai-slop",
@@ -148,9 +351,80 @@
           "prompt": "Avoid generic purple gradients, glowing blobs, and 3-column SaaS clichés; use disciplined neutrals, hairline dividers, and one intentional accent.",
           "prompt_zh": "遵循反 AI 廉價模板感（Anti-AI-Slop），禁用紫藍漸變同發光球，改用克制中性底色、幼線分隔同單一點綴色。",
           "why": "Replaces median Tailwind clichés with deliberate craft and recognizable visual identity.",
-          "rarity": "EPIC"
+          "rarity": "EPIC",
+          "visual_id": "anti-slop-style",
+          "local_i18n": {
+            "en": "",
+            "zh-HK": "反 AI 廉價模板感",
+            "zh-CN": "反 AI 廉价模板感",
+            "ja": "脱AI量産テンプレ感",
+            "ko": "탈 AI 양산형 템플릿",
+            "es": "Estilo Anti-Cliché IA"
+          },
+          "cue_i18n": {
+            "en": "don't make it look like a generic purple-gradient 3-card AI template",
+            "zh-HK": "唔好整紫色漸變發光球加三張卡嗰種公廁 AI 版面",
+            "zh-CN": "别做成紫蓝渐变发光球加三张卡的千篇一律 AI 页面",
+            "ja": "紫グラデーションに光る球体と3枚カードのような量産型AI画面にしないで",
+            "ko": "보라색 그라데이션과 빛나는 구체, 뻔한 3단 카드 같은 AI 템플릿 느낌을 빼 줘",
+            "es": "evita el típico diseño genérico de IA con degradado morado y 3 tarjetas"
+          },
+          "prompt_i18n": {
+            "en": "Enforce Anti-AI-Slop art direction: ban generic purple gradients, glowing blobs, and 3-column SaaS clichés; use disciplined neutrals, hairline dividers, and one intentional accent.",
+            "zh-HK": "遵循反 AI 廉價模板感（Anti-AI-Slop），禁用紫藍漸變同發光球，改用克制中性底色、幼線分隔同單一點綴色。",
+            "zh-CN": "严格执行反 AI 廉价模板感（Anti-AI-Slop）：禁用紫蓝渐变、发光光斑与套路化三栏卡片，改用克制中性色、细分割线与单一点缀色。",
+            "ja": "Anti-AI-Slop の美術指針を適用し、紫グラデや光る装飾、定型3カラムを禁止して、落ち着いた中間色と細い境界線、1色のアクセントで構成してください。",
+            "ko": "Anti-AI-Slop 아트 디렉션을 적용해 보라색 그라데이션과 발광 블롭, 뻔한 3단 카드를 금지하고 절제된 뉴트럴 톤과 헤어라인 구분선, 단일 포인트 컬러만 사용하세요.",
+            "es": "Aplica dirección de arte Anti-AI-Slop: prohíbe degradados morados genéricos, brillos difusos y clichés SaaS de 3 columnas; usa neutros sobrios, líneas finas y un solo acento."
+          },
+          "why_i18n": {
+            "en": "Replaces median Tailwind clichés with deliberate craft and recognizable visual identity.",
+            "zh-HK": "擺脫千篇一律嘅預設模板味，建立有辨識度同設計質感嘅介面風格。",
+            "zh-CN": "摆脱千篇一律的默认模板套路，塑造有辨识度与手工质感的视觉风格。",
+            "ja": "ありがちな量産型テンプレートから抜け出し、意図と品格のある独自デザインを実現します。",
+            "ko": "어디서나 본 듯한 양산형 UI 클리셰를 걷어내고 의도와 개성이 살아 있는 시각적 완성도를 만듭니다.",
+            "es": "Sustituye los clichés genéricos de plantillas por oficio deliberado e identidad visual propia."
+          }
         }
-      ]
+      ],
+      "cues_i18n": {
+        "en": [
+          "everything feels cramped, give it room to breathe",
+          "all text looks the same size, nothing stands out",
+          "uneven bento lunchbox cards packed cleanly together",
+          "don't make it look like a generic purple AI template"
+        ],
+        "zh-HK": [
+          "啲嘢逼埋一嚿，留返啲空間透氣",
+          "一眼睇唔出邊句最緊要，所有字一樣大",
+          "好似日本便當盒咁大細格拼埋一齊",
+          "唔好整紫色漸變發光球嗰種廉價 AI 模板感"
+        ],
+        "zh-CN": [
+          "页面挤成一团，多留点呼吸空间",
+          "所有字一样大，一眼看不出重点在哪",
+          "像日本便当盒那样大小格子错落拼在一起",
+          "别做成千篇一律的紫蓝渐变发光球 AI 模板"
+        ],
+        "ja": [
+          "要素が窮屈に詰まっているから余白でゆとりを出したい",
+          "文字が全部同じ大きさでどこが一番大事かわからない",
+          "お弁当箱のように大小のカードをきれいに組み合わせたい",
+          "ありがちな紫グラデーションの量産型AI画面にはしたくない"
+        ],
+        "ko": [
+          "화면이 너무 답답하게 꽉 차 있어서 숨 쉴 여백을 주고 싶어",
+          "글씨 크기가 다 똑같아서 뭐가 중요한지 한눈에 안 들어와",
+          "일본 도시락처럼 크고 작은 카드를 깔끔하게 배치하고 싶어",
+          "흔한 보라색 그라데이션 AI 템플릿 느낌은 절대 피하고 싶어"
+        ],
+        "es": [
+          "todo se siente apretado, dale espacio para respirar",
+          "todo el texto tiene el mismo tamaño y nada destaca",
+          "tarjetas de distintos tamaños encajadas como caja bento",
+          "que no parezca la típica plantilla morada genérica de IA"
+        ]
+      }
     },
     {
       "id": "engineering",
@@ -184,7 +458,40 @@
           "prompt": "Apply a 300ms debounce to the search handler and cancel stale in-flight requests so typing never floods the backend.",
           "prompt_zh": "喺搜尋輸入加 300ms 防抖（Debounce），等用戶停手先觸發查詢並取消舊請求，避免打爆後端。",
           "why": "Eliminates redundant intermediate calls and keeps live search smooth under fast keystrokes.",
-          "rarity": "RARE"
+          "rarity": "RARE",
+          "visual_id": "debounce",
+          "local_i18n": {
+            "en": "",
+            "zh-HK": "防抖",
+            "zh-CN": "防抖",
+            "ja": "デバウンス",
+            "ko": "디바운스",
+            "es": "Antirrebote (Debounce)"
+          },
+          "cue_i18n": {
+            "en": "don't query on every keystroke—wait until typing pauses",
+            "zh-HK": "打字唔好每粒字都查，等停手先一次過查",
+            "zh-CN": "打字时别每敲一个字都查，等停手再发请求",
+            "ja": "1文字入力するたびに通信せず、手が止まってから1回だけ検索する",
+            "ko": "글자를 칠 때마다 요청하지 말고 입력이 멈춘 뒤 한 번만 검색하기",
+            "es": "no busques en cada tecla; espera a que el usuario haga una pausa"
+          },
+          "prompt_i18n": {
+            "en": "Apply a 300ms Debounce to the search handler and cancel stale in-flight requests so fast typing never floods the backend.",
+            "zh-HK": "喺搜尋輸入加 300ms 防抖（Debounce），等用戶停手先觸發查詢並取消舊請求，避免打爆後端。",
+            "zh-CN": "为搜索输入添加 300ms 防抖（Debounce），等用户停顿后再触发查询并取消过期请求，防止刷爆后端。",
+            "ja": "検索入力に300msの Debounce を適用し、古い進行中リクエストもキャンセルして高速入力時にバックエンドへ負荷をかけないでください。",
+            "ko": "검색 입력 핸들러에 300ms Debounce를 적용하고 이전 진행 중인 요청을 취소해 빠른 타이핑이 백엔드를 과부하시키지 않게 해 주세요.",
+            "es": "Aplica un Debounce de 300ms al buscador y cancela peticiones anteriores en vuelo para no saturar el backend al escribir rápido."
+          },
+          "why_i18n": {
+            "en": "Eliminates redundant intermediate calls and keeps live search smooth under fast keystrokes.",
+            "zh-HK": "砍走中間多餘請求同舊結果閃爍，令即時搜尋又順又慳資源。",
+            "zh-CN": "消除多余的中间请求与乱序闪烁，让实时搜索在快速输入下依然丝滑。",
+            "ja": "無駄な途中リクエストと古い応答のチラつきを防ぎ、高速入力でも検索UIを軽快に保ちます。",
+            "ko": "불필요한 중간 API 호출과 응답 꼬임을 없애 빠른 타이핑에서도 실시간 검색을 매끄럽게 유지합니다.",
+            "es": "Elimina llamadas intermedias redundantes y mantiene la búsqueda fluida al escribir con rapidez."
+          }
         },
         {
           "id": "idempotency",
@@ -194,7 +501,40 @@
           "prompt": "Make the write endpoint idempotent using a client-generated idempotency key so retries never create duplicate records.",
           "prompt_zh": "令寫入接口符合冪等性（Idempotency），用唯一識別鍵避免用戶重複點擊或重試產生雙重記錄。",
           "why": "Protects payments, forms, and sync pipelines from network retries and impatient double-clicks.",
-          "rarity": "EPIC"
+          "rarity": "EPIC",
+          "visual_id": "idempotency",
+          "local_i18n": {
+            "en": "",
+            "zh-HK": "冪等性",
+            "zh-CN": "幂等性",
+            "ja": "べき等性",
+            "ko": "멱등성",
+            "es": "Idempotencia"
+          },
+          "cue_i18n": {
+            "en": "double-clicking or retrying must never create two duplicate orders",
+            "zh-HK": "撳兩下或者網絡重試都唔會重複扣兩次錢或寫兩筆",
+            "zh-CN": "连点两下或网络重试也绝不能重复扣款或写入两条记录",
+            "ja": "ボタン連打や通信リトライが起きても二重決済や重複登録にならないようにする",
+            "ko": "버튼을 두 번 누르거나 재시도해도 중복 결제나 이중 저장이 되지 않게 하기",
+            "es": "hacer doble clic o reintentar nunca debe duplicar cobros ni registros"
+          },
+          "prompt_i18n": {
+            "en": "Guarantee Idempotency on the write endpoint using a client-generated idempotency key so retries never create duplicate records.",
+            "zh-HK": "令寫入接口符合冪等性（Idempotency），用客戶端唯一識別鍵確保重試或連撳唔會產生重複記錄。",
+            "zh-CN": "确保写入接口具备幂等性（Idempotency），通过客户端生成的唯一幂等键防止重试或连点产生重复记录。",
+            "ja": "クライアント生成キーで書き込みAPIの Idempotency を保証し、リトライや連打でも重複レコードが作られないようにしてください。",
+            "ko": "클라이언트가 생성한 고유 키로 쓰기 엔드포인트의 Idempotency를 보장해 재시도나 중복 클릭에도 레코드가 중복 생성되지 않게 하세요.",
+            "es": "Garantiza Idempotency en el endpoint de escritura mediante una clave única generada por el cliente para evitar registros duplicados en reintentos."
+          },
+          "why_i18n": {
+            "en": "Protects payments, forms, and sync pipelines from network retries and impatient double-clicks.",
+            "zh-HK": "保護付款、表單提交同資料同步流程，唔怕網絡斷線重試或者心急連撳兩下。",
+            "zh-CN": "保护支付、表单提交与同步任务免受网络超时重试或用户双击的重复污染。",
+            "ja": "決済・フォーム送信・データ同期を、通信リトライや焦ったダブルクリックによる重複事故から守ります。",
+            "ko": "결제, 폼 제출, 동기화 파이프라인을 네트워크 재시도와 성급한 더블클릭으로 인한 중복 사고로부터 안전하게 보호합니다.",
+            "es": "Protege pagos, formularios y sincronizaciones frente a reintentos de red y dobles clics accidentales."
+          }
         },
         {
           "id": "blast-radius-scope-guard",
@@ -204,9 +544,80 @@
           "prompt": "Restrict edits strictly to the named target files using a minimal surgical diff; leave unrelated modules and exports untouched.",
           "prompt_zh": "套用影響範圍鎖定（Blast-Radius Scope Guard），只對指定檔案做最小差異修改，唔好掂無關模組。",
           "why": "Keeps diffs reviewable and prevents collateral regressions during AI-assisted editing.",
-          "rarity": "EPIC"
+          "rarity": "EPIC",
+          "visual_id": "scope-guard",
+          "local_i18n": {
+            "en": "",
+            "zh-HK": "影響範圍鎖定／防誤改",
+            "zh-CN": "影响范围护栏／防误改",
+            "ja": "影響範囲ロック・スコープガード",
+            "ko": "영향 범위 잠금 · 스코프 가드",
+            "es": "Guardia de alcance quirúrgico"
+          },
+          "cue_i18n": {
+            "en": "fix this one button without rewriting three unrelated files",
+            "zh-HK": "改一粒掣唔好順手亂改我其他三個無關檔案",
+            "zh-CN": "只修这一个按钮，别顺手乱改其他三个无关文件",
+            "ja": "この1箇所だけ直して、関係ない別ファイルまで勝手に書き換えないで",
+            "ko": "이 버튼 하나만 고치고 상관없는 다른 파일 세 개는 절대 건드리지 마",
+            "es": "arregla solo este botón sin reescribir otros tres archivos que ya funcionan"
+          },
+          "prompt_i18n": {
+            "en": "Enforce a Blast-Radius Scope Guard: restrict edits strictly to the named target files using a minimal surgical diff and leave unrelated modules untouched.",
+            "zh-HK": "套用影響範圍鎖定（Blast-Radius Scope Guard），只對指定檔案做最小差異修改，完全唔好掂無關模組。",
+            "zh-CN": "启用影响范围护栏（Blast-Radius Scope Guard），仅对指定目标文件做最小外科手术式修改，保持无关模块原封不动。",
+            "ja": "Blast-Radius Scope Guard を適用し、指定ファイルのみに最小限の差分編集を行い、無関係なモジュールやエクスポートには一切触れないでください。",
+            "ko": "Blast-Radius Scope Guard를 적용해 지정된 대상 파일에만 최소한의 외과수술식 diff로 수정하고 관련 없는 모듈은 그대로 유지하세요.",
+            "es": "Aplica un Blast-Radius Scope Guard: limita los cambios estrictamente a los archivos indicados con un diff quirúrgico mínimo sin tocar otros módulos."
+          },
+          "why_i18n": {
+            "en": "Keeps diffs reviewable and prevents collateral regressions during AI-assisted editing.",
+            "zh-HK": "令每次改動清晰易審，防止 AI 順手重構搞壞原本正常運作嘅功能。",
+            "zh-CN": "让代码改动清晰可控、易于审查，防止 AI 顺手重构把原本正常的功能改坏。",
+            "ja": "差分をレビューしやすく保ち、AI編集時の巻き添えバグや意図しないデグレを防ぎます。",
+            "ko": "코드 변경분을 리뷰하기 쉽게 유지하고 AI 편집 중 멀쩡하던 기능이 깨지는 부수적 회귀 버그를 막아 줍니다.",
+            "es": "Mantiene los parches fáciles de revisar y evita regresiones colaterales al editar con IA."
+          }
         }
-      ]
+      ],
+      "cues_i18n": {
+        "en": [
+          "wait until typing stops before firing the search API",
+          "clicking submit twice shouldn't create duplicate records",
+          "fix this one bug without rewriting three other files",
+          "keep edits surgical with zero lazy placeholders"
+        ],
+        "zh-HK": [
+          "打字停手半秒先開始查，唔好每粒字都打爆後端",
+          "連撳兩下提交都唔應該重複寫入兩筆記錄",
+          "改一行 Bug 唔好順手亂改我其他三個檔案",
+          "鎖死修改範圍，唔准寫省略號偷懶"
+        ],
+        "zh-CN": [
+          "等打字停顿半秒再发搜索请求，别每敲一个字都查",
+          "连续点两次提交也绝不能生成两条重复记录",
+          "只修这一个 Bug，别顺手乱改其他三个文件",
+          "锁定修改范围，做最小改动且禁止省略代码"
+        ],
+        "ja": [
+          "1文字打つたびではなく入力が止まってから検索したい",
+          "送信ボタンを2回連打しても二重登録されないようにしたい",
+          "このバグ1つだけ直して、関係ないファイルは触らないで",
+          "変更範囲を最小限に絞って省略なしで出力してほしい"
+        ],
+        "ko": [
+          "한 글자 칠 때마다 검색하지 말고 타이핑이 멈추면 요청해 줘",
+          "버튼을 두 번 연속 눌러도 중복 데이터가 쌓이지 않게 해 줘",
+          "이 버그 하나만 고치고 다른 파일 세 개는 건드리지 마",
+          "수정 범위를 딱 잠그고 최소 변경만 적용해 줘"
+        ],
+        "es": [
+          "espera a que termine de escribir antes de lanzar la búsqueda",
+          "hacer doble clic en enviar no debe duplicar registros",
+          "arregla solo este error sin tocar otros tres archivos",
+          "aplica un cambio quirúrgico mínimo sin puntos suspensivos"
+        ]
+      }
     },
     {
       "id": "photo",
@@ -240,7 +651,40 @@
           "prompt": "Portrait shot at 85mm f/1.8 with shallow depth of field and soft circular bokeh, tack-sharp eye focus, natural skin texture.",
           "prompt_zh": "85mm f/1.8 人像攝影，淺景深（Shallow Depth of Field）配柔和散景（Bokeh），對焦雙眼銳利清晰。",
           "why": "Specifies real lens physics instead of 'make background blurry', producing authentic optical separation.",
-          "rarity": "RARE"
+          "rarity": "RARE",
+          "visual_id": "shallow-depth-of-field",
+          "local_i18n": {
+            "en": "",
+            "zh-HK": "淺景深／散景",
+            "zh-CN": "浅景深／焦外散景",
+            "ja": "浅い被写界深度・ボケ",
+            "ko": "얕은 피사계 심도 · 보케",
+            "es": "Poca profundidad de campo (Bokeh)"
+          },
+          "cue_i18n": {
+            "en": "sharp subject in front with a soft creamy blurred background",
+            "zh-HK": "前面人物清晰銳利，後面背景柔和矇晒",
+            "zh-CN": "前面主体清晰锐利，后面背景柔和虚化融化开",
+            "ja": "手前の人物だけにピントが合い、背景がふんわりとろけるようにボケる写真",
+            "ko": "앞쪽 인물만 또렷하고 뒤 배경은 부드럽고 크리미하게 흐려지는 사진",
+            "es": "sujeto nítido en primer plano con fondo suavemente desenfocado"
+          },
+          "prompt_i18n": {
+            "en": "Portrait shot at 85mm f/1.8 with Shallow Depth of Field and soft circular bokeh, tack-sharp eye focus, natural skin texture.",
+            "zh-HK": "85mm f/1.8 人像攝影，淺景深（Shallow Depth of Field）配柔和圓形散景（Bokeh），對焦雙眼銳利清晰並保留自然膚質。",
+            "zh-CN": "使用 85mm f/1.8 拍摄人像，呈现浅景深（Shallow Depth of Field）与柔和圆形散景（Bokeh），双眼对焦锐利，保留自然肌肤纹理。",
+            "ja": "85mm f/1.8 のポートレート撮影で、Shallow Depth of Field と柔らかな円形ボケ（Bokeh）を活かし、瞳に鋭くピントを合わせて自然な肌の質感を残してください。",
+            "ko": "85mm f/1.8 인물 사진으로 Shallow Depth of Field와 부드러운 원형 Bokeh를 적용하고, 눈동자에 칼핀을 맞추며 자연스러운 피부 질감을 살려 주세요.",
+            "es": "Retrato a 85mm f/1.8 con Shallow Depth of Field y bokeh circular suave, enfoque nítido en los ojos y textura de piel natural."
+          },
+          "why_i18n": {
+            "en": "Specifies real lens physics instead of 'make background blurry', producing authentic optical separation.",
+            "zh-HK": "直接講出真實焦距同光圈物理，比起齋講「整矇背景」更能做出自然光學立體分離感。",
+            "zh-CN": "直接指定真实焦段与光圈物理参数，比只说“把背景弄糊”更能生成自然的光学主体分离感。",
+            "ja": "「背景をぼかして」ではなく実際の焦点距離とF値を指定することで、本物の光学レンズらしい立体的な分離感が生まれます。",
+            "ko": "단순히 '배경 흐리게'라고 하는 대신 실제 렌즈 초점거리와 조리개 물리값을 지정해 자연스러운 광학 입체감을 만듭니다.",
+            "es": "Especificar física real de lente en vez de «fondo borroso» logra una separación óptica auténtica."
+          }
         },
         {
           "id": "chiaroscuro-lighting",
@@ -250,7 +694,40 @@
           "prompt": "Dramatic chiaroscuro Rembrandt lighting with a small triangle of light on the shadow cheek, deep velvety blacks, subtle rim light.",
           "prompt_zh": "戲劇性倫勃朗光（Rembrandt Lighting）配明暗對比（Chiaroscuro），背光面面頰保留倒三角高光，加幼邊緣輪廓光。",
           "why": "Names classic cinema lighting geometry so image models sculpt three-dimensional mood instantly.",
-          "rarity": "EPIC"
+          "rarity": "EPIC",
+          "visual_id": "chiaroscuro-lighting",
+          "local_i18n": {
+            "en": "",
+            "zh-HK": "明暗對比／倫勃朗光",
+            "zh-CN": "明暗对比／伦勃朗光",
+            "ja": "キアロスクーロ・レンブラント照明",
+            "ko": "키아로스쿠로 · 렘브란트 조명",
+            "es": "Claroscuro / Iluminación Rembrandt"
+          },
+          "cue_i18n": {
+            "en": "moody half-lit face emerging from rich cinema shadows",
+            "zh-HK": "一半面受光一半面藏喺深暗影入面，好有戲劇張力",
+            "zh-CN": "半边脸受光半边脸隐入浓郁暗影，极具戏剧张力",
+            "ja": "顔の片側に強い光、もう片側に深い影が落ちる重厚な映画ライティング",
+            "ko": "얼굴 한쪽은 빛을 받고 반대쪽은 깊은 그림자에 잠기는 극적인 시네마 조명",
+            "es": "iluminación dramática con medio rostro en sombra profunda de cine"
+          },
+          "prompt_i18n": {
+            "en": "Dramatic Chiaroscuro / Rembrandt Lighting with a small triangle of light on the shadow cheek, deep velvety blacks, and subtle rim light.",
+            "zh-HK": "戲劇性倫勃朗光（Rembrandt Lighting）配強烈明暗對比（Chiaroscuro），背光面面頰保留倒三角高光，暗位深邃再加幼細輪廓光。",
+            "zh-CN": "采用戏剧性的明暗对比（Chiaroscuro / Rembrandt Lighting），背光侧脸颊保留经典倒三角光斑，暗部深邃丝绒质感并带微弱轮廓光。",
+            "ja": "劇的な Chiaroscuro / Rembrandt Lighting を用い、影側の頬に小さな光の三角形を残しつつ、深みのある黒と繊細なリムライトを描いてください。",
+            "ko": "극적인 Chiaroscuro / Rembrandt Lighting을 적용해 그림자 진 뺨에 작은 역삼각형 하이라이트를 남기고 깊고 벨벳 같은 암부와 은은한 림라이트를 더해 주세요.",
+            "es": "Iluminación dramática Chiaroscuro / Rembrandt Lighting con un pequeño triángulo de luz en la mejilla en sombra, negros profundos y sutil luz de recorte."
+          },
+          "why_i18n": {
+            "en": "Names classic cinema lighting geometry so image models sculpt three-dimensional mood instantly.",
+            "zh-HK": "直接點名經典電影布光幾何，令生圖模型即刻塑造出立體五官同濃厚氛圍。",
+            "zh-CN": "直接点明经典电影布光几何结构，让图像模型瞬间雕琢出立体骨相与高级情绪感。",
+            "ja": "古典絵画や映画の照明幾何学を名指しすることで、AIが瞬時に立体的な陰影と重厚な空気感を造形します。",
+            "ko": "고전 영화 조명 기하학을 정확히 호명해 이미지 모델이 입체적인 골격과 깊이 있는 분위기를 즉시 조각하게 합니다.",
+            "es": "Nombrar la geometría clásica de iluminación cinematográfica esculpe volumen y atmósfera tridimensional al instante."
+          }
         },
         {
           "id": "golden-hour-rim-light",
@@ -260,9 +737,80 @@
           "prompt": "Captured during golden hour with warm low-angle backlight, delicate hair rim light, gentle atmospheric haze, balanced shadows.",
           "prompt_zh": "黃金時刻逆光（Golden Hour Backlight）拍攝，低角度暖金陽光勾出髮絲輪廓光，配輕微空氣霧感。",
           "why": "Replaces generic 'nice sunset vibe' with concrete sun angle, color temperature, and haze cues.",
-          "rarity": "RARE"
+          "rarity": "RARE",
+          "visual_id": "golden-hour-rim-light",
+          "local_i18n": {
+            "en": "",
+            "zh-HK": "黃金時刻逆光輪廓光",
+            "zh-CN": "黄金时刻逆光轮廓光",
+            "ja": "ゴールデンアワー逆光・リムライト",
+            "ko": "골든아워 역광 · 림라이트",
+            "es": "Contraluz de hora dorada"
+          },
+          "cue_i18n": {
+            "en": "warm low sunset light making hair and shoulders glow around the edges",
+            "zh-HK": "日落低角度暖金陽光喺頭髮同膊頭邊緣發光",
+            "zh-CN": "日落低角度暖金阳光在发丝与肩头边缘勾出一圈金光",
+            "ja": "夕暮れの低い太陽が背後から差し、髪や肩の輪郭が金色に輝く光景",
+            "ko": "해 질 녘 낮게 깔린 따뜻한 햇살이 머리카락과 어깨 테두리를 금빛으로 물들이는 느낌",
+            "es": "sol cálido y bajo del atardecer iluminando el borde del pelo y los hombros"
+          },
+          "prompt_i18n": {
+            "en": "Captured during Golden Hour Backlight with warm low-angle sun, delicate hair rim light, gentle atmospheric haze, and balanced shadows.",
+            "zh-HK": "以黃金時刻逆光（Golden Hour Backlight）拍攝，低角度暖金陽光勾出細緻髮絲輪廓光，配輕微空氣霧感同柔和暗部細節。",
+            "zh-CN": "在黄金时刻逆光（Golden Hour Backlight）下拍摄，低角度暖金斜阳勾勒细腻发丝轮廓光，带有轻柔空气薄雾感与均衡暗部层次。",
+            "ja": "Golden Hour Backlight の低い暖色の太陽光で撮影し、繊細な髪のリムライトと柔らかな空気の霞、潰れない自然なシャドウを表現してください。",
+            "ko": "Golden Hour Backlight의 낮고 따뜻한 역광 아래 섬세한 머리카락 림라이트와 은은한 대기 헤이즈, 균형 잡힌 그림자 디테일을 담아 주세요.",
+            "es": "Capturado con Golden Hour Backlight de sol cálido en ángulo bajo, delicada luz de borde en el cabello, bruma atmosférica suave y sombras equilibradas."
+          },
+          "why_i18n": {
+            "en": "Replaces generic 'nice sunset vibe' with concrete sun angle, color temperature, and haze cues.",
+            "zh-HK": "用具體太陽入射角、色溫同空氣霧感代替含糊嘅「靚靚日落感」，畫面即刻更有電影層次。",
+            "zh-CN": "用具体的太阳高度角、色温和空气雾感替代笼统的“好看夕阳感”，画面立刻富有电影质感。",
+            "ja": "曖昧な「きれいな夕日感」を具体的な太陽角度・色温度・空気感の指示に置き換え、映画のような質感を引き出します。",
+            "ko": "막연한 '예쁜 노을 느낌' 대신 구체적인 태양 각도와 색온도, 대기 질감을 지정해 영화 같은 장면을 만듭니다.",
+            "es": "Sustituye un vago «ambiente de atardecer» por ángulo solar, temperatura de color y bruma concretos."
+          }
         }
-      ]
+      ],
+      "cues_i18n": {
+        "en": [
+          "blurry creamy background with sharp focus on the eyes",
+          "dramatic moody half-shadow lighting across the face",
+          "warm sunset glow outlining the hair from behind",
+          "cinematic portrait that feels shot on a real lens"
+        ],
+        "zh-HK": [
+          "後面背景柔和矇晒，淨係前面人物雙眼超清",
+          "一半面光一半面暗，好有電影戲劇感",
+          "日落金色暖光由後面勾出頭髮發光邊緣",
+          "好似真相機大光圈鏡頭拍出嚟嘅立體質感"
+        ],
+        "zh-CN": [
+          "背景柔和虚化，只有前面人物双眼清晰锐利",
+          "半边脸亮半边脸暗，充满电影戏剧张力",
+          "日落暖金色逆光从背后勾勒出发丝发光轮廓",
+          "像真实大光圈定焦镜头拍出来的光学层次感"
+        ],
+        "ja": [
+          "背景をとろけるようにぼかして瞳だけにピントを合わせたい",
+          "顔の半分に劇的な陰影が落ちる映画のような照明にしたい",
+          "夕暮れの温かい逆光で髪の輪郭をきらっと光らせたい",
+          "本物の単焦点レンズで撮ったような立体感を出したい"
+        ],
+        "ko": [
+          "배경은 부드럽게 날리고 인물 눈동자만 또렷하게 찍고 싶어",
+          "얼굴 반쪽에 극적인 그림자가 지는 영화 같은 조명을 원해",
+          "해 질 녘 따뜻한 역광으로 머리카락 테두리가 빛나게 해 줘",
+          "실제 대구경 렌즈로 촬영한 듯한 깊이감을 살리고 싶어"
+        ],
+        "es": [
+          "fondo desenfocado y cremoso con enfoque nítido en los ojos",
+          "iluminación dramática de medio rostro en sombra tipo cine",
+          "cálido contraluz de atardecer perfilando el cabello",
+          "retrato cinematográfico con física real de lente óptica"
+        ]
+      }
     },
     {
       "id": "audio",
@@ -296,7 +844,40 @@
           "prompt": "Apply sidechain compression to the synth pad triggered by the kick drum with fast attack and musical 180ms release for breathing groove.",
           "prompt_zh": "喺 synth pad 加側鏈壓縮（Sidechain Compression），由 kick drum 觸發，快 attack 同約 180ms release 造出呼吸律動。",
           "why": "Carves instant rhythmic space in dense mixes so drums punch through without raising master volume.",
-          "rarity": "EPIC"
+          "rarity": "EPIC",
+          "visual_id": "sidechain-compression",
+          "local_i18n": {
+            "en": "",
+            "zh-HK": "側鏈壓縮",
+            "zh-CN": "侧链压缩",
+            "ja": "サイドチェイン・コンプレッション",
+            "ko": "사이드체인 컴프레션",
+            "es": "Compresión Sidechain"
+          },
+          "cue_i18n": {
+            "en": "music pumps and ducks down briefly every time the kick drum hits",
+            "zh-HK": "大鼓一打落去，背景 bass 同合成器即刻縮細一下再彈返起",
+            "zh-CN": "底鼓一踩下去，贝斯和铺底音乐立刻压低一下再呼吸般回升",
+            "ja": "キックが鳴るたびにベースやシンセが一瞬下がってうねるようなグルーヴが出る",
+            "ko": "킥 드럼이 칠 때마다 베이스와 패드 소리가 살짝 움츠러들었다 올라오는 펌핑감",
+            "es": "el bajo y los sintetizadores se agachan un instante con cada golpe de bombo"
+          },
+          "prompt_i18n": {
+            "en": "Apply Sidechain Compression to the synth pad triggered by the kick drum with fast attack and musical 180ms release for breathing groove.",
+            "zh-HK": "喺 synth pad 加側鏈壓縮（Sidechain Compression），由 kick drum 觸發，設定快 attack 同 180ms release 做出呼吸律動感。",
+            "zh-CN": "在合成器铺底轨上添加由底鼓触发的侧链压缩（Sidechain Compression），采用快速起音与 180ms 释放时间营造呼吸律动感。",
+            "ja": "シンセパッドにキックトリガーの Sidechain Compression をかけ、速いアタックと心地よい180msリリースで呼吸するようなグルーヴを作ってください。",
+            "ko": "신스 패드에 킥 드럼이 트리거하는 Sidechain Compression을 걸고, 빠른 어택과 180ms 릴리스로 숨 쉬는 듯한 그루브를 만들어 주세요.",
+            "es": "Aplica Sidechain Compression al pad de sintetizador disparado por el bombo, con ataque rápido y liberación musical de 180ms."
+          },
+          "why_i18n": {
+            "en": "Carves instant rhythmic space in dense mixes so drums punch through without raising master volume.",
+            "zh-HK": "喺密集混音入面騰出節奏空間，唔使推爆總音量都令鼓聲粒粒清脆有力。",
+            "zh-CN": "在密集的混音中自动让出低频与律动空间，无需推高总音量就能让鼓点清晰穿透。",
+            "ja": "音の詰まったミックスにリズムの隙間を作り、全体音量を上げずにキックの抜けと迫力を際立たせます。",
+            "ko": "빽빽한 믹스 안에서 리듬 공간을 즉시 확보해 마스터 볼륨을 높이지 않고도 드럼의 펀치감을 살려 줍니다.",
+            "es": "Abre espacio rítmico en mezclas densas para que la batería pegue con claridad sin subir el volumen maestro."
+          }
         },
         {
           "id": "high-pass-filter",
@@ -306,7 +887,40 @@
           "prompt": "Insert a clean high-pass filter at 90Hz with a 12dB/oct slope on dialogue tracks to clear sub-rumble without thinning warmth.",
           "prompt_zh": "喺人聲軌加 90Hz 高通濾波器（High-Pass Filter，12dB/oct 斜率），濾走底層轟轟聲又保留聲音厚度。",
           "why": "Eliminates invisible low-frequency buildup that makes recordings sound boomy and muddy.",
-          "rarity": "RARE"
+          "rarity": "RARE",
+          "visual_id": "eq-curve",
+          "local_i18n": {
+            "en": "",
+            "zh-HK": "高通濾波器（切低頻）",
+            "zh-CN": "高通滤波器（低切）",
+            "ja": "ハイパスフィルター（ローカット）",
+            "ko": "하이패스 필터 (로우컷)",
+            "es": "Filtro de paso alto (HPF)"
+          },
+          "cue_i18n": {
+            "en": "clean out muddy low air-conditioner rumble under a voice recording",
+            "zh-HK": "剪走人聲錄音底層冷氣同撞咪嗰浸轟轟低頻雜音",
+            "zh-CN": "切掉人声录音底层空调声和碰麦带来的轰隆低频浑浊声",
+            "ja": "声の録音に混ざったエアコンのゴーッという低い振動音だけをきれいに削る",
+            "ko": "목소리 녹음 아래쪽에 깔린 웅웅거리는 저음 울림과 탁한 소리를 깔끔하게 깎아내기",
+            "es": "eliminar el retumbo grave de aire acondicionado o golpes de micro bajo la voz"
+          },
+          "prompt_i18n": {
+            "en": "Insert a clean High-Pass Filter (HPF) at 90Hz with a 12dB/oct slope on dialogue tracks to clear sub-rumble without thinning vocal warmth.",
+            "zh-HK": "喺對白人聲軌加 90Hz 高通濾波器（High-Pass Filter，12dB/oct 斜率），濾走底層低頻轟鳴同時保留人聲溫暖厚度。",
+            "zh-CN": "在对白音轨插入 90Hz、12dB/oct 斜率的高通滤波器（High-Pass Filter），干净去除超低频轰鸣且不损失人声温暖度。",
+            "ja": "セリフのトラックに 90Hz・12dB/oct の High-Pass Filter (HPF) を挿入し、声の温かみを損なわずに不要な低域ノイズだけを除去してください。",
+            "ko": "대사 트랙에 90Hz, 12dB/oct 기울기의 High-Pass Filter (HPF)를 걸어 목소리의 따뜻함은 유지하면서 불필요한 초저역 울림만 제거해 주세요.",
+            "es": "Inserta un High-Pass Filter (HPF) limpio a 90Hz con pendiente de 12dB/oct en las pistas de diálogo para limpiar graves sin adelgazar la voz."
+          },
+          "why_i18n": {
+            "en": "Eliminates invisible low-frequency buildup that makes recordings sound boomy and muddy.",
+            "zh-HK": "清走聽唔清但佔滿能量嘅低頻堆積，混音即刻乾淨通透唔再混濁。",
+            "zh-CN": "清除不易察觉却吞噬动态余量的低频堆积，让录音瞬间干净通透不再发闷。",
+            "ja": "耳につきにくい低域エネルギーの濁りを整理し、録音やミックス全体の透明感とヘッドルームを一気に改善します。",
+            "ko": "눈에 띄지 않게 쌓여 소리를 답답하고 뭉개지게 만드는 저역 에너지를 정리해 믹스를 한결 선명하게 만듭니다.",
+            "es": "Elimina la acumulación invisible de graves que vuelve las grabaciones turbias y retumbantes."
+          }
         },
         {
           "id": "foley-sound-design",
@@ -316,9 +930,80 @@
           "prompt": "Layer subtle foley textures (soft cloth rustle, ceramic tap) over continuous room tone so dialogue edits blend seamlessly.",
           "prompt_zh": "喺畫面疊加細緻擬音（Foley，如衫袖摩擦、杯碟輕碰）同連續環境底噪（Room Tone），令剪接位自然唔突兀。",
           "why": "Stops clean digital audio from feeling sterile or jarring between cuts.",
-          "rarity": "RARE"
+          "rarity": "RARE",
+          "visual_id": "foley-sound-design",
+          "local_i18n": {
+            "en": "",
+            "zh-HK": "擬音與環境底噪",
+            "zh-CN": "拟音与环境底噪",
+            "ja": "フォーリー音とルームトーン",
+            "ko": "폴리 사운드와 룸톤",
+            "es": "Efectos Foley y tono de sala"
+          },
+          "cue_i18n": {
+            "en": "layer subtle footsteps, cloth rustle, and room air so cuts feel real",
+            "zh-HK": "加返細微腳步聲、衣袖聲同空間底噪，令剪接位唔會突然死寂",
+            "zh-CN": "叠加上细微脚步声、衣料摩擦声和房间底噪，让剪辑点自然不断层",
+            "ja": "足音や衣擦れ、部屋のわずかな空気音を重ねて映像の切り替わりを自然にする",
+            "ko": "발소리와 옷 스치는 소리, 공간의 잔잔한 공기음을 깔아 편집 구간을 자연스럽게 잇기",
+            "es": "añadir pasos sutiles, roce de ropa y aire de habitación para unir los cortes"
+          },
+          "prompt_i18n": {
+            "en": "Layer subtle Foley & Room Tone textures (soft cloth rustle, ceramic tap, continuous room air) so dialogue edits blend seamlessly.",
+            "zh-HK": "喺畫面疊加細緻擬音同環境底噪（Foley & Room Tone，如衫袖摩擦、杯碟輕碰同連續空間空氣聲），令對白剪接自然無痕。",
+            "zh-CN": "在画面下铺设细腻的拟音与环境底噪（Foley & Room Tone，如衣料轻擦、瓷杯轻放与连续室内空气音），让对白剪辑无缝衔接。",
+            "ja": "繊細な Foley & Room Tone（衣擦れ、器を置く音、途切れない部屋の空気音）を重ねて、セリフの編集点を違和感なく溶け込ませてください。",
+            "ko": "섬세한 Foley & Room Tone(옷깃 스침, 찻잔 닿는 소리, 끊기지 않는 실내 공기음)을 레이어링해 대사 편집 지점이 자연스럽게 이어지게 해 주세요.",
+            "es": "Superpón texturas sutiles de Foley & Room Tone (roce de tela, toque cerámico y aire continuo de sala) para fundir los cortes de diálogo."
+          },
+          "why_i18n": {
+            "en": "Stops clean digital audio from feeling sterile or jarring between cuts.",
+            "zh-HK": "避免數碼錄音乾爭爭或者剪接位突然斷氣，令畫面即刻有真實臨場質感。",
+            "zh-CN": "消除数字音频过于干瘪空洞的塑料感，避免剪辑切点出现突兀的静音断层。",
+            "ja": "デジタル音声の無機質な途切れ感をなくし、映像にリアルな手触りと空間の実在感を与えます。",
+            "ko": "디지털 오디오가 지나치게 메마르거나 컷마다 뚝뚝 끊기는 어색함을 없애고 현장감을 불어넣습니다.",
+            "es": "Evita que el audio digital limpio suene estéril o brusco entre cada corte de edición."
+          }
         }
-      ]
+      ],
+      "cues_i18n": {
+        "en": [
+          "make the background music duck whenever the kick drum hits",
+          "remove low muddy rumble from vocals without losing warmth",
+          "add subtle real-world footsteps, cloth rustle, and room air",
+          "keep dialogue cuts smooth instead of dead digital silence"
+        ],
+        "zh-HK": [
+          "大鼓一打落去，背景音樂就自動縮細讓位",
+          "剪走人聲底層轟轟聲低頻雜音，但保留溫暖厚度",
+          "加返真實細微腳步聲、衫袖摩擦同空間空氣感",
+          "令對白剪接位自然銜接，唔好突然死寂斷開"
+        ],
+        "zh-CN": [
+          "底鼓一响背景音乐就自动压低让出空间",
+          "切掉人声底部的低频轰鸣浑浊感，同时保留声音温暖度",
+          "补上细腻的真实脚步声、衣料摩擦声和房间空气感",
+          "让对白剪辑点自然过渡，不要出现突兀的死寂"
+        ],
+        "ja": [
+          "キックが鳴る瞬間だけ背景のシンセ音量を自動で下げたい",
+          "声の温かみを残したまま低音のモコモコした濁りだけ切りたい",
+          "リアルな足音や衣擦れ、部屋の空気感をさりげなく重ねたい",
+          "セリフの編集点が不自然に途切れないようになじませたい"
+        ],
+        "ko": [
+          "킥 드럼이 칠 때마다 배경 음악 볼륨이 살짝 줄어들게 하고 싶어",
+          "목소리의 따뜻함은 살리고 아래쪽 먹먹한 저음 노이즈만 걷어내 줘",
+          "자연스러운 발자국 소리랑 옷 스치는 소리, 공간 공기감을 더하고 싶어",
+          "대사 편집 구간이 뚝 끊기지 않고 매끄럽게 이어지게 해 줘"
+        ],
+        "es": [
+          "haz que la música baje un instante cada vez que golpea el bombo",
+          "limpia el retumbo grave y turbio de la voz sin perder calidez",
+          "añade pasos sutiles, roce de tela y aire natural de sala",
+          "suaviza los cortes de diálogo para que no suenen artificiales"
+        ]
+      }
     },
     {
       "id": "arch",
@@ -352,7 +1037,40 @@
           "prompt": "Minimalist concrete pavilion featuring a dramatic 6-meter cantilever roof casting crisp geometric shadows across pale timber decking.",
           "prompt_zh": "極簡清水模展館，採用 6 米長懸挑結構（Cantilever）屋頂，喺淺色木平台投射銳利幾何光影。",
           "why": "Pins down structural engineering language that creates believable, dramatic silhouettes.",
-          "rarity": "EPIC"
+          "rarity": "EPIC",
+          "visual_id": "cantilever",
+          "local_i18n": {
+            "en": "",
+            "zh-HK": "懸挑結構",
+            "zh-CN": "悬挑结构",
+            "ja": "キャンチレバー（片持ち梁構造）",
+            "ko": "캔틸레버 (외팔보 구조)",
+            "es": "Voladizo (Cantilever)"
+          },
+          "cue_i18n": {
+            "en": "a balcony or roof projecting out into mid-air with no pillars under the tip",
+            "zh-HK": "一端固定、另一端凌空伸出半空完全冇柱撐住嘅陽台或屋頂",
+            "zh-CN": "一端固定、另一端凌空伸出没有任何立柱支撑的阳台或屋顶",
+            "ja": "片側だけで支えられ、先端の下に柱がないまま空中へ張り出した屋根やテラス",
+            "ko": "한쪽 끝만 고정된 채 아래 기둥 없이 허공으로 길게 돌출된 지붕이나 발코니",
+            "es": "un techo o balcón que sobresale al aire sin columnas de apoyo debajo"
+          },
+          "prompt_i18n": {
+            "en": "Minimalist concrete pavilion featuring a dramatic 6-meter Cantilever roof casting crisp geometric shadows across pale timber decking.",
+            "zh-HK": "極簡清水模展館，採用 6 米長懸挑結構（Cantilever）屋頂，喺淺色木平台投射出銳利幾何光影。",
+            "zh-CN": "极简清水混凝土展馆，采用长达 6 米的无柱悬挑结构（Cantilever）屋顶，在浅色木甲板上投下利落的几何光影。",
+            "ja": "ミニマルな打ちっぱなしコンクリートのパビリオンで、6メートル張り出した Cantilever の屋根が淡いウッドデッキにくっきりした幾何学的な影を落としている建築写真。",
+            "ko": "미니멀한 노출 콘크리트 파빌리온으로, 기둥 없이 6미터 뻗어 나온 Cantilever 지붕이 밝은 목재 데크 위에 선명한 기하학적 그림자를 드리우게 묘사해 주세요.",
+            "es": "Pabellón minimalista de hormigón con una cubierta en Cantilever de 6 metros sin columnas que proyecta sombras geométricas nítidas sobre madera clara."
+          },
+          "why_i18n": {
+            "en": "Pins down structural engineering language that creates believable, dramatic silhouettes.",
+            "zh-HK": "用準確建築結構術語鎖定力學比例，令生圖或設計方案呈現出真實震撼嘅無柱輪廓。",
+            "zh-CN": "使用精准的结构工程术语，让建筑渲染图与设计方案生成真实可信、富有张力的悬空轮廓。",
+            "ja": "構造工学の正確な用語を使うことで、物理的な説得力と劇的なシルエットを両立した建築表現が得られます。",
+            "ko": "정확한 구조공학 용어를 지정해 물리적으로 설득력 있으면서도 극적인 건축 실루엣을 만들어 냅니다.",
+            "es": "Fija lenguaje real de ingeniería estructural para lograr siluetas dramáticas y físicamente creíbles."
+          }
         },
         {
           "id": "fenestration-clerestory",
@@ -362,7 +1080,40 @@
           "prompt": "Bring diffuse north daylight indoors via continuous clerestory windows along the roofline while maintaining wall privacy and display space.",
           "prompt_zh": "沿屋頂線開一排高側天窗（Clerestory Window），引入柔和北向自然光之餘同時保障私隱同留出牆身空間。",
           "why": "Solves daylighting and privacy simultaneously with one classic architectural term.",
-          "rarity": "RARE"
+          "rarity": "RARE",
+          "visual_id": "fenestration-clerestory",
+          "local_i18n": {
+            "en": "",
+            "zh-HK": "高側天窗",
+            "zh-CN": "高侧窗／天际采光带",
+            "ja": "クレアストーリー窓（高窓）",
+            "ko": "클레어스토리 창 (고측창)",
+            "es": "Ventana de clerestorio"
+          },
+          "cue_i18n": {
+            "en": "a strip of high windows near the roofline for natural light and wall privacy",
+            "zh-HK": "貼近天花屋頂開一排高窗採光，街外望唔入又留返整幅牆放嘢",
+            "zh-CN": "贴近屋顶高处开一排长条窗引入自然光，既保护隐私又留出完整墙面",
+            "ja": "外からの視線を遮り壁面も使えるよう、天井近くに横長に並べて光を入れる高窓",
+            "ko": "외부 시선은 차단하고 벽면 수납공간은 살리면서 천장 가까이 자연광을 들이는 높은 가로창",
+            "es": "franja alta de ventanas junto al techo que deja entrar luz sin perder privacidad"
+          },
+          "prompt_i18n": {
+            "en": "Bring diffuse north daylight indoors via continuous Clerestory Window bands along the roofline while preserving wall privacy and shelving space.",
+            "zh-HK": "沿屋頂線設計連續高側天窗（Clerestory Window），引入柔和北向自然光，同時保障室內私隱同保留完整牆身空間。",
+            "zh-CN": "沿屋顶线布置连续的高侧窗（Clerestory Window），引入柔和均匀的北向自然光，同时兼顾室内隐私与完整墙面利用。",
+            "ja": "屋根ラインに沿った連続する Clerestory Window から柔らかな北側の自然光を取り込み、プライバシーと壁面の展示スペースを両立させてください。",
+            "ko": "지붕선을 따라 이어지는 연속 Clerestory Window로 은은한 북향 자연광을 들이면서 실내 프라이버시와 벽면 활용 공간을 함께 확보해 주세요.",
+            "es": "Introduce luz natural difusa mediante una franja continua de Clerestory Window junto al techo, conservando privacidad y paredes libres."
+          },
+          "why_i18n": {
+            "en": "Solves daylighting and privacy simultaneously with one classic architectural term.",
+            "zh-HK": "一個經典建築詞彙同時解決自然採光、私隱保護同牆面收納三大室內設計難題。",
+            "zh-CN": "用一个经典建筑术语同时解决自然采光、隐私保护与墙面空间利用三大需求。",
+            "ja": "採光・プライバシー・壁面確保という3つの設計課題を、たった1つの建築専門用語で的確に指示できます。",
+            "ko": "채광과 프라이버시, 벽면 공간 확보라는 세 가지 건축 과제를 단 하나의 정확한 전문 용어로 동시에 해결합니다.",
+            "es": "Resuelve iluminación natural y privacidad al mismo tiempo con un solo término arquitectónico preciso."
+          }
         },
         {
           "id": "chamfer-vs-fillet",
@@ -372,9 +1123,80 @@
           "prompt": "Machine the anodized aluminum enclosure with a crisp 1.5mm 45-degree chamfer along top edges and ergonomic R4 fillets at grip corners.",
           "prompt_zh": "陽極氧化鋁外殼頂邊用 1.5mm 45 度斜切倒角（Chamfer）展現利落感，握持轉角用 R4 圓角（Fillet）提升手感。",
           "why": "Distinguishes tactile hardware aesthetics precisely in CAD briefs and product renders.",
-          "rarity": "RARE"
+          "rarity": "RARE",
+          "visual_id": "chamfer-vs-fillet",
+          "local_i18n": {
+            "en": "",
+            "zh-HK": "倒角（斜切）vs 圓角",
+            "zh-CN": "倒角（斜切）vs 圆角",
+            "ja": "面取り（チャンファー）vs フィレット（R角）",
+            "ko": "챔퍼(모따기) vs 필렛(라운딩)",
+            "es": "Chaflán (Chamfer) vs. Redondeo (Fillet)"
+          },
+          "cue_i18n": {
+            "en": "crisp 45-degree beveled metal edge versus smooth rounded corner radius",
+            "zh-HK": "金屬外殼邊緣用 45 度利落斜切邊，定係順滑圓潤轉角",
+            "zh-CN": "硬件外壳边缘做成 45 度利落斜切面，还是顺滑圆弧过渡角",
+            "ja": "アルミ筐体の角をキラッと光る45度の斜めカットにするか、手に馴染む丸角にするか",
+            "ko": "알루미늄 하우징 모서리를 날렵한 45도 사선 컷으로 할지 손에 감기는 둥근 모서리로 할지",
+            "es": "borde metálico biselado en ángulo recto de 45° frente a esquina curva suave"
+          },
+          "prompt_i18n": {
+            "en": "Machine the anodized aluminum enclosure with a crisp 1.5mm 45-degree Chamfer along top edges and ergonomic R4 Fillet radii at grip corners.",
+            "zh-HK": "陽極氧化鋁外殼頂邊用 1.5mm 45 度斜切倒角（Chamfer）做出金屬高光線，手握轉角位則用 R4 圓角（Fillet）提升手感。",
+            "zh-CN": "阳极氧化铝外壳顶边采用 1.5mm 45 度斜切倒角（Chamfer）凸显精密高光，握持转角处采用 R4 圆角（Fillet）兼顾舒适手感。",
+            "ja": "アルマイト筐体の上端エッジには 1.5mm・45度のシャープな Chamfer を施し、手が触れる四隅には人間工学的な R4 の Fillet を指定してください。",
+            "ko": "아노다이징 알루미늄 하우징 상단 모서리에는 1.5mm 45도 Chamfer를 넣어 정밀한 하이라이트를 살리고, 손에 쥐는 코너에는 R4 Fillet을 적용해 그립감을 높여 주세요.",
+            "es": "Mecaniza la carcasa de aluminio anodizado con un Chamfer nítido de 1.5mm a 45° en bordes superiores y Fillet ergonómico R4 en las esquinas de agarre."
+          },
+          "why_i18n": {
+            "en": "Distinguishes tactile hardware aesthetics precisely in CAD briefs and product renders.",
+            "zh-HK": "喺工業設計、CAD 圖同產品渲染入面精準區分硬朗鑽石切邊同溫潤圓角質感。",
+            "zh-CN": "在工业设计需求、CAD 建模与产品渲染中精准区分硬朗切边与圆润导角的工艺细节。",
+            "ja": "CAD設計やプロダクトCGにおいて、シャープな反射エッジと滑らかなR加工の質感を正確に描き分けられます。",
+            "ko": "CAD 브리프와 제품 렌더링에서 날렵한 금속 커팅 광택과 부드러운 곡면 마감 디테일을 정확히 구분해 줍니다.",
+            "es": "Distingue con exactitud la estética táctil del hardware en especificaciones CAD y renders de producto."
+          }
         }
-      ]
+      ],
+      "cues_i18n": {
+        "en": [
+          "a dramatic floating roof overhang with zero pillars underneath",
+          "high strip windows near the ceiling for daylight and privacy",
+          "beveled flat 45-degree edge versus smooth rounded corner",
+          "minimalist concrete and warm timber with sharp sun shadows"
+        ],
+        "zh-HK": [
+          "凌空伸出嚟完全冇柱撐住嘅屋頂或者陽台",
+          "牆頂開一排高窗採光，出面又唔會望到入嚟",
+          "外殼邊角應該磨斜切定係磨圓滑好？",
+          "極簡清水模配淺木色同利落幾何日照陰影"
+        ],
+        "zh-CN": [
+          "悬空伸出去、底下没有柱子支撑的屋顶或阳台",
+          "靠近屋顶开一排高窗采光，同时保护室内隐私",
+          "外壳边缘做成 45 度斜切角还是圆润过渡角",
+          "极简清水混凝土配浅色木饰面与利落几何光影"
+        ],
+        "ja": [
+          "下に柱が一本もないまま空中に突き出た劇的な屋根やバルコニー",
+          "視線を遮りながら柔らかい自然光を取り込む天井近くの横長窓",
+          "筐体の角を45度に斜めカットするか滑らかに丸めるか使い分けたい",
+          "打ちっぱなしコンクリートと木材に幾何学的な影を落としたい"
+        ],
+        "ko": [
+          "아래에 기둥 하나 없이 공중으로 길게 뻗어 나온 지붕이나 발코니",
+          "사생활은 지키면서 천장 가까이에서 자연광을 들이는 높은 가로창",
+          "모서리를 45도로 비스듬히 깎을지 부드럽게 둥글릴지 구분하고 싶어",
+          "노출 콘크리트와 따뜻한 목재 위에 또렷한 그림자를 드리우고 싶어"
+        ],
+        "es": [
+          "un techo o balcón volado en el aire sin columnas debajo",
+          "ventanas altas junto al techo para dar luz natural con privacidad",
+          "borde biselado a 45 grados frente a esquina redondeada suave",
+          "hormigón minimalista y madera cálida con sombras geométricas"
+        ]
+      }
     },
     {
       "id": "gamedev",
@@ -408,7 +1230,40 @@
           "prompt": "Add 60ms hitstop freeze frames plus a 3px damped screen shake and white flash tint on heavy melee impacts to heighten punchiness.",
           "prompt_zh": "喺重擊命中時加入 60ms 頓幀（Hitstop）、3px 衰減震屏同 1 格白閃，即時拉滿打擊感。",
           "why": "Turns floaty animations into crisp, weighty combat feel with just a few lines of timing code.",
-          "rarity": "EPIC"
+          "rarity": "EPIC",
+          "visual_id": "hitstop",
+          "local_i18n": {
+            "en": "",
+            "zh-HK": "頓幀／打擊定格",
+            "zh-CN": "顿帧／打击定格",
+            "ja": "ヒットストップ",
+            "ko": "히트스톱 (타격 역경직)",
+            "es": "Hitstop (Pausa de impacto)"
+          },
+          "cue_i18n": {
+            "en": "briefly freeze attacker and target for a split second on heavy impact",
+            "zh-HK": "重擊砍中敵人嗰一瞬間定格幾十毫秒，令一刀好有重量感",
+            "zh-CN": "重击命中敌人的瞬间定格几十毫秒，让挥砍充满分量感",
+            "ja": "強攻撃が当たった瞬間に数フレームだけ動きを止めて重い手応えを出す",
+            "ko": "강공격이 명중하는 찰나에 몇 프레임 동안 움직임을 멈춰 묵직한 타격감을 주기",
+            "es": "congelar unas milésimas la animación al conectar un golpe fuerte para dar peso"
+          },
+          "prompt_i18n": {
+            "en": "Add 60ms Hitstop freeze frames plus a 3px damped screen shake and 1-frame white flash tint on heavy melee impacts to heighten combat punchiness.",
+            "zh-HK": "喺近戰重擊命中時加入 60ms 頓幀（Hitstop）、3px 衰減震屏同 1 格白閃，即時拉滿戰鬥打擊感。",
+            "zh-CN": "在近战重击命中时加入 60ms 顿帧（Hitstop），配合 3px 衰减震屏与 1 帧受击白闪，瞬间拉满打击感。",
+            "ja": "近接の強攻撃ヒット時に60msの Hitstop（フレーム停止）と3pxの減衰画面シェイク、1フレームの白フラッシュを加えて打撃の重みを演出してください。",
+            "ko": "근접 강공격 적중 시 60ms Hitstop 프리즈와 3px 감쇠 화면 흔들림, 1프레임 화이트 플래시를 넣어 묵직한 타격감을 살려 주세요.",
+            "es": "Añade 60ms de Hitstop al impactar golpes cuerpo a cuerpo pesados, junto con vibración amortiguada de 3px y destello blanco de 1 fotograma."
+          },
+          "why_i18n": {
+            "en": "Turns floaty animations into crisp, weighty combat feel with just a few lines of timing code.",
+            "zh-HK": "只靠幾行時間控制代碼，就可以將輕飄飄嘅揮刀動作變成拳拳到肉嘅爽快手感。",
+            "zh-CN": "只需几行时间控制代码，就能把轻飘飘的攻击动画变成刀刀到肉的扎实手感。",
+            "ja": "わずか数行のタイミング制御だけで、軽い空振り感のあった攻撃モーションに気持ちよい重みと手応えが宿ります。",
+            "ko": "단 몇 줄의 타이밍 제어 코드만으로 가볍고 허전하던 공격 모션을 묵직하고 손맛 나는 전투 감각으로 바꿔 줍니다.",
+            "es": "Transforma animaciones ligeras en combate contundente con apenas unas líneas de control temporal."
+          }
         },
         {
           "id": "coyote-time",
@@ -418,7 +1273,40 @@
           "prompt": "Implement 100ms coyote time and 120ms jump buffering so platformer leaps feel responsive near ledges and slightly before landing.",
           "prompt_zh": "加入 100ms 土狼時間（Coyote Time）同 120ms 跳躍預輸入緩衝，令跳躍手感順滑唔會覺得食鍵。",
           "why": "The hidden secret behind great platformers—players feel skilled instead of cheated by pixel edges.",
-          "rarity": "EPIC"
+          "rarity": "EPIC",
+          "visual_id": "coyote-time",
+          "local_i18n": {
+            "en": "",
+            "zh-HK": "土狼時間（離台寬容跳躍）",
+            "zh-CN": "土狼时间（离台宽容跳跃）",
+            "ja": "コヨーテタイム（足場猶予ジャンプ）",
+            "ko": "코요테 타임 (발판 이탈 점프 유예)",
+            "es": "Coyote Time (Margen de salto en borde)"
+          },
+          "cue_i18n": {
+            "en": "still let the player jump for a tiny moment right after running off a ledge",
+            "zh-HK": "角色啱啱跑出平台邊緣少少先撳跳，依然寬容畀佢跳得起",
+            "zh-CN": "角色刚跑出平台边缘一小会儿才按跳跃，依然宽容地允许起跳",
+            "ja": "足場の端からほんの一瞬はみ出た直後にジャンプを押してもちゃんと飛べるようにする",
+            "ko": "발판 끝을 막 벗어난 직후 아주 짧은 순간에는 점프 버튼을 눌러도 정상적으로 뛰게 해 주기",
+            "es": "permitir saltar unas milésimas después de salir corriendo del borde de una plataforma"
+          },
+          "prompt_i18n": {
+            "en": "Implement 100ms Coyote Time after leaving grounded ledges plus 120ms jump input buffering so platformer leaps feel responsive and fair.",
+            "zh-HK": "加入離開平台後 100ms 土狼時間（Coyote Time）同落地前 120ms 跳躍預輸入緩衝，令跳台手感順滑唔會覺得食鍵。",
+            "zh-CN": "实现离开平台边缘后的 100ms 土狼时间（Coyote Time）以及落地前 120ms 的跳跃输入缓冲，让平台跳跃手感跟手不吃键。",
+            "ja": "足場を離れた直後の100ms Coyote Time と着地前120msの先行入力バッファを実装し、ストレスのない快適なジャンプ操作にしてください。",
+            "ko": "발판 이탈 후 100ms Coyote Time과 착지 전 120ms 점프 선입력 버퍼링을 구현해 키가 씹히는 느낌 없이 쾌적한 점프 조작감을 만들어 주세요.",
+            "es": "Implementa 100ms de Coyote Time tras abandonar un borde y 120ms de búfer de salto para que los controles de plataformas respondan con fluidez."
+          },
+          "why_i18n": {
+            "en": "The hidden secret behind great platformers—players feel skilled instead of cheated by pixel edges.",
+            "zh-HK": "所有頂級動作跳台遊戲背後嘅隱藏秘訣——令玩家覺得操作順手，而唔係畀像素邊位陰死。",
+            "zh-CN": "所有优秀平台跳跃游戏背后的隐藏秘诀——让玩家感到操作行云流水，而不是被像素边缘暗算。",
+            "ja": "名作アクションゲームに必ず入っている隠し味で、理不尽な落下ストレスをなくし操作の気持ちよさを劇的に高めます。",
+            "ko": "명작 플랫포머 게임들의 숨은 비결로, 픽셀 끝자락에서 억울하게 떨어지는 짜증을 없애고 조작이 잘 먹힌다는 쾌감을 줍니다.",
+            "es": "El secreto detrás de los grandes juegos de plataformas: el jugador siente precisión en vez de frustración."
+          }
         },
         {
           "id": "squash-and-stretch",
@@ -428,9 +1316,80 @@
           "prompt": "Apply volume-preserving squash and stretch on jump launch (scale 0.85, 1.18) and landing (1.22, 0.82) easing cleanly back to 1.0.",
           "prompt_zh": "跳躍起飛同落地加入保持體積嘅擠壓與拉伸（Squash & Stretch），迅速回彈至 1.0 比例增加彈性活力。",
           "why": "One of Disney's core animation principles that brings even tiny sprites and UI buttons to life.",
-          "rarity": "RARE"
+          "rarity": "RARE",
+          "visual_id": "squash-and-stretch",
+          "local_i18n": {
+            "en": "",
+            "zh-HK": "擠壓與拉伸",
+            "zh-CN": "挤压与拉伸",
+            "ja": "スクワッシュ＆ストレッチ（伸縮表現）",
+            "ko": "스쿼시 앤 스트레치 (압축과 신장)",
+            "es": "Estirar y encoger (Squash and Stretch)"
+          },
+          "cue_i18n": {
+            "en": "bouncy rubbery motion—stretch tall on launch and flatten slightly on landing",
+            "zh-HK": "起跳嗰刻微微拉長、落地一刻壓扁少少再回彈，好似橡膠波咁生動",
+            "zh-CN": "起跳瞬间微微拉长、落地瞬间压扁一点再回弹，像橡胶球一样富有弹性",
+            "ja": "飛び上がる瞬間に縦へ伸び、着地した瞬間に横へ潰れて弾む生き生きした動き",
+            "ko": "튀어 오를 때 길쭉하게 늘어나고 착지할 때 살짝 납작해졌다가 돌아오는 탱탱한 탄성 모션",
+            "es": "movimiento elástico que se alarga al despegar y se achata levemente al aterrizar"
+          },
+          "prompt_i18n": {
+            "en": "Apply volume-preserving Squash and Stretch on jump launch (scale 0.85, 1.18) and landing (1.22, 0.82), easing cleanly back to 1.0.",
+            "zh-HK": "喺起跳（比例 0.85, 1.18）同落地（比例 1.22, 0.82）加入保持體積嘅擠壓與拉伸（Squash and Stretch），再順滑回彈至 1.0。",
+            "zh-CN": "在起跳（缩放 0.85, 1.18）与落地（缩放 1.22, 0.82）时应用保持体积感的挤压与拉伸（Squash and Stretch），并平滑回弹至 1.0。",
+            "ja": "体積を保った Squash and Stretch をジャンプ開始時（0.85, 1.18）と着地時（1.22, 0.82）に適用し、滑らかに1.0へ戻してください。",
+            "ko": "부피감을 유지하는 Squash and Stretch를 점프 시작(0.85, 1.18)과 착지(1.22, 0.82)에 적용하고 1.0 비율로 매끄럽게 복원해 주세요.",
+            "es": "Aplica Squash and Stretch conservando el volumen al despegar (escala 0.85, 1.18) y al aterrizar (1.22, 0.82), volviendo con suavidad a 1.0."
+          },
+          "why_i18n": {
+            "en": "One of Disney's core animation principles that brings even tiny sprites and UI buttons to life.",
+            "zh-HK": "迪士尼十二大動畫法則之首，就算係最細粒嘅像素角色或者按鈕都會即刻變得生猛有靈魂。",
+            "zh-CN": "迪士尼核心动画法则之首，哪怕是极小的像素角色或 UI 按钮也能瞬间充满生命力。",
+            "ja": "ディズニーのアニメーション基本原則の筆頭であり、小さなドット絵キャラやUIボタンにも一気に生命感を与えます。",
+            "ko": "디즈니 애니메이션 핵심 원칙 중 하나로, 작은 픽셀 스프라이트나 UI 버튼에도 즉각적인 생동감을 불어넣습니다.",
+            "es": "Principio clásico de animación que da vida inmediata incluso a pequeños sprites y botones de interfaz."
+          }
         }
-      ]
+      ],
+      "cues_i18n": {
+        "en": [
+          "make melee hits feel super crunchy, heavy, and punchy",
+          "tiny freeze frame the exact moment a sword connects",
+          "forgiving jump right after stepping off a platform ledge",
+          "bouncy cartoon stretch when jumping and squash on landing"
+        ],
+        "zh-HK": [
+          "打中怪嗰一下要好爽、好重手、好有打擊感",
+          "揮劍砍中一瞬間定格幾十毫秒再震屏",
+          "啱啱踏出平台邊少少撳跳仲跳到，唔會覺得食鍵",
+          "跳起拉長、落地壓扁再回彈嘅卡通彈性動作"
+        ],
+        "zh-CN": [
+          "砍中敌人的那一下要干脆有力、打击感拉满",
+          "重击命中的瞬间定格几十毫秒配合轻微震屏",
+          "刚走出平台边缘一点点按跳跃依然能起跳，不吃按键",
+          "起跳拉长、落地压扁再回弹的灵动卡通弹性动画"
+        ],
+        "ja": [
+          "敵を斬った瞬間に重みと爽快感のある手応えを出したい",
+          "攻撃が当たった瞬間に数フレームだけピタッと止めて迫力を出す",
+          "足場の端を少し踏み外した直後でもジャンプ入力を受け付けたい",
+          "ジャンプで伸びて着地で潰れるゴムのような弾力アニメにしたい"
+        ],
+        "ko": [
+          "적에게 타격이 들어갈 때 묵직하고 찰진 타격감을 주고 싶어",
+          "검이 닿는 순간 아주 잠깐 화면이 멈추는 임팩트를 넣고 싶어",
+          "발판 끝을 살짝 벗어난 직후에 점프를 눌러도 관대하게 뛰게 해 줘",
+          "점프할 때 늘어나고 착지할 때 납작해지는 탄력 있는 모션을 원해"
+        ],
+        "es": [
+          "que golpear enemigos se sienta contundente y con mucho impacto",
+          "una micro-pausa de fotogramas justo cuando conecta la espada",
+          "salto permisivo justo un instante después de salir del borde",
+          "estiramiento elástico al saltar y compresión al aterrizar"
+        ]
+      }
     },
     {
       "id": "business",
@@ -464,7 +1423,40 @@
           "prompt": "Evaluate unit economics including gross margin, CAC, LTV, payback period in months, and sensitivity to 20% higher churn.",
           "prompt_zh": "用單位經濟模型（Unit Economics）分析：列明毛利率、獲客成本 CAC、生命週期價值 LTV 同回本期，並測試流失率升 20% 嘅影響。",
           "why": "Separates genuinely profitable business models from revenue growth that burns cash on every signup.",
-          "rarity": "EPIC"
+          "rarity": "EPIC",
+          "visual_id": "unit-economics",
+          "local_i18n": {
+            "en": "",
+            "zh-HK": "單位經濟模型",
+            "zh-CN": "单位经济模型",
+            "ja": "ユニットエコノミクス",
+            "ko": "유닛 이코노믹스 (단위 경제성)",
+            "es": "Economía unitaria (LTV:CAC)"
+          },
+          "cue_i18n": {
+            "en": "lifetime profit from one customer minus what it cost to acquire them",
+            "zh-HK": "計清楚每一個客一世幫你賺幾多毛利，減返拉佢入嚟嘅獲客成本",
+            "zh-CN": "算清单个客户全生命周期贡献的毛利，减去把客户拉进来的获客成本",
+            "ja": "顧客1人が生涯でもたらす粗利から、その顧客を獲得するコストを引いた採算性",
+            "ko": "고객 한 명이 평생 남기는 총이익에서 그 고객을 데려오는 데 든 획득 비용을 뺀 수익성",
+            "es": "ganancia neta que deja un solo cliente frente a lo que costó adquirirlo"
+          },
+          "prompt_i18n": {
+            "en": "Evaluate Unit Economics (LTV:CAC) including gross margin, CAC, LTV, payback period in months, and sensitivity to 20% higher churn.",
+            "zh-HK": "用單位經濟模型（Unit Economics）分析：列明毛利率、獲客成本 CAC、生命週期價值 LTV 同回本月數，並測試流失率升 20% 嘅影響。",
+            "zh-CN": "请用单位经济模型（Unit Economics）测算毛利率、获客成本 CAC、生命周期价值 LTV 与回本月数，并测试流失率上升 20% 时的敏感度。",
+            "ja": "粗利率、CAC、LTV、回収期間（月数）、および解約率が20%悪化した場合の感応度を含めて Unit Economics を評価してください。",
+            "ko": "매출총이익률, CAC, LTV, 회수 기간(개월), 그리고 이탈률이 20% 높아질 때의 민감도를 포함해 Unit Economics를 분석해 주세요.",
+            "es": "Evalúa Unit Economics (LTV:CAC) detallando margen bruto, CAC, LTV, meses de recuperación y sensibilidad ante un 20% más de cancelación."
+          },
+          "why_i18n": {
+            "en": "Separates genuinely profitable business models from revenue growth that burns cash on every signup.",
+            "zh-HK": "一眼分清盤生意係真正賺錢，定係每多一個客就蝕多一份錢嘅假繁榮。",
+            "zh-CN": "一眼看穿商业模式是真正健康赚钱，还是每多签一个客户就多亏一笔钱的虚假增长。",
+            "ja": "本当に利益を生む健全な事業モデルと、売上が増えるほど赤字が膨らむ危険な成長を見分けられます。",
+            "ko": "실제로 이익이 남는 건강한 비즈니스와 가입자가 늘수록 현금이 새어 나가는 착시 성장을 명확히 구분해 줍니다.",
+            "es": "Distingue modelos realmente rentables del crecimiento aparente que pierde dinero con cada nuevo usuario."
+          }
         },
         {
           "id": "churn-rate",
@@ -474,7 +1466,40 @@
           "prompt": "Break down monthly logo churn, net revenue retention, and Day-30 cohort retention curves to spot early drop-off drivers.",
           "prompt_zh": "拆解每月流失率（Churn Rate）、淨收入留存同 30 日同期群留存曲線，搵出早期退訂關鍵原因。",
           "why": "Shows whether growth actually compounds or leaks out the bottom of the bucket.",
-          "rarity": "RARE"
+          "rarity": "RARE",
+          "visual_id": "churn-rate",
+          "local_i18n": {
+            "en": "",
+            "zh-HK": "流失率與同期群留存",
+            "zh-CN": "流失率与同期群留存",
+            "ja": "チャーンレートとコホート維持率",
+            "ko": "이탈률(Churn Rate)과 코호트 잔존율",
+            "es": "Tasa de cancelación y retención por cohortes"
+          },
+          "cue_i18n": {
+            "en": "what percentage of signups cancel or stop returning over 30/60/90 days",
+            "zh-HK": "同一批新客過咗 30、60、90 日之後仲有幾多人留低繼續畀錢用",
+            "zh-CN": "同一批新用户在 30、60、90 天后还有多少人留下来继续付费使用",
+            "ja": "同じ時期に登録したユーザーが30日・60日・90日後にどれだけ残っているか",
+            "ko": "같은 달에 가입한 사용자 집단이 30일, 60일, 90일 뒤에 얼마나 남고 얼마나 떠나는지",
+            "es": "qué porcentaje de usuarios cancela o deja de volver a los 30, 60 y 90 días"
+          },
+          "prompt_i18n": {
+            "en": "Break down monthly Churn Rate, net revenue retention, and Day-30 Cohort Retention curves to pinpoint early drop-off drivers.",
+            "zh-HK": "拆解每月流失率（Churn Rate）、淨收入留存同 30 日同期群留存（Cohort Retention）曲線，搵出早期退訂嘅關鍵原因。",
+            "zh-CN": "拆解月度流失率（Churn Rate）、净收入留存率与 30 天同期群留存（Cohort Retention）曲线，定位早期用户流失的关键诱因。",
+            "ja": "月次の Churn Rate、売上維持率（NRR）、および30日 Cohort Retention 曲線を分解し、初期離脱の主因を特定してください。",
+            "ko": "월간 Churn Rate와 순매출 유지율(NRR), 30일 Cohort Retention 곡선을 분해해 초기 이탈이 발생하는 핵심 원인을 찾아 주세요.",
+            "es": "Desglosa el Churn Rate mensual, la retención neta de ingresos y las curvas de Cohort Retention a 30 días para detectar dónde caen los usuarios."
+          },
+          "why_i18n": {
+            "en": "Shows whether growth actually compounds or leaks out the bottom of the bucket.",
+            "zh-HK": "睇穿增長究竟係雪球越滾越大，定係水桶穿底一路入水一路漏走。",
+            "zh-CN": "看清业务增长是在复利累积，还是像漏底水桶一样边拉新边流失。",
+            "ja": "成長が複利で積み上がっているのか、それとも穴の空いたバケツのように流出しているのかを可視化します。",
+            "ko": "성장이 복리로 쌓이고 있는지, 아니면 밑 빠진 독처럼 신규 유입만큼 빠져나가고 있는지 명확히 보여줍니다.",
+            "es": "Revela si el crecimiento realmente se acumula o si se escapa por el fondo de un cubo perforado."
+          }
         },
         {
           "id": "mvp-vertical-slice",
@@ -484,9 +1509,80 @@
           "prompt": "Define a 1-week MVP vertical slice proving the single riskiest customer assumption, listing explicit non-goals to defer.",
           "prompt_zh": "界定一個 1 星期做到嘅最小可行性產品（MVP）垂直切片，只驗證最核心假設，並清楚列出暫緩嘅 Non-goals。",
           "why": "Prevents months of over-building features nobody asked for before validating real demand.",
-          "rarity": "RARE"
+          "rarity": "RARE",
+          "visual_id": "mvp-vertical-slice",
+          "local_i18n": {
+            "en": "",
+            "zh-HK": "最小可行性產品垂直切片",
+            "zh-CN": "最小可行产品垂直切片",
+            "ja": "MVP（実用最小限の縦割りスライス）",
+            "ko": "MVP (최소 기능 제품 수직 슬라이스)",
+            "es": "Producto Mínimo Viable (Corte vertical MVP)"
+          },
+          "cue_i18n": {
+            "en": "ship one narrow end-to-end working flow in a week before building everything",
+            "zh-HK": "唔好一嚟砌晒十個半成品功能，一星期內做通一條最核心完整流程試真需求先",
+            "zh-CN": "别一上来铺十个半成品模块，先在一周内跑通一条端到端核心流程验证需求",
+            "ja": "最初から全機能を浅く作らず、1週間で動く最重要シナリオ1本だけを貫通させて検証する",
+            "ko": "처음부터 모든 기능을 넓게 벌이지 말고 1주일 안에 핵심 흐름 하나만 끝까지 동작하게 만들어 검증하기",
+            "es": "lanzar un flujo esencial completo en una semana antes de construir diez funciones a medias"
+          },
+          "prompt_i18n": {
+            "en": "Define a 1-week MVP vertical slice proving the single riskiest customer assumption, listing explicit non-goals to defer.",
+            "zh-HK": "界定一個 1 星期內做到嘅最小可行性產品（MVP）垂直切片，只驗證風險最高嘅核心假設，並清楚列出暫緩唔做嘅 Non-goals。",
+            "zh-CN": "定义一个 1 周内可交付的最小可行产品（MVP）垂直切片，仅验证风险最高的核心客户假设，并明确列出暂不开发的 Non-goals。",
+            "ja": "最もリスクの高い顧客仮説1つだけを検証する1週間スコープの MVP 縦割りスライスを定義し、後回しにする非目標（Non-goals）も明記してください。",
+            "ko": "가장 위험한 핵심 고객 가설 하나만 검증하는 1주 분량의 MVP 수직 슬라이스를 정의하고, 이번에는 제외할 Non-goals를 명시해 주세요.",
+            "es": "Define un corte vertical de MVP de 1 semana que valide el supuesto más arriesgado del cliente y enumere explícitamente qué queda fuera de alcance."
+          },
+          "why_i18n": {
+            "en": "Prevents months of over-building features nobody asked for before validating real demand.",
+            "zh-HK": "避免閉門造車幾個月砌出一堆無人用嘅功能，用最低成本最快驗證市場真需求。",
+            "zh-CN": "避免闭门造车几个月开发一堆无人问津的功能，以最小代价最快验证真实市场需求。",
+            "ja": "誰も欲しがらない機能を何ヶ月も作り込む失敗を防ぎ、最短で本物のニーズを確かめられます。",
+            "ko": "아무도 원하지 않는 기능을 몇 달씩 과잉 개발하는 낭비를 막고 실제 수요를 가장 빠르게 검증합니다.",
+            "es": "Evita meses construyendo funciones que nadie pidió antes de comprobar la demanda real."
+          }
         }
-      ]
+      ],
+      "cues_i18n": {
+        "en": [
+          "are we actually making money on each single customer?",
+          "how many users cancel after month one and stop coming back?",
+          "build the tiniest 1-week version first to test real demand",
+          "check customer payback months before scaling ad spend"
+        ],
+        "zh-HK": [
+          "計返拉客成本，每做一個客究竟賺唔賺到錢？",
+          "幾多用戶訂咗一個月就退訂唔再返嚟？",
+          "唔好一下起大屋，做個最細一星期可用版試水溫先",
+          "未加大廣告費之前計清楚幾多個月先回本"
+        ],
+        "zh-CN": [
+          "扣除获客成本后，每服务一个客户到底赚不赚钱？",
+          "有多少用户用了一个月就退订流失不再回来？",
+          "别一上来就做大而全，先做个一周最小可用版测真实需求",
+          "在扩大投放前算清单个客户需要几个月回本"
+        ],
+        "ja": [
+          "獲得コストを差し引いて顧客1人あたり本当に利益が出ているか知りたい",
+          "登録したユーザーが何割くらい翌月に解約して離脱するのか見たい",
+          "最初から全部作らず、1週間で試せる最小構成で需要を確かめたい",
+          "広告費を増やす前に何ヶ月で投資回収できるか試算したい"
+        ],
+        "ko": [
+          "고객 한 명을 데려오는 비용을 빼고 실제로 돈이 남는지 알고 싶어",
+          "가입한 사용자 중 몇 퍼센트가 한 달 뒤에 해지하고 떠나는지 볼래",
+          "처음부터 크게 만들지 말고 1주일짜리 최소 기능으로 수요부터 검증하자",
+          "마케팅비를 늘리기 전에 투자비 회수 기간이 몇 개월인지 계산해 줘"
+        ],
+        "es": [
+          "¿realmente ganamos dinero por cada cliente individual?",
+          "¿cuántos usuarios cancelan tras el primer mes y no vuelven?",
+          "construye primero la versión mínima de 1 semana para validar demanda",
+          "calcula los meses de recuperación antes de escalar inversión"
+        ]
+      }
     },
     {
       "id": "legal",
@@ -520,7 +1616,40 @@
           "prompt": "Summarize the indemnification clause in plain language: who protects whom, trigger events, exclusions, and whether liability is capped.",
           "prompt_zh": "用白話解釋合約入面嘅損害賠償擔保（Indemnification）條款：邊個包底、觸發條件、豁免項，同埋有冇賠償上限。",
           "why": "One buried sentence can create unlimited financial exposure; reading it directly prevents nasty surprises.",
-          "rarity": "EPIC"
+          "rarity": "EPIC",
+          "visual_id": "indemnification",
+          "local_i18n": {
+            "en": "",
+            "zh-HK": "損害賠償擔保／免責補償",
+            "zh-CN": "损害赔偿担保／免责补偿",
+            "ja": "補償条項（インデムニフィケーション）",
+            "ko": "면책 및 손해배상 보전 (Indemnification)",
+            "es": "Cláusula de indemnización"
+          },
+          "cue_i18n": {
+            "en": "if someone sues over the other party's mistake, do they cover my legal fees?",
+            "zh-HK": "因為對方侵權或出錯搞到我畀第三方告，對方使唔使幫我包底賠律師費同罰款？",
+            "zh-CN": "如果因对方侵权或过错害我被第三方起诉，对方是否负责兜底承担律师费与赔偿金？",
+            "ja": "相手側の権利侵害などが原因で第三者から訴えられたとき、相手が防御費用や賠償を肩代わりしてくれるか",
+            "ko": "상대방 잘못이나 권리 침해 때문에 제3자에게 소송당했을 때 변호사비와 배상금을 상대가 떠안아 주는지",
+            "es": "si un tercero me demanda por culpa de la otra parte, ¿cubren mis gastos legales y daños?"
+          },
+          "prompt_i18n": {
+            "en": "Summarize the Indemnification clause in plain language: who protects whom, trigger events, exclusions, and whether defense costs are uncapped.",
+            "zh-HK": "用白話拆解合約入面嘅損害賠償擔保（Indemnification）條款：邊個包底保護邊個、觸發條件、豁免情況，同埋律師抗辯費有冇封頂。",
+            "zh-CN": "请用大白话拆解合同中的损害赔偿担保（Indemnification）条款：谁为谁兜底、触发情形、除外责任，以及抗辩费用是否不受赔偿上限约束。",
+            "ja": "契約書内の Indemnification 条項を平易な言葉で要約し、誰が誰を守るか、発動条件、免責事由、防御費用が上限対象外かどうかを整理してください。",
+            "ko": "계약서의 Indemnification 조항을 쉬운 말로 요약해 누가 누구를 보호하는지, 발동 요건과 예외 사유, 방어 비용이 배상 한도에서 제외되는지 정리해 주세요.",
+            "es": "Resume la cláusula de Indemnification en lenguaje claro: quién protege a quién, eventos disparadores, exclusiones y si tiene límite económico."
+          },
+          "why_i18n": {
+            "en": "One buried sentence can create unlimited financial exposure; reading it directly prevents nasty surprises.",
+            "zh-HK": "合約角落頭一句不起眼嘅包底條文可能帶來無限賠償風險，簽名之前拆清先唔會中伏。",
+            "zh-CN": "合同里深藏的一句兜底条款就可能带来无限连带赔偿风险，提前拆解才能避免踩坑。",
+            "ja": "契約書に埋もれた一文が青天井の賠償リスクを生むことがあるため、署名前に構造を把握することが不可欠です。",
+            "ko": "계약서 구석의 한 문장이 무한 배상 책임을 부를 수 있어 서명 전에 정확한 범위를 반드시 확인해야 합니다.",
+            "es": "Una sola frase enterrada puede crear exposición financiera ilimitada; revisarla evita sorpresas graves."
+          }
         },
         {
           "id": "copyleft-vs-permissive",
@@ -530,7 +1659,40 @@
           "prompt": "Compare MIT (permissive) versus GPL-3.0 (strong copyleft) for shipping a closed-source commercial desktop product.",
           "prompt_zh": "比較寬鬆授權（Permissive，如 MIT）同強著佐權授權（Copyleft，如 GPL-3.0）對閉源商業產品嘅合規影響。",
           "why": "Clarifies immediately whether an open-source dependency obligates you to publish proprietary source code.",
-          "rarity": "RARE"
+          "rarity": "RARE",
+          "visual_id": "oss-license",
+          "local_i18n": {
+            "en": "",
+            "zh-HK": "著佐權（傳染性）vs 寬鬆開源授權",
+            "zh-CN": "著佐权（传染性）vs 宽松开源许可",
+            "ja": "コピーレフト型 vs パーミッシブ型ライセンス",
+            "ko": "카피레프트 vs 퍼미시브 오픈소스 라이선스",
+            "es": "Licencia Copyleft vs. Permisiva"
+          },
+          "cue_i18n": {
+            "en": "if I bundle this open-source package, am I forced to open-source my own app?",
+            "zh-HK": "如果我個商業軟件用咗呢個開源套件，會唔會連我自己寫嗰部分都被迫要公開源碼？",
+            "zh-CN": "如果我的商业闭源软件引入了这个开源包，会不会连我自己的源码也被迫必须公开？",
+            "ja": "このオープンソース部品を組み込んで配布したら、自社アプリのソースコードまで公開義務が生じるか",
+            "ko": "이 오픈소스 패키지를 가져다 쓰면 우리 회사 상용 앱의 소스 코드까지 의무적으로 공개해야 하는지",
+            "es": "si incluyo este paquete open source, ¿estoy obligado a liberar también el código de mi app?"
+          },
+          "prompt_i18n": {
+            "en": "Compare Permissive (MIT/Apache-2.0) versus strong Copyleft (GPL-3.0/AGPL) obligations for distributing a closed-source commercial product.",
+            "zh-HK": "比較寬鬆授權（Permissive，如 MIT/Apache-2.0）同強著佐權授權（Copyleft，如 GPL-3.0/AGPL）對派發閉源商業軟件嘅合規要求。",
+            "zh-CN": "请对比宽松许可（Permissive，如 MIT/Apache-2.0）与强著佐权许可（Copyleft，如 GPL-3.0/AGPL）在分发闭源商业软件时的合规义务差异。",
+            "ja": "非公開ソースの商用製品を配布するケースにおいて、Permissive（MIT/Apache-2.0）と強い Copyleft（GPL-3.0/AGPL）のライセンス義務を比較してください。",
+            "ko": "비공개 소스 상용 제품을 배포할 때 Permissive(MIT/Apache-2.0)와 강력한 Copyleft(GPL-3.0/AGPL) 라이선스의 준수 의무 차이를 비교해 주세요.",
+            "es": "Compara las obligaciones de licencias Permissive (MIT/Apache-2.0) frente a Copyleft fuerte (GPL-3.0/AGPL) al distribuir software comercial cerrado."
+          },
+          "why_i18n": {
+            "en": "Clarifies immediately whether an open-source dependency obligates you to publish proprietary source code.",
+            "zh-HK": "即刻釐清引入某個開源依賴之後，只需保留版權聲明定係會觸發源碼公開義務。",
+            "zh-CN": "第一时间厘清引入第三方开源依赖后，仅需保留版权声明还是会触发专有源码公开义务。",
+            "ja": "外部OSSを導入した際、著作権表示だけで済むのか自社コードの開示義務が発生するのかを即座に判断できます。",
+            "ko": "오픈소스 의존성을 도입할 때 저작권 고지만으로 충분한지, 자체 소스 공개 의무가 발생하는지 즉시 판단할 수 있습니다.",
+            "es": "Aclara de inmediato si una dependencia de código abierto te obliga a publicar tu código propietario."
+          }
         },
         {
           "id": "limitation-of-liability",
@@ -540,9 +1702,80 @@
           "prompt": "Review the limitation of liability cap, note any consequential damages waiver, and flag super-cap carve-outs for data breaches or IP.",
           "prompt_zh": "檢查責任上限條款（Limitation of Liability）：賠償封頂金額、間接損失豁免，以及私隱外洩／侵權嘅例外。",
           "why": "Defines the exact worst-case financial downside of signing a vendor or client agreement.",
-          "rarity": "RARE"
+          "rarity": "RARE",
+          "visual_id": "limitation-of-liability",
+          "local_i18n": {
+            "en": "",
+            "zh-HK": "責任上限條款",
+            "zh-CN": "责任限制上限条款",
+            "ja": "責任制限条項（賠償上限）",
+            "ko": "책임 제한 조항 (배상 상한선)",
+            "es": "Limitación de responsabilidad"
+          },
+          "cue_i18n": {
+            "en": "what is the absolute maximum damage cap if everything goes wrong?",
+            "zh-HK": "最壞情況賠錢封頂上限係幾多（例如過去十二個月服務費）？有冇例外唔封頂？",
+            "zh-CN": "最坏情况下赔偿金额封顶是多少（比如过去 12 个月合同额）？有哪些例外突破上限？",
+            "ja": "最悪の事態が起きた場合、賠償額の上限はいくらか（直近12ヶ月分の支払額など）、上限除外はあるか",
+            "ko": "최악의 사고가 났을 때 배상 책임이 최대 얼마로 상한이 걸려 있는지, 한도가 풀리는 예외는 무엇인지",
+            "es": "cuál es el tope máximo de indemnización en el peor escenario y qué excepciones lo superan"
+          },
+          "prompt_i18n": {
+            "en": "Review the Limitation of Liability cap, note any consequential damages waiver, and flag super-cap carve-outs for data breaches or IP claims.",
+            "zh-HK": "檢查責任上限條款（Limitation of Liability）：列明賠償封頂倍數、間接損失豁免，並標出資料外洩或侵權嘅超上限例外。",
+            "zh-CN": "审阅责任限制条款（Limitation of Liability）：核对赔偿封顶金额、间接损失免责，并标出数据泄露或知识产权侵权的超上限例外。",
+            "ja": "Limitation of Liability 条項を確認し、賠償上限額、間接損害の免責有無、および情報漏洩や知財侵害に対する上限適用除外を洗い出してください。",
+            "ko": "Limitation of Liability 조항을 검토해 배상 상한액과 간접 손해 면책 여부를 확인하고, 데이터 유출이나 지재권 침해에 대한 상한 예외를 표시해 주세요.",
+            "es": "Revisa la cláusula de Limitation of Liability: indica el tope máximo, la exclusión de daños indirectos y las excepciones por brechas de datos o propiedad intelectual."
+          },
+          "why_i18n": {
+            "en": "Defines the exact worst-case financial downside of signing a vendor or client agreement.",
+            "zh-HK": "清楚鎖定簽約後最壞情況下嘅最大財務風險敞口，防止細單生意孭上天價賠償。",
+            "zh-CN": "明确界定签署供应商或客户合同时的最坏财务下行风险，防止小额订单背上巨额赔偿。",
+            "ja": "取引契約を結ぶ際の最悪ケースの財務リスク上限を明確にし、想定外の巨額賠償を防ぎます。",
+            "ko": "고객사나 벤더 계약을 맺을 때 최악의 상황에서 감당해야 할 재무적 손실 한도를 명확히 확정해 줍니다.",
+            "es": "Define con exactitud el peor escenario financiero posible al firmar un contrato con clientes o proveedores."
+          }
         }
-      ]
+      ],
+      "cues_i18n": {
+        "en": [
+          "if a third party sues, who pays the legal bill and damages?",
+          "can I use this open-source library inside a closed commercial app?",
+          "what is the maximum dollar cap we could ever owe?",
+          "flag hidden contract carve-outs with unlimited liability"
+        ],
+        "zh-HK": [
+          "萬一畀第三方告，邊個負責頂晒律師費同賠償？",
+          "用咗呢套開源 Code，我自己個商業軟件使唔使被迫開源？",
+          "呢份合約最多賠幾多錢封頂？",
+          "幫我搵出合約入面有冇隱藏無限責任例外條款"
+        ],
+        "zh-CN": [
+          "万一被第三方起诉，谁来承担律师费和赔偿金？",
+          "用了这个开源库，我自己的商业闭源软件需要被迫开源吗？",
+          "这份合同万一违约，最多赔多少钱封顶？",
+          "帮我排查合同里有没有隐藏的无限赔偿例外条款"
+        ],
+        "ja": [
+          "第三者から訴えられた場合、弁護士費用や賠償金はどちらが負担する？",
+          "このOSSライブラリを商用の非公開アプリに組み込んでも大丈夫？",
+          "万が一のトラブル時、損害賠償の上限額はいくらまで？",
+          "上限が外れる例外条項や青天井のリスクがないか確認したい"
+        ],
+        "ko": [
+          "제3자가 소송을 걸면 변호사 비용과 배상금은 누가 책임져야 해?",
+          "이 오픈소스 코드를 비공개 상용 앱에 넣어도 소스 공개 의무가 없을까?",
+          "문제가 생겼을 때 우리가 물어줘야 할 최대 배상 한도는 얼마야?",
+          "배상 한도가 풀리는 숨은 예외 조항이 있는지 짚어 줘"
+        ],
+        "es": [
+          "si un tercero demanda, ¿quién paga los abogados y los daños?",
+          "¿puedo usar esta librería open source en una app comercial cerrada?",
+          "¿cuál es el tope máximo de dinero que podríamos llegar a pagar?",
+          "detecta excepciones ocultas con responsabilidad ilimitada"
+        ]
+      }
     },
     {
       "id": "marketing",
@@ -576,7 +1809,40 @@
           "prompt": "Craft 3 crisp value proposition headlines using the formula: [concrete outcome] for [specific audience] without [main friction].",
           "prompt_zh": "用「幫[特定受眾]做到[具體成果]，而且唔使[主要痛點]」寫 3 條核心價值主張（UVP）主標題。",
           "why": "Forces specificity over fluffy slogans so visitors understand why your product matters in 3 seconds.",
-          "rarity": "RARE"
+          "rarity": "RARE",
+          "visual_id": "value-proposition",
+          "local_i18n": {
+            "en": "",
+            "zh-HK": "獨特價值主張 (UVP)",
+            "zh-CN": "独特价值主张 (UVP)",
+            "ja": "独自の価値提案 (UVP)",
+            "ko": "고유 가치 제안 (UVP)",
+            "es": "Propuesta Única de Valor (UVP)"
+          },
+          "cue_i18n": {
+            "en": "say in one clear sentence who this helps, what result they get, and why us",
+            "zh-HK": "用一句說話講清楚幫邊類人做到咩具體結果，憑乜揀你唔揀對手",
+            "zh-CN": "用一句话讲清帮哪类人群拿到什么具体结果、凭什么选你不选竞品",
+            "ja": "誰のどんな課題を解決し、なぜ他社ではなくこれを選ぶべきかを一文で言い切る",
+            "ko": "누구에게 어떤 구체적인 결과를 주며 왜 경쟁사 대신 우리를 골라야 하는지 한 문장으로 말하기",
+            "es": "explicar en una sola frase a quién ayudas, qué resultado logra y por qué elegirte"
+          },
+          "prompt_i18n": {
+            "en": "Craft 3 crisp Unique Value Proposition (UVP) headlines using the formula: [concrete outcome] for [specific audience] without [main friction].",
+            "zh-HK": "用「幫 [特定受眾] 做到 [具體成果]，而且唔使受 [主要痛點]」公式寫 3 條獨特價值主張（Unique Value Proposition / UVP）主標題。",
+            "zh-CN": "按“帮 [特定受众] 实现 [具体成果]，且无需忍受 [核心痛点]”公式，撰写 3 条干脆有力的独特价值主张（UVP）主标题。",
+            "ja": "「[特定の対象者] が [主な手間・不満] なしに [具体的な成果] を得る」の構文で、明快な Unique Value Proposition (UVP) 見出しを3案作成してください。",
+            "ko": "'[특정 대상]이 [주요 불편함] 없이 [구체적 성과]를 얻는다'는 공식으로 명확한 Unique Value Proposition (UVP) 헤드라인 3개를 작성해 주세요.",
+            "es": "Redacta 3 titulares claros de Unique Value Proposition (UVP) con la fórmula: [resultado concreto] para [audiencia específica] sin [fricción principal]."
+          },
+          "why_i18n": {
+            "en": "Forces specificity over fluffy slogans so visitors understand why your product matters in 3 seconds.",
+            "zh-HK": "逼自己講具體成果而唔係空泛口號，令訪客入頁 3 秒內即刻明你幫到佢乜。",
+            "zh-CN": "用具体收益取代空洞口号，让访客点进页面的 3 秒内立刻明白产品对自己的价值。",
+            "ja": "ふわっとした宣伝文句を排して具体性を強制するため、訪問者が3秒で製品の価値を理解できます。",
+            "ko": "추상적인 슬로건 대신 구체적인 효용을 드러내 방문자가 3초 안에 제품의 가치를 이해하게 만듭니다.",
+            "es": "Obliga a ser concreto en lugar de usar eslóganes vacíos para que el visitante entienda el valor en 3 segundos."
+          }
         },
         {
           "id": "ab-testing-cro",
@@ -586,7 +1852,40 @@
           "prompt": "Design a disciplined A/B test hypothesis changing ONE element (hero CTA copy), defining sample size, primary metric, and guardrails.",
           "prompt_zh": "設計一次嚴謹嘅 A/B 測試（A/B Testing）：每次只改一個變數（如按鈕文案），列明樣本量、主要轉化指標同止蝕線。",
           "why": "Replaces gut-feel debates with measurable proof of which message actually drives signups.",
-          "rarity": "RARE"
+          "rarity": "RARE",
+          "visual_id": "conversion-funnel",
+          "local_i18n": {
+            "en": "",
+            "zh-HK": "A/B 測試與轉化率優化",
+            "zh-CN": "A/B 测试与转化率优化",
+            "ja": "A/Bテストとコンバージョン率改善",
+            "ko": "A/B 테스트 및 전환율 최적화",
+            "es": "Test A/B y tasa de conversión"
+          },
+          "cue_i18n": {
+            "en": "split traffic between two versions changing one thing to see which converts higher",
+            "zh-HK": "每次只改一樣嘢分流畀兩班客試，用真實點擊同購買數據睇邊版贏",
+            "zh-CN": "每次只改一个变量分流给两组用户，看哪一版的真实点击与注册转化更高",
+            "ja": "要素を1つだけ変えた2案にアクセスを分け、どちらが実際に登録されるか数値で決める",
+            "ko": "한 가지 요소만 바꾼 두 버전에 트래픽을 나눠 실제로 어느 쪽 전환율이 더 높은지 검증하기",
+            "es": "dividir tráfico entre dos versiones cambiando un solo elemento para medir cuál convierte mejor"
+          },
+          "prompt_i18n": {
+            "en": "Design a disciplined A/B Testing hypothesis changing ONE element (hero CTA copy), defining sample size, primary conversion metric, and guardrails.",
+            "zh-HK": "設計一次嚴謹嘅 A/B 測試（A/B Testing）：每次只改一個變數（首屏按鈕文案），列明所需樣本量、主要轉化指標同護欄止蝕指標。",
+            "zh-CN": "设计一项严谨的 A/B 测试（A/B Testing）假设：每次仅改动一个变量（首屏 CTA 文案），明确样本量、核心转化率指标与护栏指标。",
+            "ja": "変更要素を1つ（ヒーローCTA文言）に絞った厳密な A/B Testing 仮説を設計し、必要サンプル数・主コンバージョン指標・ガードレール指標を定義してください。",
+            "ko": "단 하나의 요소(히어로 CTA 문구)만 변경하는 엄격한 A/B Testing 가설을 설계하고, 표본 크기와 핵심 전환 지표, 가드레일 지표를 정의해 주세요.",
+            "es": "Diseña una hipótesis rigurosa de A/B Testing cambiando UN solo elemento (texto del CTA), definiendo tamaño muestral, métrica de conversión y límites de seguridad."
+          },
+          "why_i18n": {
+            "en": "Replaces gut-feel debates with measurable proof of which message actually drives signups.",
+            "zh-HK": "唔使靠開會拍腦袋拗邊句好聽，直接用可驗證嘅真實轉化數據決定勝負。",
+            "zh-CN": "终结凭主观感觉争论哪句文案更好，用可复现的真实转化数据说话。",
+            "ja": "主観や勘による議論を終わらせ、実際に登録や購入を伸ばす表現をデータで立証できます。",
+            "ko": "감이나 취향으로 벌이는 소모적인 논쟁 대신 실제 가입을 이끌어내는 메시지를 데이터로 증명합니다.",
+            "es": "Sustituye debates de opinión por pruebas medibles sobre qué mensaje genera más registros reales."
+          }
         },
         {
           "id": "pas-copywriting",
@@ -596,9 +1895,80 @@
           "prompt": "Rewrite this product pitch using PAS (Problem, Agitate, Solution) in plain conversational prose under 120 words with zero hype words.",
           "prompt_zh": "用 PAS 結構（痛點 Problem → 放大 Agitate → 解法 Solution）改寫呢段介紹，120 字內自然口語、唔用浮誇套話。",
           "why": "Structures persuasion around the reader's real annoyance instead of a boring feature checklist.",
-          "rarity": "EPIC"
+          "rarity": "EPIC",
+          "visual_id": "pas-copywriting",
+          "local_i18n": {
+            "en": "",
+            "zh-HK": "PAS 痛點文案結構",
+            "zh-CN": "PAS 痛点文案框架",
+            "ja": "PASコピーライティング法則",
+            "ko": "PAS 카피라이팅 프레임워크",
+            "es": "Estructura de copywriting PAS"
+          },
+          "cue_i18n": {
+            "en": "name the reader's pain, show why ignoring it hurts, then offer the clean fix",
+            "zh-HK": "先講中令讀者頭痛嘅問題，再講拖落去嘅代價，最後順理成章交出解法",
+            "zh-CN": "先点破读者正在头疼的问题，再放大不解决的代价，最后给出清爽解法",
+            "ja": "読者の悩みを言い当て、放置する痛みを実感させてから、解決策をすっと提示する流れ",
+            "ko": "독자가 겪는 문제를 콕 집고 방치할 때의 손해를 실감하게 한 뒤 깔끔한 해결책을 내놓는 구성",
+            "es": "nombrar el problema del lector, mostrar el costo de ignorarlo y presentar la solución clara"
+          },
+          "prompt_i18n": {
+            "en": "Rewrite this product pitch using the PAS Copywriting Framework (Problem, Agitate, Solution) in plain conversational prose under 120 words with zero hype words.",
+            "zh-HK": "用 PAS Copywriting Framework（痛點 Problem → 放大代價 Agitate → 解法 Solution）改寫呢段產品介紹，120 字內自然口語、禁用浮誇推銷字眼。",
+            "zh-CN": "请用 PAS Copywriting Framework（问题 Problem → 放大痛感 Agitate → 解决方案 Solution）改写这段产品介绍，120 字以内自然口语化，禁用浮夸词。",
+            "ja": "この製品紹介を PAS Copywriting Framework（Problem・Agitate・Solution）で書き直し、誇張表現なしの自然な語り口で簡潔にまとめてください。",
+            "ko": "이 제품 소개를 PAS Copywriting Framework(Problem → Agitate → Solution) 구조로 다시 쓰되, 과장된 홍보 문구 없이 자연스러운 대화체로 간결하게 작성해 주세요.",
+            "es": "Reescribe esta presentación usando PAS Copywriting Framework (Problem, Agitate, Solution) en prosa conversacional de menos de 120 palabras y sin exageraciones."
+          },
+          "why_i18n": {
+            "en": "Structures persuasion around the reader's real annoyance instead of a boring feature checklist.",
+            "zh-HK": "由讀者切身煩惱出發建立共鳴，好過一開波就悶死人咁背功能清單。",
+            "zh-CN": "围绕读者的切身痛点组织说服力，远比一上来罗列枯燥的功能清单更能打动人。",
+            "ja": "退屈な機能一覧ではなく読者自身のリアルな困りごとを軸に構成するため、自然に読み進められます。",
+            "ko": "지루한 기능 나열 대신 독자가 실제로 겪는 불편함을 중심으로 설득 흐름을 짜서 몰입도를 높입니다.",
+            "es": "Estructura la persuasión en torno a la molestia real del lector en lugar de listar funciones aburridas."
+          }
         }
-      ]
+      ],
+      "cues_i18n": {
+        "en": [
+          "explain in one sharp line why buyers should pick us over rivals",
+          "test two hero buttons to prove which one gets more signups",
+          "start with the reader's real annoyance before pitching our fix",
+          "write a crisp landing page hook with zero fluffy buzzwords"
+        ],
+        "zh-HK": [
+          "一句講清點解個客要揀我哋而唔揀隔離嗰間",
+          "整兩個版本試下邊粒掣多人註冊買單",
+          "先講中讀者最煩嘅痛點，放大代價再交出解法",
+          "寫一句即刻想撳嘅頭版標題，唔要浮誇空泛套話"
+        ],
+        "zh-CN": [
+          "一句话讲清楚客户为什么选我们而不选竞争对手",
+          "做两个版本对比测试，看哪个按钮转化注册更高",
+          "先戳中读者的真实痛点并放大代价，最后给出解法",
+          "写一句让人立刻想点的落地页主标题，不要空洞套话"
+        ],
+        "ja": [
+          "なぜ競合ではなく自社を選ぶべきか一目で伝わる一言にしたい",
+          "2パターンのボタンを比較テストして登録率が高い方を選びたい",
+          "読者のリアルな悩みから入り、放置コストを示して解決策を出したい",
+          "大げさな宣伝文句なしで思わずクリックしたくなる見出しを書きたい"
+        ],
+        "ko": [
+          "경쟁사 대신 우리를 선택해야 하는 이유를 한 줄로 명확히 말하고 싶어",
+          "두 가지 버전을 비교 실험해서 실제 가입 전환이 높은 쪽을 찾고 싶어",
+          "독자의 진짜 고충을 먼저 건드리고 방치 비용을 키운 뒤 해법을 제시해 줘",
+          "과장된 유행어 없이 바로 클릭하고 싶어지는 랜딩 헤드라인을 써 줘"
+        ],
+        "es": [
+          "explica en una frase clara por qué elegirnos frente a la competencia",
+          "compara dos versiones de botón para medir cuál convierte más",
+          "empieza por el problema real del lector antes de presentar la solución",
+          "escribe un titular directo de landing page sin palabras vacías"
+        ]
+      }
     },
     {
       "id": "research",
@@ -632,7 +2002,40 @@
           "prompt": "Critique this study for potential confounding variables and selection bias before accepting a causal claim from correlational data.",
           "prompt_zh": "喺接受因果結論前，幫我搵出呢項研究可能忽略咗嘅干擾變項（Confounding Variable）同選擇偏誤。",
           "why": "Catches misleading headlines and flawed dashboards where hidden factors explain the whole spike.",
-          "rarity": "EPIC"
+          "rarity": "EPIC",
+          "visual_id": "correlation-vs-causation",
+          "local_i18n": {
+            "en": "",
+            "zh-HK": "干擾變項／混淆因素",
+            "zh-CN": "混杂变量／混淆因素",
+            "ja": "交絡因子（相関と因果の混同）",
+            "ko": "교란 변수 (상관관계와 인과관계 구분)",
+            "es": "Variable de confusión (Correlación vs. Causalidad)"
+          },
+          "cue_i18n": {
+            "en": "a hidden third factor is driving both charts up at the same time",
+            "zh-HK": "背後其實有第三樣隱藏因素同時推高緊兩邊數據，並唔係 A 導致 B",
+            "zh-CN": "背后其实有第三个隐藏因素同时推高了两项数据，并不是 A 导致了 B",
+            "ja": "AがBを引き起こしたのではなく、背後の第3の要因が両方の数字を同時に動かしている",
+            "ko": "A가 B를 만든 게 아니라 숨어 있는 제3의 요인이 두 지표를 동시에 끌어올리고 있는 상황",
+            "es": "un tercer factor oculto mueve ambas gráficas a la vez sin que una cause la otra"
+          },
+          "prompt_i18n": {
+            "en": "Critique this study for potential Confounding Variables and selection bias before accepting any causal claim from correlational data.",
+            "zh-HK": "喺接受任何因果結論之前，幫我嚴格審查呢項研究有冇忽略潛在干擾變項（Confounding Variable）同選擇偏誤。",
+            "zh-CN": "在采信因果结论之前，请严格审视这项相关性研究中可能遗漏的混杂变量（Confounding Variable）与选择偏倚。",
+            "ja": "相関データから因果関係を結論づける前に、この研究に潜む Confounding Variable（交絡因子）と選択バイアスを批判的に検証してください。",
+            "ko": "상관관계 데이터에서 인과적 결론을 내리기 전에, 이 연구에 숨어 있을 수 있는 Confounding Variable과 선택 편향을 비판적으로 검토해 주세요.",
+            "es": "Analiza críticamente este estudio buscando posibles Confounding Variables y sesgo de selección antes de aceptar una afirmación causal."
+          },
+          "why_i18n": {
+            "en": "Catches misleading headlines and flawed dashboards where hidden factors explain the whole spike.",
+            "zh-HK": "識破誤導性新聞標題同假因果報表，搵出真正推動數據變化嘅幕後因素。",
+            "zh-CN": "识破误导性的新闻标题与归因错误的业务报表，找出真正驱动指标波动的底层原因。",
+            "ja": "見せかけの相関に騙されるミスリードな記事やダッシュボードを見抜き、本当の変動要因を特定できます。",
+            "ko": "숨은 요인이 만든 착시 급등을 인과관계로 착각하는 오해 소지 헤드라인과 대시보드 오류를 잡아냅니다.",
+            "es": "Detecta titulares engañosos y paneles erróneos donde un factor oculto explica toda la subida."
+          }
         },
         {
           "id": "effect-size",
@@ -642,7 +2045,40 @@
           "prompt": "Report both confidence intervals and practical effect size (e.g., Cohen's d) instead of relying solely on a p < 0.05 threshold.",
           "prompt_zh": "除咗統計顯著性（p 值），請一併列出信賴區間同實際效應量（Effect Size），判斷差距喺現實入面有冇意義。",
           "why": "Large samples make trivial differences look 'significant'; effect size reveals whether it actually matters.",
-          "rarity": "EPIC"
+          "rarity": "EPIC",
+          "visual_id": "effect-size",
+          "local_i18n": {
+            "en": "",
+            "zh-HK": "效應量 vs 統計顯著性",
+            "zh-CN": "效应量 vs 统计显著性",
+            "ja": "効果量 vs 統計的有意差",
+            "ko": "효과 크기(Effect Size) vs 통계적 유의성",
+            "es": "Tamaño del efecto vs. Significancia estadística"
+          },
+          "cue_i18n": {
+            "en": "statistically significant p < 0.05, yet the real-world change is practically tiny",
+            "zh-HK": "雖然 p 值細過 0.05 話顯著，但現實入面實際差距細到幾乎無感",
+            "zh-CN": "虽然 p 值小于 0.05 显示统计显著，但现实中实际提升微乎其微",
+            "ja": "p<0.05で統計的に有意でも、実際の変化幅が小さすぎて現場では意味がないケース",
+            "ko": "p값이 0.05 미만이라 통계적으로 유의하다지만 실제 현실에서 체감되는 차이는 미미한 경우",
+            "es": "aunque p < 0.05 sea estadísticamente significativo, la diferencia práctica real es mínima"
+          },
+          "prompt_i18n": {
+            "en": "Report both 95% confidence intervals and practical Effect Size (e.g., Cohen's d or absolute lift) instead of relying solely on a p < 0.05 threshold.",
+            "zh-HK": "除咗統計顯著性（p < 0.05），請一併列出 95% 信賴區間同實際效應量（Effect Size，如 Cohen's d 或絕對增幅），判斷現實有冇意義。",
+            "zh-CN": "不要只看 p < 0.05 的统计显著性，请同时报告 95% 置信区间与实际效应量（Effect Size，如 Cohen's d 或绝对提升幅度）。",
+            "ja": "p < 0.05 の有意判定だけに頼らず、95%信頼区間と実質的な Effect Size（Cohen's d や絶対改善幅など）を併記して実務上の意味を評価してください。",
+            "ko": "p < 0.05 기준에만 의존하지 말고 95% 신뢰구간과 실질적인 Effect Size(예: Cohen's d 또는 절대 상승폭)를 함께 제시해 현실적 유의미성을 평가해 주세요.",
+            "es": "Informa tanto los intervalos de confianza del 95% como el Effect Size práctico (p. ej., d de Cohen) en lugar de basarte solo en p < 0.05."
+          },
+          "why_i18n": {
+            "en": "Large samples make trivial differences look 'significant'; effect size reveals whether it actually matters.",
+            "zh-HK": "樣本夠大嗰陣連雞毛蒜皮嘅差距都會變「顯著」，睇效應量先知值唔值得投入資源。",
+            "zh-CN": "在大样本下微不足道的差异也会变得“统计显著”，只有看效应量才知道现实中值不值得投入。",
+            "ja": "サンプル数が巨大だと些細な差でも「有意」になるため、効果量を見ることで本当に投資価値がある差か判断できます。",
+            "ko": "표본이 크면 아주 사소한 차이도 유의하게 나오므로, 실제로 의미 있는 변화인지 판단하려면 효과 크기를 봐야 합니다.",
+            "es": "Con muestras grandes cualquier diferencia mínima parece «significativa»; el tamaño del efecto indica si realmente importa."
+          }
         },
         {
           "id": "systematic-review",
@@ -652,9 +2088,80 @@
           "prompt": "Outline inclusion/exclusion criteria, search databases, and study-quality grading for a reproducible systematic literature review.",
           "prompt_zh": "幫呢個題目設計可重現嘅系統性文獻回顧（Systematic Review）框架：納入／排除標準、資料庫同證據等級評分。",
           "why": "Prevents cherry-picking one convenient paper that confirms what you already wanted to believe.",
-          "rarity": "RARE"
+          "rarity": "RARE",
+          "visual_id": "systematic-review",
+          "local_i18n": {
+            "en": "",
+            "zh-HK": "系統性文獻回顧",
+            "zh-CN": "系统性文献综述",
+            "ja": "システマティック・レビュー",
+            "ko": "체계적 문헌고찰 (Systematic Review)",
+            "es": "Revisión sistemática"
+          },
+          "cue_i18n": {
+            "en": "screen all studies with transparent rules instead of cherry-picking one paper",
+            "zh-HK": "定好公開標準一次過篩查晒正反面研究，唔好只揀一篇合自己心水嘅論文",
+            "zh-CN": "预先定好透明规则全面筛查正反研究证据，而不是只挑一篇符合自己观点的论文",
+            "ja": "都合の良い論文を1本つまみ食いせず、明確な基準で全関連研究を網羅的に評価・統合する",
+            "ko": "내 주장에 유리한 논문 한두 편만 고르지 않고 투명한 기준으로 관련 연구 전체를 스크리닝해 종합하기",
+            "es": "evaluar todos los estudios con criterios explícitos en lugar de elegir solo un artículo conveniente"
+          },
+          "prompt_i18n": {
+            "en": "Outline explicit inclusion/exclusion criteria, target databases, and evidence-quality grading for a reproducible Systematic Review.",
+            "zh-HK": "為呢個課題設計可重現嘅系統性文獻回顧（Systematic Review）方案：列明納入與排除標準、檢索資料庫同證據品質評級。",
+            "zh-CN": "请为该课题制定可复现的系统性文献综述（Systematic Review）框架：明确纳入与排除标准、检索数据库及证据质量分级。",
+            "ja": "再現可能な Systematic Review の設計案として、明確な採用・除外基準、検索対象データベース、およびエビデンス質の評価基準を示してください。",
+            "ko": "재현 가능한 Systematic Review를 위해 명확한 포함·배제 기준과 검색 데이터베이스, 근거 수준 평가 기준을 설계해 주세요.",
+            "es": "Define criterios explícitos de inclusión y exclusión, bases de datos y escala de calidad de evidencia para una Systematic Review reproducible."
+          },
+          "why_i18n": {
+            "en": "Prevents cherry-picking one convenient paper that confirms what you already wanted to believe.",
+            "zh-HK": "杜絕「先有結論再搵單一論文撐自己」嘅確認偏誤，睇清整體證據共識。",
+            "zh-CN": "杜绝只挑一篇顺眼论文来佐证预设观点的确认偏误，看清完整证据全貌。",
+            "ja": "信じたい結論に合う論文だけを拾う確証バイアスを防ぎ、研究全体の確かなコンセンサスを掴めます。",
+            "ko": "믿고 싶은 결론에 맞는 논문만 골라 보는 확증 편향을 막고 전체 연구 근거의 객관적인 합의를 파악하게 해 줍니다.",
+            "es": "Evita el sesgo de elegir un único artículo aislado que confirme lo que ya querías creer."
+          }
         }
-      ]
+      ],
+      "cues_i18n": {
+        "en": [
+          "just because two charts rise together doesn't mean one caused it",
+          "even with a low p-value, is the real-world difference tiny?",
+          "summarize all credible studies fairly without cherry-picking",
+          "spot hidden third factors that explain a misleading spike"
+        ],
+        "zh-HK": [
+          "兩條線一齊升唔代表係因果關係，背後可能有第三個因素",
+          "就算 p 值好細，現實入面爭嗰少少究竟有冇實際意義？",
+          "一次過客觀篩查晒所有可靠研究，唔好只揀有利自己嘅論文",
+          "幫我搵出呢份報告有冇忽略干擾因素同樣本偏差"
+        ],
+        "zh-CN": [
+          "两条曲线一起上升不等于因果关系，背后可能有隐藏变量",
+          "就算 p 值很小，现实中的实际差距到底大不大、有没有意义？",
+          "按统一标准全面筛查所有可靠研究，避免只挑有利论文",
+          "帮我检查这项研究是否忽略了混淆因素和选择偏倚"
+        ],
+        "ja": [
+          "2つのグラフが一緒に上がっても因果関係とは限らないのでは？",
+          "p値が小さくても実際の差がごくわずかということはない？",
+          "都合のいい論文だけ拾わず信頼できる研究を網羅的にまとめたい",
+          "両方の数値を動かしている隠れた第3の要因を洗い出したい"
+        ],
+        "ko": [
+          "두 그래프가 같이 오른다고 해서 하나가 원인이라는 뜻은 아니잖아",
+          "p값이 낮아도 현실에서 체감되는 실제 차이는 아주 미미할 수 있지 않아?",
+          "입맛에 맞는 논문만 고르지 말고 신뢰할 연구를 체계적으로 종합하고 싶어",
+          "두 지표를 동시에 움직이는 숨은 제3의 요인이 있는지 찾아줘"
+        ],
+        "es": [
+          "que dos gráficas suban juntas no significa que una cause la otra",
+          "aunque el valor p sea bajo, ¿la diferencia real importa en la práctica?",
+          "sintetiza todos los estudios fiables sin elegir solo los convenientes",
+          "detecta factores ocultos que expliquen una correlación engañosa"
+        ]
+      }
     },
     {
       "id": "health",
@@ -688,7 +2195,40 @@
           "prompt": "Build a 6-week beginner strength plan using progressive overload (reps first, then small weight increments) with built-in deload criteria.",
           "prompt_zh": "用漸進式超負荷（Progressive Overload）原則設計 6 星期訓練計劃：先加次數、達標先微加重量，並設減量週。",
           "why": "The single reliable mechanism behind strength and fitness gains without chasing random exhausting workouts.",
-          "rarity": "RARE"
+          "rarity": "RARE",
+          "visual_id": "progressive-overload",
+          "local_i18n": {
+            "en": "",
+            "zh-HK": "漸進式超負荷",
+            "zh-CN": "渐进式超负荷",
+            "ja": "漸進性過負荷（プログレッシブ・オーバーロード）",
+            "ko": "점진적 과부하 (Progressive Overload)",
+            "es": "Sobrecarga progresiva"
+          },
+          "cue_i18n": {
+            "en": "nudge reps or weight up slightly week by week so your body keeps adapting",
+            "zh-HK": "每個星期循序漸進加少少次數或者重量，等肌肉同體能持續適應變強",
+            "zh-CN": "每周循序渐进地小幅增加次数或重量，让肌肉和体能持续适应变强",
+            "ja": "毎週ほんの少しずつ回数や負荷を増やして身体を段階的に適応・成長させる",
+            "ko": "매주 횟수나 중량을 조금씩 체계적으로 늘려 몸이 부상 없이 꾸준히 적응하고 강해지게 하기",
+            "es": "subir gradualmente repeticiones o carga semana a semana para que el cuerpo se adapte"
+          },
+          "prompt_i18n": {
+            "en": "Build a 6-week strength plan using Progressive Overload (add reps within a target range first, then small load increments) with built-in deload criteria.",
+            "zh-HK": "用漸進式超負荷（Progressive Overload）原則設計 6 星期力量訓練計劃：先喺目標區間加次數、達標先微加重量，並附上減量週標準。",
+            "zh-CN": "按渐进式超负荷（Progressive Overload）原则制定 6 周力量计划：先在目标区间内增加次数，达标后再小幅加重量，并设置减载周标准。",
+            "ja": "Progressive Overload の原則に基づく6週間の筋力プランを作成してください（まず目標回数上限を達成してから小幅に重量を増やし、ディロード週の基準も含めること）。",
+            "ko": "Progressive Overload 원칙에 따라 6주 근력 운동 계획을 짜 주세요(목표 반복수 상한을 먼저 채운 뒤 소폭 증량하고 디로딩 주간 기준도 포함).",
+            "es": "Diseña un plan de fuerza de 6 semanas aplicando Progressive Overload (subir repeticiones antes de incrementar peso) con criterios claros de semana de descarga."
+          },
+          "why_i18n": {
+            "en": "The single reliable mechanism behind strength and fitness gains without chasing random exhausting workouts.",
+            "zh-HK": "肌力同體能進步最核心可靠嘅科學機制，唔使每日亂轉花式操到虛脫都穩步變強。",
+            "zh-CN": "力量与体能增长最核心可靠的科学机制，无需盲目追求花哨力竭也能稳步变强。",
+            "ja": "毎回バラバラなメニューで闇雲に疲弊するのを防ぎ、着実に筋力と体力を伸ばす最も確実な科学原則です。",
+            "ko": "무작정 지칠 때까지 운동 메뉴를 바꾸는 대신 부상 없이 근력과 체력을 확실히 키우는 핵심 원리입니다.",
+            "es": "El mecanismo fisiológico más fiable para ganar fuerza sin perseguir rutinas agotadoras al azar."
+          }
         },
         {
           "id": "zone-2-cardio",
@@ -698,7 +2238,40 @@
           "prompt": "Explain how to estimate Zone 2 heart rate via the talk test and schedule 150 weekly minutes alongside recovery days.",
           "prompt_zh": "教我點用「講話測試」搵到第二區有氧心率（Zone 2），並合理安排每星期 150 分鐘配恢復日。",
           "why": "Builds durable aerobic base and mitochondrial efficiency without burning out recovery capacity.",
-          "rarity": "RARE"
+          "rarity": "RARE",
+          "visual_id": "zone-2-cardio",
+          "local_i18n": {
+            "en": "",
+            "zh-HK": "第二區有氧訓練 (Zone 2)",
+            "zh-CN": "二区有氧训练 (Zone 2)",
+            "ja": "ゾーン2有酸素トレーニング",
+            "ko": "존2 유산소 훈련 (Zone 2)",
+            "es": "Entrenamiento aeróbico Zona 2"
+          },
+          "cue_i18n": {
+            "en": "steady comfortable cardio pace where you can still speak full sentences",
+            "zh-HK": "跑得輕鬆穩定、呼吸微促但仲可以完整講晒成句說話嘅有氧配速",
+            "zh-CN": "呼吸微快但依然能完整说出长句子的轻松稳定有氧配速",
+            "ja": "少し息は弾むけれど無理なくフルセンテンスで会話できる安定した有酸素ペース",
+            "ko": "호흡은 약간 올라오지만 끊기지 않고 온전한 문장으로 대화할 수 있는 편안한 유산소 강도",
+            "es": "ritmo aeróbico cómodo y constante en el que aún puedes hablar con frases completas"
+          },
+          "prompt_i18n": {
+            "en": "Explain how to calibrate Zone 2 Aerobic Training intensity via the talk test and schedule 150 weekly minutes alongside strength recovery days.",
+            "zh-HK": "教我點用講話測試校準第二區有氧訓練（Zone 2 Aerobic Training）心率強度，並將每週 150 分鐘合理排入重訓恢復日。",
+            "zh-CN": "请说明如何用谈话测试校准二区有氧训练（Zone 2 Aerobic Training）强度，并将每周 150 分钟合理穿插在力量训练与恢复日之间。",
+            "ja": "トークテストで Zone 2 Aerobic Training の適切な強度を見極める方法を説明し、筋トレの回復日と両立する週150分のスケジュールを組んでください。",
+            "ko": "대화 테스트로 Zone 2 Aerobic Training 강도를 맞추는 법을 설명하고, 근력 운동 회복일과 겹치지 않게 주 150분 일정을 구성해 주세요.",
+            "es": "Explica cómo calibrar la intensidad de Zone 2 Aerobic Training mediante la prueba del habla y organiza 150 minutos semanales junto a días de recuperación."
+          },
+          "why_i18n": {
+            "en": "Builds durable aerobic base and mitochondrial efficiency without burning out recovery capacity.",
+            "zh-HK": "打好心肺有氧底子同粒線體效率，同時唔會透支恢復力影響日常精神同重訓。",
+            "zh-CN": "高效夯实心肺有氧基础与线粒体代谢能力，同时不会透支身体恢复力。",
+            "ja": "回復力を削りすぎることなく、持久力の土台となる有酸素能力とミトコンドリア効率を着実に高められます。",
+            "ko": "회복 에너지를 고갈시키지 않으면서 심폐 지구력 기반과 미토콘드리아 효율을 탄탄하게 키워 줍니다.",
+            "es": "Construye base aeróbica duradera y eficiencia mitocondrial sin agotar tu capacidad de recuperación."
+          }
         },
         {
           "id": "rpe-rate-perceived-exertion",
@@ -708,9 +2281,80 @@
           "prompt": "Structure each working set around an RPE 7-8 target (leaving 2-3 clean reps in reserve) to autoregulate intensity on tired days.",
           "prompt_zh": "用自覺運動強度（RPE 7–8，留 2–3 下餘力）去控制每組強度，令狀態唔好嗰日都可以安全調整唔會操傷。",
           "why": "Autoregulates daily training safely when sleep, stress, or soreness fluctuate.",
-          "rarity": "EPIC"
+          "rarity": "EPIC",
+          "visual_id": "rpe-rate-perceived-exertion",
+          "local_i18n": {
+            "en": "",
+            "zh-HK": "自覺運動強度量表 (RPE)",
+            "zh-CN": "自觉运动强度量表 (RPE)",
+            "ja": "主観的運動強度 (RPE)",
+            "ko": "자각 운동 강도 (RPE)",
+            "es": "Escala de esfuerzo percibido (RPE)"
+          },
+          "cue_i18n": {
+            "en": "1-to-10 effort score based on how many clean reps you still have left in reserve",
+            "zh-HK": "用 1 至 10 分標明每組有幾吃力（例如 8 分代表仲夠力標準做多兩下）",
+            "zh-CN": "用 1 到 10 分衡量每组吃力程度（比如 8 分代表还能标准多做 2 次）",
+            "ja": "あと何回正しいフォームで反復できるか（余力）を基準に1〜10で負荷を自己調整する指標",
+            "ko": "정확한 자세로 몇 회 더 할 여력이 남았는지를 기준으로 1~10점 척도로 세트 강도를 조절하기",
+            "es": "puntuación de esfuerzo del 1 al 10 según cuántas repeticiones limpias te quedan en reserva"
+          },
+          "prompt_i18n": {
+            "en": "Structure working sets around an RPE 7–8 target (leaving 2–3 clean reps in reserve) to autoregulate load safely on low-sleep days.",
+            "zh-HK": "將主力訓練組設定喺自覺運動強度 RPE 7–8（保留 2–3 下標準餘力），等睡眠唔夠或狀態差嗰日可以自動安全調重。",
+            "zh-CN": "将正式训练组安排在自觉运动强度 RPE 7–8（保留 2–3 次标准余力），以便在睡眠不足或疲惫日安全地自动调节负重。",
+            "ja": "メインセットを RPE 7〜8（正しいフォームで2〜3回の余力を残す強度）に設定し、睡眠不足や疲労がある日も安全に負荷を自己調整できるようにしてください。",
+            "ko": "본 세트를 RPE 7~8(정자세로 2~3회 여력을 남기는 수준) 목표로 구성해 수면이 부족하거나 피곤한 날에도 안전하게 중량을 자율 조절하게 해 주세요.",
+            "es": "Estructura las series efectivas en torno a un RPE 7–8 (dejando 2–3 repeticiones limpias en reserva) para autorregular la carga en días de fatiga."
+          },
+          "why_i18n": {
+            "en": "Autoregulates daily training safely when sleep, stress, or soreness fluctuate.",
+            "zh-HK": "當睡眠、壓力同肌肉疲勞每日浮動時，幫你聰明微調當日重量而唔會死頂受傷。",
+            "zh-CN": "在睡眠、压力与肌肉酸痛日常波动时，科学自动调节当天训练负荷，避免硬顶受伤。",
+            "ja": "睡眠やストレス、筋肉痛で日々の体調が揺らいでも、無理な重量で怪我をせず最適な刺激を維持できます。",
+            "ko": "수면, 스트레스, 근육 피로도에 따라 컨디션이 달라지는 날에도 무리하다 다치지 않고 최적의 훈련 자극을 유지하게 합니다.",
+            "es": "Permite autorregular el entrenamiento diario con seguridad cuando varían el sueño, el estrés o la fatiga."
+          }
         }
-      ]
+      ],
+      "cues_i18n": {
+        "en": [
+          "gradually add a tiny bit more reps or weight each week safely",
+          "easy steady jog where you can still speak full sentences",
+          "rate each set from 1 to 10 effort leaving 2 reps in the tank",
+          "adjust workout intensity on tired days without burning out"
+        ],
+        "zh-HK": [
+          "每個禮拜循序漸進加少少次數或者重量，身體先會適應進步",
+          "跑得輕鬆舒服、仲可以講到完整句子嘅有氧慢跑心率",
+          "用 1 到 10 分評估每組出力程度，留返兩三下餘力唔好操爆",
+          "瞓得唔好嗰日懂得自動微調強度，安全唔受傷"
+        ],
+        "zh-CN": [
+          "每周循序渐进增加一点次数或重量，让身体安全适应进步",
+          "跑起来轻松平稳、还能完整聊天说话的有氧心率区间",
+          "用 1 到 10 分衡量每组吃力程度，保留两三次余力避免力竭受伤",
+          "状态疲惫那天根据体感自动调节训练强度，长期可持续"
+        ],
+        "ja": [
+          "毎週少しずつ回数や重さを増やして無理なく筋力を伸ばしたい",
+          "息が上がりすぎず普通に会話できるペースの有酸素運動を続けたい",
+          "1〜10段階のきつさ目安で余力を2〜3回残して安全に追い込みたい",
+          "寝不足や疲れがある日は体調に合わせて負荷を自動調整したい"
+        ],
+        "ko": [
+          "매주 횟수나 무게를 조금씩 점진적으로 늘려서 안전하게 성장하고 싶어",
+          "숨이 너무 차지 않고 문장으로 대화할 수 있는 편안한 유산소 페이스를 원해",
+          "1에서 10점 체감 강도로 세트를 조절해서 2~3회 여력을 남기고 싶어",
+          "피곤한 날에는 컨디션에 맞춰 운동 강도를 똑똑하게 조절하고 싶어"
+        ],
+        "es": [
+          "aumenta poco a poco repeticiones o peso cada semana sin lesionarte",
+          "cardio suave y constante donde aún puedes conversar con frases completas",
+          "valora el esfuerzo de 1 a 10 dejando 2 o 3 repeticiones en reserva",
+          "ajusta la intensidad en días de fatiga para progresar sin agotarte"
+        ]
+      }
     }
   ]
 }

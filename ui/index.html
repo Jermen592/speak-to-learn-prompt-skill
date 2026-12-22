@@ -17581,9 +17581,76 @@
       function pickAtlasLabel(val) {
         if (typeof val === "string") return val;
         if (val && typeof val === "object") {
-          return val[state.lang] || val.en || val["zh-HK"] || Object.values(val)[0] || "";
+          const langKey = SUPPORTED_LANGS.includes(state.lang) ? state.lang : "en";
+          if (Object.prototype.hasOwnProperty.call(val, langKey) && typeof val[langKey] === "string" && val[langKey]) {
+            return val[langKey];
+          }
+          if (typeof val.en === "string" && val.en) return val.en;
+          return "";
         }
         return "";
+      }
+
+      function pickAtlasCues(field) {
+        const langKey = SUPPORTED_LANGS.includes(state.lang) ? state.lang : "en";
+        if (field && field.cues_i18n && typeof field.cues_i18n === "object") {
+          const list = Array.isArray(field.cues_i18n[langKey]) && field.cues_i18n[langKey].length
+            ? field.cues_i18n[langKey]
+            : (Array.isArray(field.cues_i18n.en) ? field.cues_i18n.en : []);
+          return list.map((c) => String(c || "")).filter(Boolean);
+        }
+        const raw = Array.isArray(field && field.cues) ? field.cues : [];
+        if (langKey === "zh-HK") return raw.map((c) => String(c || "")).filter(Boolean);
+        return raw
+          .map((c) => String(c || ""))
+          .filter((c) => c && !/[嘅唔啲喺咁咗佢咩畀諗撳碌嚿睇嗰嚟俾咪晒冇搵揀攞]/.test(c));
+      }
+
+      function resolveAtlasTerm(tm) {
+        const langKey = SUPPORTED_LANGS.includes(state.lang) ? state.lang : "en";
+        const item = (tm && typeof tm === "object") ? tm : {};
+        const term = String(item.term || "").trim();
+        const visualId = String(item.visual_id || item.id || "").trim();
+
+        let local = "";
+        if (item.local_i18n && typeof item.local_i18n === "object") {
+          if (Object.prototype.hasOwnProperty.call(item.local_i18n, langKey)) {
+            local = String(item.local_i18n[langKey] || "").trim();
+          } else if (Object.prototype.hasOwnProperty.call(item.local_i18n, "en")) {
+            local = String(item.local_i18n.en || "").trim();
+          }
+        } else if (langKey === "zh-HK") {
+          local = String(item.local || "").trim();
+        }
+        if (langKey === "en" || (local && local.toLowerCase() === term.toLowerCase())) {
+          local = "";
+        }
+
+        const pickStr = (i18nObj, fallbackStr) => {
+          if (i18nObj && typeof i18nObj === "object") {
+            const direct = String(i18nObj[langKey] || "").trim();
+            if (direct) return direct;
+            const enStr = String(i18nObj.en || "").trim();
+            if (enStr) return enStr;
+          }
+          return String(fallbackStr || "").trim();
+        };
+
+        let legacyCue = String(item.cue || "").trim();
+        if (langKey !== "zh-HK" && legacyCue.includes(" / ")) {
+          const asciiPart = legacyCue
+            .split(" / ")
+            .map((s) => s.trim())
+            .find((s) => s && !/[嘅唔啲喺咁咗佢咩畀諗撳碌嚿睇嗰嚟俾咪晒冇搵揀攞]/.test(s));
+          if (asciiPart) legacyCue = asciiPart;
+        }
+        const cue = pickStr(item.cue_i18n, legacyCue);
+        const prompt = (item.prompt_i18n && typeof item.prompt_i18n === "object")
+          ? pickStr(item.prompt_i18n, item.prompt)
+          : (langKey === "zh-HK" && item.prompt_zh ? String(item.prompt_zh).trim() : String(item.prompt || "").trim());
+        const why = pickStr(item.why_i18n, item.why);
+
+        return { term, local, cue, prompt, why, visualId };
       }
 
       function buildOfflineAtlasPrompt(subject) {
@@ -17697,10 +17764,17 @@
           el.atlasJargonSummary.textContent = `${tr.atlasJargonLabel || "domain-jargon.md"} (${hits.length})`;
           el.atlasJargonList.innerHTML = "";
           hits.slice(0, 12).forEach((h) => {
+            const jTerm = String(h.term || "");
+            const jLocal = state.lang === "en"
+              ? ""
+              : (state.lang === "zh-HK"
+                  ? String(h.local || "")
+                  : String(h.local || "").replace(/.*[嘅唔啲喺咁咗佢咩畀諗撳碌嚿睇嗰嚟俾咪晒冇搵揀攞].*/, ""));
+            const jCue = String(h.cue || "");
             const row = document.createElement("div");
             row.style.borderBottom = "1px solid var(--border)";
             row.style.paddingBottom = "6px";
-            row.innerHTML = `<strong>${escapeHtml(h.term || "")}</strong>${h.local ? ` · ${escapeHtml(h.local)}` : ""}<div style="color:var(--muted);font-size:0.82rem;">${escapeHtml(h.cue || "")}</div>`;
+            row.innerHTML = `<strong>${escapeHtml(jTerm)}</strong>${jLocal ? ` · ${escapeHtml(jLocal)}` : ""}<div style="color:var(--muted);font-size:0.82rem;">${escapeHtml(jCue)}</div>`;
             el.atlasJargonList.appendChild(row);
           });
         }
@@ -17712,23 +17786,19 @@
           const heading = document.createElement("h3");
           heading.style.margin = "0";
           heading.style.fontFamily = "var(--font-display)";
-          heading.textContent = `${cur.icon || ""} ${pickAtlasLabel(cur.name)}`.trim();
+          heading.innerHTML = escapeHtml(`${cur.icon || ""} ${pickAtlasLabel(cur.name)}`.trim());
           el.atlasDetailPane.appendChild(heading);
 
-          if (Array.isArray(cur.cues) && cur.cues.length) {
+          const cues = pickAtlasCues(cur);
+          if (cues.length) {
             const lbl = document.createElement("div");
             lbl.style.fontSize = "0.82rem";
             lbl.style.fontWeight = "700";
             lbl.style.color = "var(--muted)";
-            lbl.textContent = tr.atlasCuesLabel || "Cues";
+            lbl.innerHTML = escapeHtml(tr.atlasCuesLabel || "Cues");
             const row = document.createElement("div");
             row.className = "chip-row";
-            cur.cues.forEach((c) => {
-              const ch = document.createElement("span");
-              ch.className = "chip";
-              ch.textContent = `"${c}"`;
-              row.appendChild(ch);
-            });
+            row.innerHTML = cues.map((c) => `<span class="chip">"${escapeHtml(c)}"</span>`).join("");
             el.atlasDetailPane.appendChild(lbl);
             el.atlasDetailPane.appendChild(row);
           }
@@ -17738,39 +17808,38 @@
             tLbl.style.fontSize = "0.82rem";
             tLbl.style.fontWeight = "700";
             tLbl.style.color = "var(--accent-ink)";
-            tLbl.textContent = tr.atlasTermsLabel || "Gateway Pro Terms";
+            tLbl.innerHTML = escapeHtml(tr.atlasTermsLabel || "Gateway Pro Terms");
             el.atlasDetailPane.appendChild(tLbl);
 
             cur.terms.forEach((tm) => {
+              const resolved = resolveAtlasTerm(tm);
               const card = document.createElement("div");
               card.className = "atlas-term-card";
-              const head = document.createElement("div");
-              head.style.display = "flex";
-              head.style.justifyContent = "space-between";
-              head.style.alignItems = "center";
-              head.style.gap = "8px";
-              const nameEl = document.createElement("strong");
-              nameEl.textContent = `${tm.local ? tm.local + " · " : ""}${tm.term || ""}`;
-              const copyBtn = document.createElement("button");
-              copyBtn.type = "button";
-              copyBtn.className = "btn btn-sm";
-              copyBtn.textContent = tr.copyBtn || "Copy";
-              const pTxt = (state.lang === "zh-HK" && tm.prompt_zh) ? tm.prompt_zh : (tm.prompt || "");
-              copyBtn.addEventListener("click", () => copyText(pTxt, copyBtn));
-              head.appendChild(nameEl);
-              head.appendChild(copyBtn);
-              card.appendChild(head);
-              if (tm.cue) {
-                const cueEl = document.createElement("div");
-                cueEl.style.fontSize = "0.85rem";
-                cueEl.style.color = "var(--muted)";
-                cueEl.textContent = `"${tm.cue}"`;
-                card.appendChild(cueEl);
+              if (resolved.visualId) {
+                card.setAttribute("data-visual-id", resolved.visualId);
               }
-              const codeEl = document.createElement("code");
-              codeEl.className = "atlas-code";
-              codeEl.textContent = pTxt;
-              card.appendChild(codeEl);
+              const titleHtml = `${resolved.local ? escapeHtml(resolved.local) + " · " : ""}${escapeHtml(resolved.term)}`;
+              const badgeHtml = resolved.visualId
+                ? `<span class="chip" style="font-size:0.72rem;padding:2px 7px;">◈ ${escapeHtml(resolved.visualId)}</span>`
+                : "";
+              const cueHtml = resolved.cue
+                ? `<div style="font-size:0.85rem;color:var(--muted);">"${escapeHtml(resolved.cue)}"</div>`
+                : "";
+              const whyHtml = resolved.why
+                ? `<div style="font-size:0.82rem;color:var(--muted);line-height:1.45;">${escapeHtml(resolved.why)}</div>`
+                : "";
+              card.innerHTML =
+                `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">` +
+                  `<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><strong>${titleHtml}</strong>${badgeHtml}</div>` +
+                  `<button type="button" class="btn btn-sm" data-atlas-copy="1">${escapeHtml(tr.copyBtn || "Copy")}</button>` +
+                `</div>` +
+                cueHtml +
+                whyHtml +
+                `<code class="atlas-code">${escapeHtml(resolved.prompt)}</code>`;
+              const copyBtn = card.querySelector("[data-atlas-copy]");
+              if (copyBtn) {
+                copyBtn.addEventListener("click", () => copyText(resolved.prompt, copyBtn));
+              }
               el.atlasDetailPane.appendChild(card);
             });
           }
@@ -17778,14 +17847,9 @@
           if (Array.isArray(cur.where) && cur.where.length) {
             const box = document.createElement("div");
             box.className = "atlas-source-box";
-            const strong = document.createElement("strong");
-            strong.textContent = `${tr.atlasWhereLabel || "Free Authoritative Glossaries"}:`;
-            box.appendChild(strong);
-            cur.where.forEach((w) => {
-              const line = document.createElement("div");
-              line.textContent = "• " + w;
-              box.appendChild(line);
-            });
+            box.innerHTML =
+              `<strong>${escapeHtml(tr.atlasWhereLabel || "Free Authoritative Glossaries")}:</strong>` +
+              cur.where.map((w) => `<div>• ${escapeHtml(w)}</div>`).join("");
             el.atlasDetailPane.appendChild(box);
           }
         }
