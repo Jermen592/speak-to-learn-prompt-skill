@@ -1,33 +1,33 @@
 {
   "schema_version": 1,
   "purpose": "CI-only baseline state for official AI prompting handbook drift detection. End-user machines never fetch these URLs.",
-  "last_checked_at": null,
+  "last_checked_at": "2027-01-01T12:49:19Z",
   "sources": {
     "antigravity-llms-index": {
       "provider": "Google Antigravity",
       "label": "Antigravity Docs Index (llms.txt)",
       "url": "https://antigravity.google/llms.txt",
       "etag": null,
-      "last_modified": null,
-      "sha256": null,
-      "title": null,
-      "content_length": null,
-      "last_http_status": null,
-      "last_checked_at": null,
-      "last_changed_at": null
+      "last_modified": "Thu, 31 Dec 2026 18:47:33 GMT",
+      "sha256": "a28e7fa7ca556b105bec2fc7336ed9792e2afb5ede87af09c65827bf722adaf1",
+      "title": "Google Antigravity",
+      "content_length": 49043,
+      "last_http_status": 200,
+      "last_checked_at": "2027-01-01T12:49:19Z",
+      "last_changed_at": "2027-01-01T12:49:19Z"
     },
     "antigravity-releases": {
       "provider": "Google Antigravity",
       "label": "Antigravity Releases & Models Changelog",
       "url": "https://antigravity.google/api/releases.json",
       "etag": null,
-      "last_modified": null,
-      "sha256": null,
-      "title": null,
-      "content_length": null,
-      "last_http_status": null,
-      "last_checked_at": null,
-      "last_changed_at": null
+      "last_modified": "Thu, 31 Dec 2026 18:46:44 GMT",
+      "sha256": "153a71650167fc73c95bb23df6fe8d784fd272652dfd24a540a66d912948a330",
+      "title": "Antigravity Releases & Models Changelog",
+      "content_length": 110438,
+      "last_http_status": 200,
+      "last_checked_at": "2027-01-01T12:49:19Z",
+      "last_changed_at": "2027-01-01T12:49:19Z"
     },
     "anthropic-prompt-engineering": {
       "provider": "Anthropic",
@@ -35,12 +35,12 @@
       "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview",
       "etag": null,
       "last_modified": null,
-      "sha256": null,
-      "title": null,
-      "content_length": null,
-      "last_http_status": null,
-      "last_checked_at": null,
-      "last_changed_at": null
+      "sha256": "02ecbe2ebe6d089527f2aaac0872aab71bddaf5d692050e4ccd64483c2a41b73",
+      "title": "Claude Prompt Engineering Overview",
+      "content_length": 2813,
+      "last_http_status": 200,
+      "last_checked_at": "2027-01-01T12:49:19Z",
+      "last_changed_at": "2027-01-01T12:49:19Z"
     },
     "anthropic-xml-tags": {
       "provider": "Anthropic",
@@ -48,25 +48,25 @@
       "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/use-xml-tags",
       "etag": null,
       "last_modified": null,
-      "sha256": null,
-      "title": null,
-      "content_length": null,
-      "last_http_status": null,
-      "last_checked_at": null,
-      "last_changed_at": null
+      "sha256": "13942f0dfb37c533fea1efdea03cbca3867af23793fe6aaa5b02c2e07792a2d2",
+      "title": "Claude Use XML Tags Guide",
+      "content_length": 87777,
+      "last_http_status": 200,
+      "last_checked_at": "2027-01-01T12:49:19Z",
+      "last_changed_at": "2027-01-01T12:49:19Z"
     },
     "openai-prompt-engineering": {
       "provider": "OpenAI",
       "label": "OpenAI Prompt Engineering Guide",
       "url": "https://platform.openai.com/docs/guides/prompt-engineering",
-      "etag": null,
-      "last_modified": null,
-      "sha256": null,
-      "title": null,
-      "content_length": null,
-      "last_http_status": null,
-      "last_checked_at": null,
-      "last_changed_at": null
+      "etag": "W/\"e6556b5bbfac64cd84d909b10953e901\"",
+      "last_modified": "Thu, 31 Dec 2026 17:27:52 GMT",
+      "sha256": "1a97d8715466416549e23cc76c92b3c192e0b0e8e80c7209c44ec036f2d910c6",
+      "title": "Prompt engineering",
+      "content_length": 36762,
+      "last_http_status": 200,
+      "last_checked_at": "2027-01-01T12:49:19Z",
+      "last_changed_at": "2027-01-01T12:49:19Z"
     },
     "gemini-prompting-strategies": {
       "provider": "Google Gemini",
